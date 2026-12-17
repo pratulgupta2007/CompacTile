@@ -1,0 +1,20 @@
+{
+  "markov_theory": {
+    "mean_tile_length_bp": 46.99999209945278,
+    "expected_equal_age_all_pairs_bp": 72.18792305523598,
+    "expected_equal_age_distinct_entry_ages_bp": 72.78137342794211,
+    "expected_first_shared_cut_post_warmup_all_bp": 72.69680899405877,
+    "expected_first_shared_cut_post_warmup_distinct_bp": 73.03426514249057,
+    "worst_entry_age_expected_equal_age_bp": 97.25802929720554
+  },
+  "synthetic_20_phase_core": {
+    "pairs": 276,
+    "all_pairs_synchronized": true,
+    "mean_first_shared_cut_bp": 91.16666666666667,
+    "median_first_shared_cut_bp": 97,
+    "max_first_shared_cut_bp": 97,
+    "mean_post_warmup_shared_cut_bp": 94.17391304347827,
+    "median_post_warmup_shared_cut_bp": 97,
+    "max_post_warmup_shared_cut_bp": 97
+  }
+}

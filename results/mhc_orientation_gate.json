@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-12-14T21:34:20.243062",
+  "mhc_meta": {
+    "chrom": "GRCh38.chr6",
+    "start": 28510120,
+    "end": 33480577,
+    "blocks_used": 4125,
+    "holdout_donor": "HG00097",
+    "panel_haplotypes": 460,
+    "panel_total_bp": 2243901897,
+    "panel_mean_bp": 4878047.602173913,
+    "holdout_haplotypes": [
+      "HG00097.1",
+      "HG00097.2"
+    ],
+    "haplotypes_with_gt10kb_minus": 0,
+    "total_minus_bp": 0
+  },
+  "maf_direct_awk_check": {
+    "plus_lines": 1885053,
+    "plus_bp": 2270603748,
+    "minus_lines": 0,
+    "minus_bp": 0
+  },
+  "precommitted_go_rule": "GO iff >=5% of 5 Mbp span minus-strand (or >=1 hap with >=250 kb minus-strand) AND HTTP range slicing works AND N=10..50 CLMT beats length-matched CDC by >=5% bytes or >=10% tiles",
+  "decision": "NO-GO (0 minus-strand bp in HPRC v2.1 MHC MAF; lock existing mhc_panel.fa and rely on Block 3A controlled mixed-orientation + internal-inversion benchmark)",
+  "governor": "powersave",
+  "cpu0_freq_khz": "800000",
+  "uname": "Linux Postman 6.16.5-arch1-1 #1 SMP PREEMPT_DYNAMIC Thu, 04 Sep 2025 23:18:13 +0000 x86_64 GNU/Linux",
+  "gxx": "g++ (GCC) 15.2.1 20250813"
+}

@@ -1,0 +1,45 @@
+{
+  "slim_meta": {
+    "seconds": 0.325113747,
+    "rss_kib": 59160,
+    "bytes": 324184,
+    "info": "meta_bytes=324184 records=12780 runs=40412 homo=104",
+    "sha256": "a042f8250a47b1ff57146cb377e02c00c3872eb93405b34616584eeddc1da0f5"
+  },
+  "tile_content": {
+    "index_seconds": 0.853519108,
+    "total_with_meta_seconds": 1.178632855,
+    "rss_kib": 98444,
+    "index_bytes": 6536473,
+    "total_deployed_bytes": 6860657,
+    "info": "tiles=20828 origins=765688 heavy=1376 bytes=6536473",
+    "sha256": "e6a33845f78a5b821ccaec2400f46d52d112fa77cde8b6664a24c58b49d750d6"
+  },
+  "tile_regular": {
+    "index_seconds": 0.97852443,
+    "total_with_meta_seconds": 1.303638177,
+    "rss_kib": 106972,
+    "index_bytes": 6628641,
+    "total_deployed_bytes": 6952825,
+    "info": "tiles=27187 origins=1732749 heavy=695 bytes=6628641",
+    "sha256": "284a0a567314ecf6eee6a9ec0ac6b5f9c7fef7b855bfa7d6a5136f0b6fd809c0"
+  },
+  "move_rlzsa": {
+    "index_seconds": 5.922042475,
+    "total_with_meta_seconds": 6.247156221999999,
+    "rss_kib": 294024,
+    "index_bytes": 7488981,
+    "total_deployed_bytes": 7813165,
+    "info": "bytes=7488981",
+    "sha256": "b5f9b720c1dc98167618104ade631512d95ac77a5c9d13c75b3e860869145e1d"
+  },
+  "move_move": {
+    "index_seconds": 3.219999804,
+    "total_with_meta_seconds": 3.545113551,
+    "rss_kib": 268716,
+    "index_bytes": 2548217,
+    "total_deployed_bytes": 2872401,
+    "info": "bytes=2548217",
+    "sha256": "ccc2a824c3d847367e05eb3166d309369a87630abd7731a56c83a6335deeb701"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "host": {
+    "system": "Linux",
+    "node": "Postman",
+    "release": "6.16.5-arch1-1",
+    "version": "#1 SMP PREEMPT_DYNAMIC Thu, 04 Sep 2025 23:18:13 +0000",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "compiler": "g++ (GCC) 15.2.1 20250813",
+  "cmake": "cmake version 4.1.1",
+  "cpu_pinned": 0,
+  "binaries": {
+    "serve_packed": "9355eda365ab1d9300c42e272b2d7bc17809504e1c707aeb09667ba9cb04d1b5",
+    "serve_decoded": "639b0157056d5d9e550027783b6f16aaaf3704022f7d9c0ad5b35eb558e03ad4",
+    "build_panel": "d46c27efd97f6e878da6be901edce167fe9b0815878e96d9112c13cec37b721c",
+    "measure": "2132157743ac2d3ea67391c4ba92872f26c646104f89bf49a7d7ca7ba3d50b9b"
+  },
+  "pf2_tools": {
+    "pufferfish": "faf66c0e09688a67e37c501c468f47d389e6491e92172f7c0d81bd83a24a364e",
+    "sparsify_ctg_table": "5689b8c414d9bd958cae0125f5e2e717f1dd88c572a70672d3e140f17fba8ffc",
+    "libpufferfish.a": "30a8c4a0117b654d382dd19c8c6621f2211ea514ba236d8edb50ed4a8f89af71"
+  }
+}

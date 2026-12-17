@@ -1,0 +1,682 @@
+[
+  {
+    "locus": "chr19_16478831_16496167",
+    "donor": "HG00350",
+    "prior": true,
+    "records": 155,
+    "arms": {
+      "cdc": {
+        "distinct_tiles": 752,
+        "total_origins": 58054,
+        "heavy_anchors": 2,
+        "promoted_bytes": 3200,
+        "light_bytes": 55645,
+        "dna_origin_bytes": 188708,
+        "deployed_bytes": 249100,
+        "ref_occurrences": 5363220,
+        "donor_hits": 14184609,
+        "digest": "16495978477459405497"
+      },
+      "seq_reg_20": {
+        "distinct_tiles": 10512,
+        "total_origins": 134280,
+        "heavy_anchors": 67,
+        "promoted_bytes": 78420,
+        "light_bytes": 318157,
+        "dna_origin_bytes": 602788,
+        "deployed_bytes": 1000912,
+        "ref_occurrences": 5363220,
+        "donor_hits": 14184609,
+        "digest": "16495978477459405497"
+      },
+      "seq_reg_48": {
+        "distinct_tiles": 5172,
+        "total_origins": 55993,
+        "heavy_anchors": 88,
+        "promoted_bytes": 107484,
+        "light_bytes": 351821,
+        "dna_origin_bytes": 304308,
+        "deployed_bytes": 765160,
+        "ref_occurrences": 5363220,
+        "donor_hits": 14184609,
+        "digest": "16495978477459405497"
+      },
+      "maf_reg_20": {
+        "distinct_tiles": 1169,
+        "total_origins": 134384,
+        "heavy_anchors": 2,
+        "promoted_bytes": 2636,
+        "light_bytes": 37661,
+        "dna_origin_bytes": 411656,
+        "deployed_bytes": 453500,
+        "ref_occurrences": 5363220,
+        "donor_hits": 14184609,
+        "digest": "16495978477459405497"
+      },
+      "maf_reg_48": {
+        "distinct_tiles": 609,
+        "total_origins": 56110,
+        "heavy_anchors": 2,
+        "promoted_bytes": 3172,
+        "light_bytes": 44805,
+        "dna_origin_bytes": 179376,
+        "deployed_bytes": 228900,
+        "ref_occurrences": 5363220,
+        "donor_hits": 14184609,
+        "digest": "16495978477459405497"
+      }
+    }
+  },
+  {
+    "locus": "chr19_35648323_35664394",
+    "donor": "HG00344",
+    "prior": false,
+    "records": 155,
+    "arms": {
+      "cdc": {
+        "distinct_tiles": 651,
+        "total_origins": 53379,
+        "heavy_anchors": 3,
+        "promoted_bytes": 2212,
+        "light_bytes": 50317,
+        "dna_origin_bytes": 166120,
+        "deployed_bytes": 220196,
+        "ref_occurrences": 4977700,
+        "donor_hits": 8786332,
+        "digest": "12031170416683761123"
+      },
+      "seq_reg_20": {
+        "distinct_tiles": 10860,
+        "total_origins": 124630,
+        "heavy_anchors": 56,
+        "promoted_bytes": 71416,
+        "light_bytes": 332885,
+        "dna_origin_bytes": 566588,
+        "deployed_bytes": 972436,
+        "ref_occurrences": 4977700,
+        "donor_hits": 8786332,
+        "digest": "12031170416683761123"
+      },
+      "seq_reg_48": {
+        "distinct_tiles": 6142,
+        "total_origins": 51939,
+        "heavy_anchors": 83,
+        "promoted_bytes": 122588,
+        "light_bytes": 421269,
+        "dna_origin_bytes": 312868,
+        "deployed_bytes": 858272,
+        "ref_occurrences": 4977700,
+        "donor_hits": 8786332,
+        "digest": "12031170416683761123"
+      },
+      "maf_reg_20": {
+        "distinct_tiles": 1085,
+        "total_origins": 124620,
+        "heavy_anchors": 3,
+        "promoted_bytes": 2252,
+        "light_bytes": 35237,
+        "dna_origin_bytes": 366304,
+        "deployed_bytes": 405340,
+        "ref_occurrences": 4977700,
+        "donor_hits": 8786332,
+        "digest": "12031170416683761123"
+      },
+      "maf_reg_48": {
+        "distinct_tiles": 564,
+        "total_origins": 51925,
+        "heavy_anchors": 3,
+        "promoted_bytes": 2448,
+        "light_bytes": 42077,
+        "dna_origin_bytes": 159668,
+        "deployed_bytes": 205740,
+        "ref_occurrences": 4977700,
+        "donor_hits": 8786332,
+        "digest": "12031170416683761123"
+      }
+    }
+  },
+  {
+    "locus": "chr19_39238867_39252540",
+    "donor": "HG01167",
+    "prior": false,
+    "records": 155,
+    "arms": {
+      "cdc": {
+        "distinct_tiles": 590,
+        "total_origins": 45093,
+        "heavy_anchors": 2,
+        "promoted_bytes": 2236,
+        "light_bytes": 46237,
+        "dna_origin_bytes": 141748,
+        "deployed_bytes": 191768,
+        "ref_occurrences": 4233782,
+        "donor_hits": 8102009,
+        "digest": "12427042785022018665"
+      },
+      "seq_reg_20": {
+        "distinct_tiles": 7193,
+        "total_origins": 106018,
+        "heavy_anchors": 4,
+        "promoted_bytes": 5208,
+        "light_bytes": 232101,
+        "dna_origin_bytes": 440264,
+        "deployed_bytes": 679120,
+        "ref_occurrences": 4233782,
+        "donor_hits": 8102009,
+        "digest": "12427042785022018665"
+      },
+      "seq_reg_48": {
+        "distinct_tiles": 3956,
+        "total_origins": 44182,
+        "heavy_anchors": 8,
+        "promoted_bytes": 10248,
+        "light_bytes": 285781,
+        "dna_origin_bytes": 231468,
+        "deployed_bytes": 529044,
+        "ref_occurrences": 4233782,
+        "donor_hits": 8102009,
+        "digest": "12427042785022018665"
+      },
+      "maf_reg_20": {
+        "distinct_tiles": 953,
+        "total_origins": 106020,
+        "heavy_anchors": 2,
+        "promoted_bytes": 1544,
+        "light_bytes": 30701,
+        "dna_origin_bytes": 312480,
+        "deployed_bytes": 346272,
+        "ref_occurrences": 4233782,
+        "donor_hits": 8102009,
+        "digest": "12427042785022018665"
+      },
+      "maf_reg_48": {
+        "distinct_tiles": 488,
+        "total_origins": 44175,
+        "heavy_anchors": 2,
+        "promoted_bytes": 2136,
+        "light_bytes": 36373,
+        "dna_origin_bytes": 136284,
+        "deployed_bytes": 176340,
+        "ref_occurrences": 4233782,
+        "donor_hits": 8102009,
+        "digest": "12427042785022018665"
+      }
+    }
+  },
+  {
+    "locus": "chr19_43504943_43527249",
+    "donor": "HG00344",
+    "prior": false,
+    "records": 155,
+    "arms": {
+      "cdc": {
+        "distinct_tiles": 955,
+        "total_origins": 78318,
+        "heavy_anchors": 2,
+        "promoted_bytes": 3484,
+        "light_bytes": 73597,
+        "dna_origin_bytes": 252680,
+        "deployed_bytes": 331308,
+        "ref_occurrences": 7239018,
+        "donor_hits": 9190301,
+        "digest": "16235044958324276451"
+      },
+      "seq_reg_20": {
+        "distinct_tiles": 16563,
+        "total_origins": 181162,
+        "heavy_anchors": 102,
+        "promoted_bytes": 111332,
+        "light_bytes": 511757,
+        "dna_origin_bytes": 861600,
+        "deployed_bytes": 1486236,
+        "ref_occurrences": 7239018,
+        "donor_hits": 9190301,
+        "digest": "16235044958324276451"
+      },
+      "seq_reg_48": {
+        "distinct_tiles": 9577,
+        "total_origins": 75528,
+        "heavy_anchors": 179,
+        "promoted_bytes": 212064,
+        "light_bytes": 656733,
+        "dna_origin_bytes": 481536,
+        "deployed_bytes": 1351880,
+        "ref_occurrences": 7239018,
+        "donor_hits": 9190301,
+        "digest": "16235044958324276451"
+      },
+      "maf_reg_20": {
+        "distinct_tiles": 1545,
+        "total_origins": 177499,
+        "heavy_anchors": 2,
+        "promoted_bytes": 2736,
+        "light_bytes": 64341,
+        "dna_origin_bytes": 544472,
+        "deployed_bytes": 613096,
+        "ref_occurrences": 7239018,
+        "donor_hits": 9190301,
+        "digest": "16235044958324276451"
+      },
+      "maf_reg_48": {
+        "distinct_tiles": 788,
+        "total_origins": 74077,
+        "heavy_anchors": 2,
+        "promoted_bytes": 3088,
+        "light_bytes": 69677,
+        "dna_origin_bytes": 236940,
+        "deployed_bytes": 311252,
+        "ref_occurrences": 7239018,
+        "donor_hits": 9190301,
+        "digest": "16235044958324276451"
+      }
+    }
+  },
+  {
+    "locus": "chr19_48746700_48757222",
+    "donor": "HG00344",
+    "prior": false,
+    "records": 155,
+    "arms": {
+      "cdc": {
+        "distinct_tiles": 476,
+        "total_origins": 33916,
+        "heavy_anchors": 2,
+        "promoted_bytes": 1928,
+        "light_bytes": 36141,
+        "dna_origin_bytes": 107780,
+        "deployed_bytes": 147396,
+        "ref_occurrences": 3259866,
+        "donor_hits": 7300029,
+        "digest": "7049425593034386623"
+      },
+      "seq_reg_20": {
+        "distinct_tiles": 8064,
+        "total_origins": 81683,
+        "heavy_anchors": 19,
+        "promoted_bytes": 23020,
+        "light_bytes": 253101,
+        "dna_origin_bytes": 391180,
+        "deployed_bytes": 668848,
+        "ref_occurrences": 3259866,
+        "donor_hits": 7300029,
+        "digest": "7049425593034386623"
+      },
+      "seq_reg_48": {
+        "distinct_tiles": 4327,
+        "total_origins": 34108,
+        "heavy_anchors": 32,
+        "promoted_bytes": 42624,
+        "light_bytes": 315973,
+        "dna_origin_bytes": 213808,
+        "deployed_bytes": 573952,
+        "ref_occurrences": 3259866,
+        "donor_hits": 7300029,
+        "digest": "7049425593034386623"
+      },
+      "maf_reg_20": {
+        "distinct_tiles": 738,
+        "total_origins": 81611,
+        "heavy_anchors": 2,
+        "promoted_bytes": 1712,
+        "light_bytes": 28557,
+        "dna_origin_bytes": 241140,
+        "deployed_bytes": 272956,
+        "ref_occurrences": 3259866,
+        "donor_hits": 7300029,
+        "digest": "7049425593034386623"
+      },
+      "maf_reg_48": {
+        "distinct_tiles": 395,
+        "total_origins": 34100,
+        "heavy_anchors": 2,
+        "promoted_bytes": 2044,
+        "light_bytes": 33341,
+        "dna_origin_bytes": 106184,
+        "deployed_bytes": 143116,
+        "ref_occurrences": 3259866,
+        "donor_hits": 7300029,
+        "digest": "7049425593034386623"
+      }
+    }
+  },
+  {
+    "locus": "chr19_49952015_49977744",
+    "donor": "HG01530",
+    "prior": false,
+    "records": 155,
+    "arms": {
+      "cdc": {
+        "distinct_tiles": 1275,
+        "total_origins": 85623,
+        "heavy_anchors": 1,
+        "promoted_bytes": 1004,
+        "light_bytes": 101349,
+        "dna_origin_bytes": 282384,
+        "deployed_bytes": 386284,
+        "ref_occurrences": 7971220,
+        "donor_hits": 7760322,
+        "digest": "4762042823663249126"
+      },
+      "seq_reg_20": {
+        "distinct_tiles": 16707,
+        "total_origins": 199479,
+        "heavy_anchors": 53,
+        "promoted_bytes": 56272,
+        "light_bytes": 537925,
+        "dna_origin_bytes": 917240,
+        "deployed_bytes": 1512984,
+        "ref_occurrences": 7971220,
+        "donor_hits": 7760322,
+        "digest": "4762042823663249126"
+      },
+      "seq_reg_48": {
+        "distinct_tiles": 7587,
+        "total_origins": 83161,
+        "heavy_anchors": 61,
+        "promoted_bytes": 66512,
+        "light_bytes": 540301,
+        "dna_origin_bytes": 448904,
+        "deployed_bytes": 1057264,
+        "ref_occurrences": 7971220,
+        "donor_hits": 7760322,
+        "digest": "4762042823663249126"
+      },
+      "maf_reg_20": {
+        "distinct_tiles": 1957,
+        "total_origins": 199485,
+        "heavy_anchors": 1,
+        "promoted_bytes": 904,
+        "light_bytes": 63101,
+        "dna_origin_bytes": 615000,
+        "deployed_bytes": 680552,
+        "ref_occurrences": 7971220,
+        "donor_hits": 7760322,
+        "digest": "4762042823663249126"
+      },
+      "maf_reg_48": {
+        "distinct_tiles": 1025,
+        "total_origins": 83235,
+        "heavy_anchors": 1,
+        "promoted_bytes": 956,
+        "light_bytes": 77757,
+        "dna_origin_bytes": 268832,
+        "deployed_bytes": 349092,
+        "ref_occurrences": 7971220,
+        "donor_hits": 7760322,
+        "digest": "4762042823663249126"
+      }
+    }
+  },
+  {
+    "locus": "chr19_55132698_55149206",
+    "donor": "HG01530",
+    "prior": false,
+    "records": 155,
+    "arms": {
+      "cdc": {
+        "distinct_tiles": 823,
+        "total_origins": 55159,
+        "heavy_anchors": 4,
+        "promoted_bytes": 5980,
+        "light_bytes": 65693,
+        "dna_origin_bytes": 183040,
+        "deployed_bytes": 256260,
+        "ref_occurrences": 5194860,
+        "donor_hits": 9170553,
+        "digest": "6663616343068449678"
+      },
+      "seq_reg_20": {
+        "distinct_tiles": 14379,
+        "total_origins": 130054,
+        "heavy_anchors": 65,
+        "promoted_bytes": 83784,
+        "light_bytes": 438133,
+        "dna_origin_bytes": 669912,
+        "deployed_bytes": 1193376,
+        "ref_occurrences": 5194860,
+        "donor_hits": 9170553,
+        "digest": "6663616343068449678"
+      },
+      "seq_reg_48": {
+        "distinct_tiles": 11884,
+        "total_origins": 54225,
+        "heavy_anchors": 265,
+        "promoted_bytes": 341512,
+        "light_bytes": 769021,
+        "dna_origin_bytes": 483660,
+        "deployed_bytes": 1595740,
+        "ref_occurrences": 5194860,
+        "donor_hits": 9170553,
+        "digest": "6663616343068449678"
+      },
+      "maf_reg_20": {
+        "distinct_tiles": 1239,
+        "total_origins": 127644,
+        "heavy_anchors": 8,
+        "promoted_bytes": 12736,
+        "light_bytes": 51621,
+        "dna_origin_bytes": 395280,
+        "deployed_bytes": 461184,
+        "ref_occurrences": 5194860,
+        "donor_hits": 9170553,
+        "digest": "6663616343068449678"
+      },
+      "maf_reg_48": {
+        "distinct_tiles": 686,
+        "total_origins": 53199,
+        "heavy_anchors": 12,
+        "promoted_bytes": 18644,
+        "light_bytes": 60837,
+        "dna_origin_bytes": 174828,
+        "deployed_bytes": 255856,
+        "ref_occurrences": 5194860,
+        "donor_hits": 9170553,
+        "digest": "6663616343068449678"
+      }
+    }
+  },
+  {
+    "locus": "chr19_571180_583493",
+    "donor": "HG00344",
+    "prior": false,
+    "records": 153,
+    "arms": {
+      "cdc": {
+        "distinct_tiles": 689,
+        "total_origins": 40159,
+        "heavy_anchors": 0,
+        "promoted_bytes": 16,
+        "light_bytes": 55029,
+        "dna_origin_bytes": 130712,
+        "deployed_bytes": 187284,
+        "ref_occurrences": 3769126,
+        "donor_hits": 7186972,
+        "digest": "11677879634611804512"
+      },
+      "seq_reg_20": {
+        "distinct_tiles": 9115,
+        "total_origins": 94398,
+        "heavy_anchors": 17,
+        "promoted_bytes": 16872,
+        "light_bytes": 295717,
+        "dna_origin_bytes": 447672,
+        "deployed_bytes": 761788,
+        "ref_occurrences": 3769126,
+        "donor_hits": 7186972,
+        "digest": "11677879634611804512"
+      },
+      "seq_reg_48": {
+        "distinct_tiles": 4807,
+        "total_origins": 39378,
+        "heavy_anchors": 25,
+        "promoted_bytes": 42896,
+        "light_bytes": 348269,
+        "dna_origin_bytes": 241552,
+        "deployed_bytes": 634244,
+        "ref_occurrences": 3769126,
+        "donor_hits": 7186972,
+        "digest": "11677879634611804512"
+      },
+      "maf_reg_20": {
+        "distinct_tiles": 1048,
+        "total_origins": 93898,
+        "heavy_anchors": 0,
+        "promoted_bytes": 16,
+        "light_bytes": 39349,
+        "dna_origin_bytes": 281316,
+        "deployed_bytes": 322208,
+        "ref_occurrences": 3769126,
+        "donor_hits": 7186972,
+        "digest": "11677879634611804512"
+      },
+      "maf_reg_48": {
+        "distinct_tiles": 577,
+        "total_origins": 39238,
+        "heavy_anchors": 13,
+        "promoted_bytes": 10288,
+        "light_bytes": 43941,
+        "dna_origin_bytes": 125392,
+        "deployed_bytes": 181148,
+        "ref_occurrences": 3769126,
+        "donor_hits": 7186972,
+        "digest": "11677879634611804512"
+      }
+    }
+  },
+  {
+    "locus": "chr19_57486736_57503462",
+    "donor": "HG01167",
+    "prior": false,
+    "records": 155,
+    "arms": {
+      "cdc": {
+        "distinct_tiles": 746,
+        "total_origins": 54308,
+        "heavy_anchors": 1,
+        "promoted_bytes": 1456,
+        "light_bytes": 60373,
+        "dna_origin_bytes": 178100,
+        "deployed_bytes": 241476,
+        "ref_occurrences": 5152452,
+        "donor_hits": 8838446,
+        "digest": "12269292854686011588"
+      },
+      "seq_reg_20": {
+        "distinct_tiles": 10451,
+        "total_origins": 128986,
+        "heavy_anchors": 19,
+        "promoted_bytes": 22776,
+        "light_bytes": 335781,
+        "dna_origin_bytes": 586328,
+        "deployed_bytes": 946432,
+        "ref_occurrences": 5152452,
+        "donor_hits": 8838446,
+        "digest": "12269292854686011588"
+      },
+      "seq_reg_48": {
+        "distinct_tiles": 5478,
+        "total_origins": 53830,
+        "heavy_anchors": 31,
+        "promoted_bytes": 43744,
+        "light_bytes": 397085,
+        "dna_origin_bytes": 306508,
+        "deployed_bytes": 748884,
+        "ref_occurrences": 5152452,
+        "donor_hits": 8838446,
+        "digest": "12269292854686011588"
+      },
+      "maf_reg_20": {
+        "distinct_tiles": 1206,
+        "total_origins": 129286,
+        "heavy_anchors": 1,
+        "promoted_bytes": 1312,
+        "light_bytes": 40461,
+        "dna_origin_bytes": 397716,
+        "deployed_bytes": 441036,
+        "ref_occurrences": 5152452,
+        "donor_hits": 8838446,
+        "digest": "12269292854686011588"
+      },
+      "maf_reg_48": {
+        "distinct_tiles": 645,
+        "total_origins": 54055,
+        "heavy_anchors": 1,
+        "promoted_bytes": 2536,
+        "light_bytes": 47621,
+        "dna_origin_bytes": 174392,
+        "deployed_bytes": 226096,
+        "ref_occurrences": 5152452,
+        "donor_hits": 8838446,
+        "digest": "12269292854686011588"
+      }
+    }
+  },
+  {
+    "locus": "chr19_7636881_7647873",
+    "donor": "HG00344",
+    "prior": false,
+    "records": 155,
+    "arms": {
+      "cdc": {
+        "distinct_tiles": 549,
+        "total_origins": 36943,
+        "heavy_anchors": 0,
+        "promoted_bytes": 16,
+        "light_bytes": 44749,
+        "dna_origin_bytes": 118080,
+        "deployed_bytes": 164392,
+        "ref_occurrences": 3415194,
+        "donor_hits": 6580617,
+        "digest": "16822578960085400635"
+      },
+      "seq_reg_20": {
+        "distinct_tiles": 6142,
+        "total_origins": 85542,
+        "heavy_anchors": 23,
+        "promoted_bytes": 30992,
+        "light_bytes": 192141,
+        "dna_origin_bytes": 362436,
+        "deployed_bytes": 587116,
+        "ref_occurrences": 3415194,
+        "donor_hits": 6580617,
+        "digest": "16822578960085400635"
+      },
+      "seq_reg_48": {
+        "distinct_tiles": 3345,
+        "total_origins": 35668,
+        "heavy_anchors": 28,
+        "promoted_bytes": 50224,
+        "light_bytes": 235429,
+        "dna_origin_bytes": 191240,
+        "deployed_bytes": 478440,
+        "ref_occurrences": 3415194,
+        "donor_hits": 6580617,
+        "digest": "16822578960085400635"
+      },
+      "maf_reg_20": {
+        "distinct_tiles": 856,
+        "total_origins": 85248,
+        "heavy_anchors": 0,
+        "promoted_bytes": 16,
+        "light_bytes": 30117,
+        "dna_origin_bytes": 253380,
+        "deployed_bytes": 285060,
+        "ref_occurrences": 3415194,
+        "donor_hits": 6580617,
+        "digest": "16822578960085400635"
+      },
+      "maf_reg_48": {
+        "distinct_tiles": 444,
+        "total_origins": 35495,
+        "heavy_anchors": 0,
+        "promoted_bytes": 16,
+        "light_bytes": 35397,
+        "dna_origin_bytes": 111252,
+        "deployed_bytes": 148212,
+        "ref_occurrences": 3415194,
+        "donor_hits": 6580617,
+        "digest": "16822578960085400635"
+      }
+    }
+  }
+]

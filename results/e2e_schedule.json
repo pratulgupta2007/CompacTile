@@ -1,0 +1,218 @@
+[
+  {
+    "block": 0,
+    "donor": "NA12812",
+    "slot": 0,
+    "arm": "stock"
+  },
+  {
+    "block": 0,
+    "donor": "NA12812",
+    "slot": 1,
+    "arm": "tile_content"
+  },
+  {
+    "block": 0,
+    "donor": "NA12812",
+    "slot": 2,
+    "arm": "tile_regular"
+  },
+  {
+    "block": 0,
+    "donor": "NA12812",
+    "slot": 3,
+    "arm": "move_rlzsa"
+  },
+  {
+    "block": 0,
+    "donor": "HG00096",
+    "slot": 0,
+    "arm": "tile_regular"
+  },
+  {
+    "block": 0,
+    "donor": "HG00096",
+    "slot": 1,
+    "arm": "move_rlzsa"
+  },
+  {
+    "block": 0,
+    "donor": "HG00096",
+    "slot": 2,
+    "arm": "stock"
+  },
+  {
+    "block": 0,
+    "donor": "HG00096",
+    "slot": 3,
+    "arm": "tile_content"
+  },
+  {
+    "block": 0,
+    "donor": "NA06984",
+    "slot": 0,
+    "arm": "move_rlzsa"
+  },
+  {
+    "block": 0,
+    "donor": "NA06984",
+    "slot": 1,
+    "arm": "tile_regular"
+  },
+  {
+    "block": 0,
+    "donor": "NA06984",
+    "slot": 2,
+    "arm": "tile_content"
+  },
+  {
+    "block": 0,
+    "donor": "NA06984",
+    "slot": 3,
+    "arm": "stock"
+  },
+  {
+    "block": 1,
+    "donor": "HG00096",
+    "slot": 0,
+    "arm": "move_rlzsa"
+  },
+  {
+    "block": 1,
+    "donor": "HG00096",
+    "slot": 1,
+    "arm": "stock"
+  },
+  {
+    "block": 1,
+    "donor": "HG00096",
+    "slot": 2,
+    "arm": "tile_content"
+  },
+  {
+    "block": 1,
+    "donor": "HG00096",
+    "slot": 3,
+    "arm": "tile_regular"
+  },
+  {
+    "block": 1,
+    "donor": "NA06984",
+    "slot": 0,
+    "arm": "tile_regular"
+  },
+  {
+    "block": 1,
+    "donor": "NA06984",
+    "slot": 1,
+    "arm": "tile_content"
+  },
+  {
+    "block": 1,
+    "donor": "NA06984",
+    "slot": 2,
+    "arm": "stock"
+  },
+  {
+    "block": 1,
+    "donor": "NA06984",
+    "slot": 3,
+    "arm": "move_rlzsa"
+  },
+  {
+    "block": 1,
+    "donor": "NA12812",
+    "slot": 0,
+    "arm": "tile_content"
+  },
+  {
+    "block": 1,
+    "donor": "NA12812",
+    "slot": 1,
+    "arm": "tile_regular"
+  },
+  {
+    "block": 1,
+    "donor": "NA12812",
+    "slot": 2,
+    "arm": "move_rlzsa"
+  },
+  {
+    "block": 1,
+    "donor": "NA12812",
+    "slot": 3,
+    "arm": "stock"
+  },
+  {
+    "block": 2,
+    "donor": "NA06984",
+    "slot": 0,
+    "arm": "tile_content"
+  },
+  {
+    "block": 2,
+    "donor": "NA06984",
+    "slot": 1,
+    "arm": "stock"
+  },
+  {
+    "block": 2,
+    "donor": "NA06984",
+    "slot": 2,
+    "arm": "move_rlzsa"
+  },
+  {
+    "block": 2,
+    "donor": "NA06984",
+    "slot": 3,
+    "arm": "tile_regular"
+  },
+  {
+    "block": 2,
+    "donor": "NA12812",
+    "slot": 0,
+    "arm": "tile_regular"
+  },
+  {
+    "block": 2,
+    "donor": "NA12812",
+    "slot": 1,
+    "arm": "move_rlzsa"
+  },
+  {
+    "block": 2,
+    "donor": "NA12812",
+    "slot": 2,
+    "arm": "stock"
+  },
+  {
+    "block": 2,
+    "donor": "NA12812",
+    "slot": 3,
+    "arm": "tile_content"
+  },
+  {
+    "block": 2,
+    "donor": "HG00096",
+    "slot": 0,
+    "arm": "stock"
+  },
+  {
+    "block": 2,
+    "donor": "HG00096",
+    "slot": 1,
+    "arm": "tile_content"
+  },
+  {
+    "block": 2,
+    "donor": "HG00096",
+    "slot": 2,
+    "arm": "tile_regular"
+  },
+  {
+    "block": 2,
+    "donor": "HG00096",
+    "slot": 3,
+    "arm": "move_rlzsa"
+  }
+]

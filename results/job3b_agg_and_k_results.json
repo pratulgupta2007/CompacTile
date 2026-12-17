@@ -1,0 +1,2802 @@
+{
+  "part_a_agg_fairness": {
+    "hla": {
+      "HLA_step1_2k": {
+        "radix": {
+          "verified": {
+            "reads": "2000",
+            "total_distinct_vote_tuples": "41100358",
+            "arms": "4",
+            "agg": "radix"
+          },
+          "summary": {
+            "CDC_tile_chain": {
+              "median_s": 1.71185,
+              "min_s": 1.70859,
+              "max_s": 1.72527,
+              "median_lookup_chain_s": 0.65419,
+              "median_project_s": 0.10058,
+              "median_agg_s": 0.95708,
+              "direct_proj": 1329856140,
+              "deferred_proj": 80867628,
+              "rho": 16.444851578928468,
+              "digest": "14420244601322037669"
+            },
+            "CLMT_tile_chain": {
+              "median_s": 1.6306,
+              "min_s": 1.63033,
+              "max_s": 1.63261,
+              "median_lookup_chain_s": 0.60937,
+              "median_project_s": 0.09175,
+              "median_agg_s": 0.92956,
+              "direct_proj": 1329856140,
+              "deferred_proj": 78442934,
+              "rho": 16.95316674412,
+              "digest": "14420244601322037669"
+            },
+            "PF2_unitig_chain": {
+              "median_s": 16.20056,
+              "min_s": 16.14385,
+              "max_s": 16.2012,
+              "median_lookup_chain_s": 0.07252,
+              "median_project_s": 1.78276,
+              "median_agg_s": 14.34487,
+              "direct_proj": 1329856140,
+              "deferred_proj": 1171605121,
+              "rho": 1.1350719761833474,
+              "digest": "14420244601322037669"
+            },
+            "REG47_tile_chain": {
+              "median_s": 2.64997,
+              "min_s": 2.60397,
+              "max_s": 2.65696,
+              "median_lookup_chain_s": 1.42852,
+              "median_project_s": 0.18363,
+              "median_agg_s": 1.03724,
+              "direct_proj": 1329856140,
+              "deferred_proj": 81035855,
+              "rho": 16.410712764121513,
+              "digest": "14420244601322037669"
+            }
+          },
+          "rows": [
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 0,
+              "slot": 0,
+              "total_s": 1.6306,
+              "lookup_chain_s": 0.60929,
+              "project_s": 0.09175,
+              "agg_s": 0.92956,
+              "direct_proj": 1329856140,
+              "deferred_proj": 78442934,
+              "rho": 16.95316674412,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 0,
+              "slot": 1,
+              "total_s": 1.72527,
+              "lookup_chain_s": 0.6588,
+              "project_s": 0.10089,
+              "agg_s": 0.96559,
+              "direct_proj": 1329856140,
+              "deferred_proj": 80867628,
+              "rho": 16.444851578928468,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 0,
+              "slot": 2,
+              "total_s": 2.65696,
+              "lookup_chain_s": 1.43527,
+              "project_s": 0.18363,
+              "agg_s": 1.03806,
+              "direct_proj": 1329856140,
+              "deferred_proj": 81035855,
+              "rho": 16.410712764121513,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 0,
+              "slot": 3,
+              "total_s": 16.2012,
+              "lookup_chain_s": 0.07252,
+              "project_s": 1.78276,
+              "agg_s": 14.34591,
+              "direct_proj": 1329856140,
+              "deferred_proj": 1171605121,
+              "rho": 1.1350719761833474,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 1,
+              "slot": 0,
+              "total_s": 1.63033,
+              "lookup_chain_s": 0.60937,
+              "project_s": 0.09141,
+              "agg_s": 0.92956,
+              "direct_proj": 1329856140,
+              "deferred_proj": 78442934,
+              "rho": 16.95316674412,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 1,
+              "slot": 1,
+              "total_s": 16.14385,
+              "lookup_chain_s": 0.07225,
+              "project_s": 1.77558,
+              "agg_s": 14.29602,
+              "direct_proj": 1329856140,
+              "deferred_proj": 1171605121,
+              "rho": 1.1350719761833474,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 1,
+              "slot": 2,
+              "total_s": 2.60397,
+              "lookup_chain_s": 1.40467,
+              "project_s": 0.17887,
+              "agg_s": 1.02042,
+              "direct_proj": 1329856140,
+              "deferred_proj": 81035855,
+              "rho": 16.410712764121513,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 1,
+              "slot": 3,
+              "total_s": 1.70859,
+              "lookup_chain_s": 0.65275,
+              "project_s": 0.09962,
+              "agg_s": 0.95622,
+              "direct_proj": 1329856140,
+              "deferred_proj": 80867628,
+              "rho": 16.444851578928468,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 2,
+              "slot": 0,
+              "total_s": 2.64997,
+              "lookup_chain_s": 1.42852,
+              "project_s": 0.18421,
+              "agg_s": 1.03724,
+              "direct_proj": 1329856140,
+              "deferred_proj": 81035855,
+              "rho": 16.410712764121513,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 2,
+              "slot": 1,
+              "total_s": 16.20056,
+              "lookup_chain_s": 0.07262,
+              "project_s": 1.78307,
+              "agg_s": 14.34487,
+              "direct_proj": 1329856140,
+              "deferred_proj": 1171605121,
+              "rho": 1.1350719761833474,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 2,
+              "slot": 2,
+              "total_s": 1.63261,
+              "lookup_chain_s": 0.61004,
+              "project_s": 0.09218,
+              "agg_s": 0.93038,
+              "direct_proj": 1329856140,
+              "deferred_proj": 78442934,
+              "rho": 16.95316674412,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 2,
+              "slot": 3,
+              "total_s": 1.71185,
+              "lookup_chain_s": 0.65419,
+              "project_s": 0.10058,
+              "agg_s": 0.95708,
+              "direct_proj": 1329856140,
+              "deferred_proj": 80867628,
+              "rho": 16.444851578928468,
+              "digest": "14420244601322037669"
+            }
+          ]
+        },
+        "hash": {
+          "verified": {
+            "reads": "2000",
+            "total_distinct_vote_tuples": "41100358",
+            "arms": "4",
+            "agg": "hash"
+          },
+          "summary": {
+            "CDC_tile_chain": {
+              "median_s": 1.68128,
+              "min_s": 1.68038,
+              "max_s": 1.68163,
+              "median_lookup_chain_s": 0.65709,
+              "median_project_s": 0.10049,
+              "median_agg_s": 0.92393,
+              "direct_proj": 1329856140,
+              "deferred_proj": 80867628,
+              "rho": 16.444851578928468,
+              "digest": "14420244601322037669"
+            },
+            "CLMT_tile_chain": {
+              "median_s": 1.61221,
+              "min_s": 1.61205,
+              "max_s": 1.61298,
+              "median_lookup_chain_s": 0.61256,
+              "median_project_s": 0.09229,
+              "median_agg_s": 0.9075,
+              "direct_proj": 1329856140,
+              "deferred_proj": 78442934,
+              "rho": 16.95316674412,
+              "digest": "14420244601322037669"
+            },
+            "PF2_unitig_chain": {
+              "median_s": 6.1551,
+              "min_s": 6.15379,
+              "max_s": 6.15576,
+              "median_lookup_chain_s": 0.06222,
+              "median_project_s": 1.7168,
+              "median_agg_s": 4.37629,
+              "direct_proj": 1329856140,
+              "deferred_proj": 1171605121,
+              "rho": 1.1350719761833474,
+              "digest": "14420244601322037669"
+            },
+            "REG47_tile_chain": {
+              "median_s": 2.5386,
+              "min_s": 2.53766,
+              "max_s": 2.53865,
+              "median_lookup_chain_s": 1.41418,
+              "median_project_s": 0.18097,
+              "median_agg_s": 0.94318,
+              "direct_proj": 1329856140,
+              "deferred_proj": 81035855,
+              "rho": 16.410712764121513,
+              "digest": "14420244601322037669"
+            }
+          },
+          "rows": [
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 0,
+              "slot": 0,
+              "total_s": 1.61205,
+              "lookup_chain_s": 0.61256,
+              "project_s": 0.09229,
+              "agg_s": 0.90721,
+              "direct_proj": 1329856140,
+              "deferred_proj": 78442934,
+              "rho": 16.95316674412,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 0,
+              "slot": 1,
+              "total_s": 1.68038,
+              "lookup_chain_s": 0.6571,
+              "project_s": 0.10049,
+              "agg_s": 0.92279,
+              "direct_proj": 1329856140,
+              "deferred_proj": 80867628,
+              "rho": 16.444851578928468,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 0,
+              "slot": 2,
+              "total_s": 2.53766,
+              "lookup_chain_s": 1.41355,
+              "project_s": 0.1811,
+              "agg_s": 0.94301,
+              "direct_proj": 1329856140,
+              "deferred_proj": 81035855,
+              "rho": 16.410712764121513,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 0,
+              "slot": 3,
+              "total_s": 6.15379,
+              "lookup_chain_s": 0.0622,
+              "project_s": 1.71531,
+              "agg_s": 4.37629,
+              "direct_proj": 1329856140,
+              "deferred_proj": 1171605121,
+              "rho": 1.1350719761833474,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 1,
+              "slot": 0,
+              "total_s": 1.61221,
+              "lookup_chain_s": 0.61244,
+              "project_s": 0.09226,
+              "agg_s": 0.9075,
+              "direct_proj": 1329856140,
+              "deferred_proj": 78442934,
+              "rho": 16.95316674412,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 1,
+              "slot": 1,
+              "total_s": 6.1551,
+              "lookup_chain_s": 0.06226,
+              "project_s": 1.71687,
+              "agg_s": 4.37596,
+              "direct_proj": 1329856140,
+              "deferred_proj": 1171605121,
+              "rho": 1.1350719761833474,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 1,
+              "slot": 2,
+              "total_s": 2.5386,
+              "lookup_chain_s": 1.41445,
+              "project_s": 0.18097,
+              "agg_s": 0.94318,
+              "direct_proj": 1329856140,
+              "deferred_proj": 81035855,
+              "rho": 16.410712764121513,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 1,
+              "slot": 3,
+              "total_s": 1.68128,
+              "lookup_chain_s": 0.65709,
+              "project_s": 0.10023,
+              "agg_s": 0.92396,
+              "direct_proj": 1329856140,
+              "deferred_proj": 80867628,
+              "rho": 16.444851578928468,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 2,
+              "slot": 0,
+              "total_s": 2.53865,
+              "lookup_chain_s": 1.41418,
+              "project_s": 0.18037,
+              "agg_s": 0.94409,
+              "direct_proj": 1329856140,
+              "deferred_proj": 81035855,
+              "rho": 16.410712764121513,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 2,
+              "slot": 1,
+              "total_s": 6.15576,
+              "lookup_chain_s": 0.06222,
+              "project_s": 1.7168,
+              "agg_s": 4.37673,
+              "direct_proj": 1329856140,
+              "deferred_proj": 1171605121,
+              "rho": 1.1350719761833474,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 2,
+              "slot": 2,
+              "total_s": 1.61298,
+              "lookup_chain_s": 0.61291,
+              "project_s": 0.09251,
+              "agg_s": 0.90756,
+              "direct_proj": 1329856140,
+              "deferred_proj": 78442934,
+              "rho": 16.95316674412,
+              "digest": "14420244601322037669"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 2,
+              "slot": 3,
+              "total_s": 1.68163,
+              "lookup_chain_s": 0.65701,
+              "project_s": 0.10069,
+              "agg_s": 0.92393,
+              "direct_proj": 1329856140,
+              "deferred_proj": 80867628,
+              "rho": 16.444851578928468,
+              "digest": "14420244601322037669"
+            }
+          ]
+        },
+        "best_clmt_s": 1.61221,
+        "best_pf2_s": 6.1551,
+        "best_reg47_s": 2.5386
+      },
+      "HLA_minw4_15k": {
+        "radix": {
+          "verified": {
+            "reads": "15108",
+            "total_distinct_vote_tuples": "270685104",
+            "arms": "4",
+            "agg": "radix"
+          },
+          "summary": {
+            "CDC_tile_chain": {
+              "median_s": 7.73959,
+              "min_s": 7.72974,
+              "max_s": 7.77037,
+              "median_lookup_chain_s": 1.54958,
+              "median_project_s": 0.4915,
+              "median_agg_s": 5.69851,
+              "direct_proj": 3123880095,
+              "deferred_proj": 480104042,
+              "rho": 6.506673182726506,
+              "digest": "10841170676232180004"
+            },
+            "CLMT_tile_chain": {
+              "median_s": 7.61111,
+              "min_s": 7.60462,
+              "max_s": 7.64601,
+              "median_lookup_chain_s": 1.46685,
+              "median_project_s": 0.46569,
+              "median_agg_s": 5.67857,
+              "direct_proj": 3123880095,
+              "deferred_proj": 479420557,
+              "rho": 6.515949408902798,
+              "digest": "10841170676232180004"
+            },
+            "PF2_unitig_chain": {
+              "median_s": 35.806,
+              "min_s": 35.79842,
+              "max_s": 35.84921,
+              "median_lookup_chain_s": 0.18359,
+              "median_project_s": 4.37939,
+              "median_agg_s": 31.24308,
+              "direct_proj": 3123880095,
+              "deferred_proj": 2988698401,
+              "rho": 1.045230958719277,
+              "digest": "10841170676232180004"
+            },
+            "REG47_tile_chain": {
+              "median_s": 10.05189,
+              "min_s": 10.02813,
+              "max_s": 10.05812,
+              "median_lookup_chain_s": 3.17184,
+              "median_project_s": 0.79851,
+              "median_agg_s": 6.08154,
+              "direct_proj": 3123880095,
+              "deferred_proj": 481963243,
+              "rho": 6.481573315747649,
+              "digest": "10841170676232180004"
+            }
+          },
+          "rows": [
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 0,
+              "slot": 0,
+              "total_s": 7.60462,
+              "lookup_chain_s": 1.46465,
+              "project_s": 0.46419,
+              "agg_s": 5.67578,
+              "direct_proj": 3123880095,
+              "deferred_proj": 479420557,
+              "rho": 6.515949408902798,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 0,
+              "slot": 1,
+              "total_s": 7.72974,
+              "lookup_chain_s": 1.5456,
+              "project_s": 0.49075,
+              "agg_s": 5.69338,
+              "direct_proj": 3123880095,
+              "deferred_proj": 480104042,
+              "rho": 6.506673182726506,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 0,
+              "slot": 2,
+              "total_s": 10.02813,
+              "lookup_chain_s": 3.16253,
+              "project_s": 0.7965,
+              "agg_s": 6.06911,
+              "direct_proj": 3123880095,
+              "deferred_proj": 481963243,
+              "rho": 6.481573315747649,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 0,
+              "slot": 3,
+              "total_s": 35.79842,
+              "lookup_chain_s": 0.18359,
+              "project_s": 4.3783,
+              "agg_s": 31.23652,
+              "direct_proj": 3123880095,
+              "deferred_proj": 2988698401,
+              "rho": 1.045230958719277,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 1,
+              "slot": 0,
+              "total_s": 7.61111,
+              "lookup_chain_s": 1.46685,
+              "project_s": 0.46569,
+              "agg_s": 5.67857,
+              "direct_proj": 3123880095,
+              "deferred_proj": 479420557,
+              "rho": 6.515949408902798,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 1,
+              "slot": 1,
+              "total_s": 35.806,
+              "lookup_chain_s": 0.18353,
+              "project_s": 4.37939,
+              "agg_s": 31.24308,
+              "direct_proj": 3123880095,
+              "deferred_proj": 2988698401,
+              "rho": 1.045230958719277,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 1,
+              "slot": 2,
+              "total_s": 10.05812,
+              "lookup_chain_s": 3.17297,
+              "project_s": 0.80069,
+              "agg_s": 6.08447,
+              "direct_proj": 3123880095,
+              "deferred_proj": 481963243,
+              "rho": 6.481573315747649,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 1,
+              "slot": 3,
+              "total_s": 7.73959,
+              "lookup_chain_s": 1.54958,
+              "project_s": 0.4915,
+              "agg_s": 5.69851,
+              "direct_proj": 3123880095,
+              "deferred_proj": 480104042,
+              "rho": 6.506673182726506,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 2,
+              "slot": 0,
+              "total_s": 10.05189,
+              "lookup_chain_s": 3.17184,
+              "project_s": 0.79851,
+              "agg_s": 6.08154,
+              "direct_proj": 3123880095,
+              "deferred_proj": 481963243,
+              "rho": 6.481573315747649,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 2,
+              "slot": 1,
+              "total_s": 35.84921,
+              "lookup_chain_s": 0.1849,
+              "project_s": 4.38133,
+              "agg_s": 31.28297,
+              "direct_proj": 3123880095,
+              "deferred_proj": 2988698401,
+              "rho": 1.045230958719277,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 2,
+              "slot": 2,
+              "total_s": 7.64601,
+              "lookup_chain_s": 1.47635,
+              "project_s": 0.47018,
+              "agg_s": 5.69948,
+              "direct_proj": 3123880095,
+              "deferred_proj": 479420557,
+              "rho": 6.515949408902798,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 2,
+              "slot": 3,
+              "total_s": 7.77037,
+              "lookup_chain_s": 1.55666,
+              "project_s": 0.49547,
+              "agg_s": 5.71824,
+              "direct_proj": 3123880095,
+              "deferred_proj": 480104042,
+              "rho": 6.506673182726506,
+              "digest": "10841170676232180004"
+            }
+          ]
+        },
+        "hash": {
+          "verified": {
+            "reads": "15108",
+            "total_distinct_vote_tuples": "270685104",
+            "arms": "4",
+            "agg": "hash"
+          },
+          "summary": {
+            "CDC_tile_chain": {
+              "median_s": 7.79703,
+              "min_s": 7.79617,
+              "max_s": 7.80328,
+              "median_lookup_chain_s": 1.56666,
+              "median_project_s": 0.50737,
+              "median_agg_s": 5.72301,
+              "direct_proj": 3123880095,
+              "deferred_proj": 480104042,
+              "rho": 6.506673182726506,
+              "digest": "10841170676232180004"
+            },
+            "CLMT_tile_chain": {
+              "median_s": 7.65407,
+              "min_s": 7.65359,
+              "max_s": 7.66374,
+              "median_lookup_chain_s": 1.48535,
+              "median_project_s": 0.48258,
+              "median_agg_s": 5.68626,
+              "direct_proj": 3123880095,
+              "deferred_proj": 479420557,
+              "rho": 6.515949408902798,
+              "digest": "10841170676232180004"
+            },
+            "PF2_unitig_chain": {
+              "median_s": 17.80366,
+              "min_s": 17.80329,
+              "max_s": 17.81504,
+              "median_lookup_chain_s": 0.17013,
+              "median_project_s": 4.39076,
+              "median_agg_s": 13.24361,
+              "direct_proj": 3123880095,
+              "deferred_proj": 2988698401,
+              "rho": 1.045230958719277,
+              "digest": "10841170676232180004"
+            },
+            "REG47_tile_chain": {
+              "median_s": 9.90251,
+              "min_s": 9.90061,
+              "max_s": 9.93923,
+              "median_lookup_chain_s": 3.19227,
+              "median_project_s": 0.8312,
+              "median_agg_s": 5.88119,
+              "direct_proj": 3123880095,
+              "deferred_proj": 481963243,
+              "rho": 6.481573315747649,
+              "digest": "10841170676232180004"
+            }
+          },
+          "rows": [
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 0,
+              "slot": 0,
+              "total_s": 7.66374,
+              "lookup_chain_s": 1.48735,
+              "project_s": 0.48394,
+              "agg_s": 5.69246,
+              "direct_proj": 3123880095,
+              "deferred_proj": 479420557,
+              "rho": 6.515949408902798,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 0,
+              "slot": 1,
+              "total_s": 7.80328,
+              "lookup_chain_s": 1.5679,
+              "project_s": 0.50804,
+              "agg_s": 5.72734,
+              "direct_proj": 3123880095,
+              "deferred_proj": 480104042,
+              "rho": 6.506673182726506,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 0,
+              "slot": 2,
+              "total_s": 9.93923,
+              "lookup_chain_s": 3.20306,
+              "project_s": 0.83536,
+              "agg_s": 5.90081,
+              "direct_proj": 3123880095,
+              "deferred_proj": 481963243,
+              "rho": 6.481573315747649,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 0,
+              "slot": 3,
+              "total_s": 17.80329,
+              "lookup_chain_s": 0.16999,
+              "project_s": 4.39076,
+              "agg_s": 13.24253,
+              "direct_proj": 3123880095,
+              "deferred_proj": 2988698401,
+              "rho": 1.045230958719277,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 1,
+              "slot": 0,
+              "total_s": 7.65407,
+              "lookup_chain_s": 1.48535,
+              "project_s": 0.48247,
+              "agg_s": 5.68626,
+              "direct_proj": 3123880095,
+              "deferred_proj": 479420557,
+              "rho": 6.515949408902798,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 1,
+              "slot": 1,
+              "total_s": 17.81504,
+              "lookup_chain_s": 0.17098,
+              "project_s": 4.39139,
+              "agg_s": 13.25267,
+              "direct_proj": 3123880095,
+              "deferred_proj": 2988698401,
+              "rho": 1.045230958719277,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 1,
+              "slot": 2,
+              "total_s": 9.90061,
+              "lookup_chain_s": 3.19202,
+              "project_s": 0.82741,
+              "agg_s": 5.88119,
+              "direct_proj": 3123880095,
+              "deferred_proj": 481963243,
+              "rho": 6.481573315747649,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 1,
+              "slot": 3,
+              "total_s": 7.79703,
+              "lookup_chain_s": 1.56666,
+              "project_s": 0.50737,
+              "agg_s": 5.72301,
+              "direct_proj": 3123880095,
+              "deferred_proj": 480104042,
+              "rho": 6.506673182726506,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 2,
+              "slot": 0,
+              "total_s": 9.90251,
+              "lookup_chain_s": 3.19227,
+              "project_s": 0.8312,
+              "agg_s": 5.87903,
+              "direct_proj": 3123880095,
+              "deferred_proj": 481963243,
+              "rho": 6.481573315747649,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 2,
+              "slot": 1,
+              "total_s": 17.80366,
+              "lookup_chain_s": 0.17013,
+              "project_s": 4.38992,
+              "agg_s": 13.24361,
+              "direct_proj": 3123880095,
+              "deferred_proj": 2988698401,
+              "rho": 1.045230958719277,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 2,
+              "slot": 2,
+              "total_s": 7.65359,
+              "lookup_chain_s": 1.48514,
+              "project_s": 0.48258,
+              "agg_s": 5.68587,
+              "direct_proj": 3123880095,
+              "deferred_proj": 479420557,
+              "rho": 6.515949408902798,
+              "digest": "10841170676232180004"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 2,
+              "slot": 3,
+              "total_s": 7.79617,
+              "lookup_chain_s": 1.56658,
+              "project_s": 0.50734,
+              "agg_s": 5.72225,
+              "direct_proj": 3123880095,
+              "deferred_proj": 480104042,
+              "rho": 6.506673182726506,
+              "digest": "10841170676232180004"
+            }
+          ]
+        },
+        "best_clmt_s": 7.61111,
+        "best_pf2_s": 17.80366,
+        "best_reg47_s": 9.90251
+      },
+      "HLA_step5_15k": {
+        "radix": {
+          "verified": {
+            "reads": "15108",
+            "total_distinct_vote_tuples": "265051785",
+            "arms": "4",
+            "agg": "radix"
+          },
+          "summary": {
+            "CDC_tile_chain": {
+              "median_s": 6.75553,
+              "min_s": 6.74818,
+              "max_s": 6.76553,
+              "median_lookup_chain_s": 0.78723,
+              "median_project_s": 0.44312,
+              "median_agg_s": 5.52519,
+              "direct_proj": 1673122996,
+              "deferred_proj": 467329005,
+              "rho": 3.5801822230143836,
+              "digest": "6781421496964109643"
+            },
+            "CLMT_tile_chain": {
+              "median_s": 6.71272,
+              "min_s": 6.71118,
+              "max_s": 6.7356,
+              "median_lookup_chain_s": 0.75906,
+              "median_project_s": 0.42734,
+              "median_agg_s": 5.52631,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468155896,
+              "rho": 3.573858644728037,
+              "digest": "6781421496964109643"
+            },
+            "PF2_unitig_chain": {
+              "median_s": 20.23647,
+              "min_s": 20.23363,
+              "max_s": 20.26763,
+              "median_lookup_chain_s": 0.09061,
+              "median_project_s": 2.45326,
+              "median_agg_s": 17.69279,
+              "direct_proj": 1673122996,
+              "deferred_proj": 1667476209,
+              "rho": 1.0033864273262323,
+              "digest": "6781421496964109643"
+            },
+            "REG47_tile_chain": {
+              "median_s": 8.17024,
+              "min_s": 8.16877,
+              "max_s": 8.18036,
+              "median_lookup_chain_s": 1.58111,
+              "median_project_s": 0.6976,
+              "median_agg_s": 5.89205,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468329121,
+              "rho": 3.5725367502825005,
+              "digest": "6781421496964109643"
+            }
+          },
+          "rows": [
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 0,
+              "slot": 0,
+              "total_s": 6.71272,
+              "lookup_chain_s": 0.75906,
+              "project_s": 0.42734,
+              "agg_s": 5.52631,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468155896,
+              "rho": 3.573858644728037,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 0,
+              "slot": 1,
+              "total_s": 6.74818,
+              "lookup_chain_s": 0.78534,
+              "project_s": 0.44112,
+              "agg_s": 5.52172,
+              "direct_proj": 1673122996,
+              "deferred_proj": 467329005,
+              "rho": 3.5801822230143836,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 0,
+              "slot": 2,
+              "total_s": 8.16877,
+              "lookup_chain_s": 1.58111,
+              "project_s": 0.6976,
+              "agg_s": 5.89006,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468329121,
+              "rho": 3.5725367502825005,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 0,
+              "slot": 3,
+              "total_s": 20.23647,
+              "lookup_chain_s": 0.09042,
+              "project_s": 2.45326,
+              "agg_s": 17.69279,
+              "direct_proj": 1673122996,
+              "deferred_proj": 1667476209,
+              "rho": 1.0033864273262323,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 1,
+              "slot": 0,
+              "total_s": 6.71118,
+              "lookup_chain_s": 0.75865,
+              "project_s": 0.42699,
+              "agg_s": 5.52554,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468155896,
+              "rho": 3.573858644728037,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 1,
+              "slot": 1,
+              "total_s": 20.26763,
+              "lookup_chain_s": 0.09082,
+              "project_s": 2.45663,
+              "agg_s": 17.72017,
+              "direct_proj": 1673122996,
+              "deferred_proj": 1667476209,
+              "rho": 1.0033864273262323,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 1,
+              "slot": 2,
+              "total_s": 8.17024,
+              "lookup_chain_s": 1.58093,
+              "project_s": 0.69726,
+              "agg_s": 5.89205,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468329121,
+              "rho": 3.5725367502825005,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 1,
+              "slot": 3,
+              "total_s": 6.75553,
+              "lookup_chain_s": 0.78723,
+              "project_s": 0.44312,
+              "agg_s": 5.52519,
+              "direct_proj": 1673122996,
+              "deferred_proj": 467329005,
+              "rho": 3.5801822230143836,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 2,
+              "slot": 0,
+              "total_s": 8.18036,
+              "lookup_chain_s": 1.58335,
+              "project_s": 0.69936,
+              "agg_s": 5.89765,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468329121,
+              "rho": 3.5725367502825005,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 2,
+              "slot": 1,
+              "total_s": 20.23363,
+              "lookup_chain_s": 0.09061,
+              "project_s": 2.45203,
+              "agg_s": 17.69099,
+              "direct_proj": 1673122996,
+              "deferred_proj": 1667476209,
+              "rho": 1.0033864273262323,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 2,
+              "slot": 2,
+              "total_s": 6.7356,
+              "lookup_chain_s": 0.76212,
+              "project_s": 0.42945,
+              "agg_s": 5.54403,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468155896,
+              "rho": 3.573858644728037,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 2,
+              "slot": 3,
+              "total_s": 6.76553,
+              "lookup_chain_s": 0.78797,
+              "project_s": 0.44341,
+              "agg_s": 5.53415,
+              "direct_proj": 1673122996,
+              "deferred_proj": 467329005,
+              "rho": 3.5801822230143836,
+              "digest": "6781421496964109643"
+            }
+          ]
+        },
+        "hash": {
+          "verified": {
+            "reads": "15108",
+            "total_distinct_vote_tuples": "265051785",
+            "arms": "4",
+            "agg": "hash"
+          },
+          "summary": {
+            "CDC_tile_chain": {
+              "median_s": 6.83256,
+              "min_s": 6.83209,
+              "max_s": 6.91798,
+              "median_lookup_chain_s": 0.79752,
+              "median_project_s": 0.46379,
+              "median_agg_s": 5.57125,
+              "direct_proj": 1673122996,
+              "deferred_proj": 467329005,
+              "rho": 3.5801822230143836,
+              "digest": "6781421496964109643"
+            },
+            "CLMT_tile_chain": {
+              "median_s": 6.7641,
+              "min_s": 6.75326,
+              "max_s": 6.80477,
+              "median_lookup_chain_s": 0.76642,
+              "median_project_s": 0.44576,
+              "median_agg_s": 5.55191,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468155896,
+              "rho": 3.573858644728037,
+              "digest": "6781421496964109643"
+            },
+            "PF2_unitig_chain": {
+              "median_s": 11.88862,
+              "min_s": 11.85561,
+              "max_s": 11.94948,
+              "median_lookup_chain_s": 0.08941,
+              "median_project_s": 2.45784,
+              "median_agg_s": 9.34137,
+              "direct_proj": 1673122996,
+              "deferred_proj": 1667476209,
+              "rho": 1.0033864273262323,
+              "digest": "6781421496964109643"
+            },
+            "REG47_tile_chain": {
+              "median_s": 8.0512,
+              "min_s": 8.04335,
+              "max_s": 8.06968,
+              "median_lookup_chain_s": 1.59911,
+              "median_project_s": 0.73283,
+              "median_agg_s": 5.71925,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468329121,
+              "rho": 3.5725367502825005,
+              "digest": "6781421496964109643"
+            }
+          },
+          "rows": [
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 0,
+              "slot": 0,
+              "total_s": 6.80477,
+              "lookup_chain_s": 0.77301,
+              "project_s": 0.45042,
+              "agg_s": 5.58134,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468155896,
+              "rho": 3.573858644728037,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 0,
+              "slot": 1,
+              "total_s": 6.83209,
+              "lookup_chain_s": 0.79731,
+              "project_s": 0.46357,
+              "agg_s": 5.57122,
+              "direct_proj": 1673122996,
+              "deferred_proj": 467329005,
+              "rho": 3.5801822230143836,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 0,
+              "slot": 2,
+              "total_s": 8.0512,
+              "lookup_chain_s": 1.59911,
+              "project_s": 0.73283,
+              "agg_s": 5.71925,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468329121,
+              "rho": 3.5725367502825005,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 0,
+              "slot": 3,
+              "total_s": 11.88862,
+              "lookup_chain_s": 0.08941,
+              "project_s": 2.45784,
+              "agg_s": 9.34137,
+              "direct_proj": 1673122996,
+              "deferred_proj": 1667476209,
+              "rho": 1.0033864273262323,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 1,
+              "slot": 0,
+              "total_s": 6.7641,
+              "lookup_chain_s": 0.76642,
+              "project_s": 0.44576,
+              "agg_s": 5.55191,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468155896,
+              "rho": 3.573858644728037,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 1,
+              "slot": 1,
+              "total_s": 11.94948,
+              "lookup_chain_s": 0.09034,
+              "project_s": 2.47535,
+              "agg_s": 9.38379,
+              "direct_proj": 1673122996,
+              "deferred_proj": 1667476209,
+              "rho": 1.0033864273262323,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 1,
+              "slot": 2,
+              "total_s": 8.04335,
+              "lookup_chain_s": 1.59755,
+              "project_s": 0.7318,
+              "agg_s": 5.714,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468329121,
+              "rho": 3.5725367502825005,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 1,
+              "slot": 3,
+              "total_s": 6.83256,
+              "lookup_chain_s": 0.79752,
+              "project_s": 0.46379,
+              "agg_s": 5.57125,
+              "direct_proj": 1673122996,
+              "deferred_proj": 467329005,
+              "rho": 3.5801822230143836,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "REG47_tile_chain",
+              "rep": 2,
+              "slot": 0,
+              "total_s": 8.06968,
+              "lookup_chain_s": 1.60576,
+              "project_s": 0.73393,
+              "agg_s": 5.73,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468329121,
+              "rho": 3.5725367502825005,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "PF2_unitig_chain",
+              "rep": 2,
+              "slot": 1,
+              "total_s": 11.85561,
+              "lookup_chain_s": 0.0892,
+              "project_s": 2.45368,
+              "agg_s": 9.31273,
+              "direct_proj": 1673122996,
+              "deferred_proj": 1667476209,
+              "rho": 1.0033864273262323,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "CLMT_tile_chain",
+              "rep": 2,
+              "slot": 2,
+              "total_s": 6.75326,
+              "lookup_chain_s": 0.76487,
+              "project_s": 0.44468,
+              "agg_s": 5.5437,
+              "direct_proj": 1673122996,
+              "deferred_proj": 468155896,
+              "rho": 3.573858644728037,
+              "digest": "6781421496964109643"
+            },
+            {
+              "arm": "CDC_tile_chain",
+              "rep": 2,
+              "slot": 3,
+              "total_s": 6.91798,
+              "lookup_chain_s": 0.81189,
+              "project_s": 0.47067,
+              "agg_s": 5.63542,
+              "direct_proj": 1673122996,
+              "deferred_proj": 467329005,
+              "rho": 3.5801822230143836,
+              "digest": "6781421496964109643"
+            }
+          ]
+        },
+        "best_clmt_s": 6.71272,
+        "best_pf2_s": 11.88862,
+        "best_reg47_s": 8.0512
+      }
+    },
+    "chr19_step1": [
+      {
+        "locus": "chr19_16478831_16496167",
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 0.17435,
+            "min_s": 0.17377,
+            "max_s": 0.17439,
+            "median_lookup_chain_s": 0.05612,
+            "median_project_s": 0.01015,
+            "median_agg_s": 0.10792,
+            "direct_proj": 84373311,
+            "deferred_proj": 11370075,
+            "rho": 7.420646829506402,
+            "digest": "15684740505939286935"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.17695,
+            "min_s": 0.17588,
+            "max_s": 0.17719,
+            "median_lookup_chain_s": 0.05796,
+            "median_project_s": 0.01065,
+            "median_agg_s": 0.10816,
+            "direct_proj": 84373311,
+            "deferred_proj": 11418117,
+            "rho": 7.3894242807286,
+            "digest": "15684740505939286935"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.40053,
+            "min_s": 0.40039,
+            "max_s": 0.40065,
+            "median_lookup_chain_s": 0.03493,
+            "median_project_s": 0.05864,
+            "median_agg_s": 0.30693,
+            "direct_proj": 84373311,
+            "deferred_proj": 40099645,
+            "rho": 2.10409122075769,
+            "digest": "15684740505939286935"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.38619,
+            "min_s": 0.38509,
+            "max_s": 0.38753,
+            "median_lookup_chain_s": 0.24604,
+            "median_project_s": 0.02786,
+            "median_agg_s": 0.11228,
+            "direct_proj": 84373311,
+            "deferred_proj": 11438485,
+            "rho": 7.3762662625338935,
+            "digest": "15684740505939286935"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 0.20502,
+            "min_s": 0.20385,
+            "max_s": 0.20672,
+            "median_lookup_chain_s": 0.05854,
+            "median_project_s": 0.01079,
+            "median_agg_s": 0.13569,
+            "direct_proj": 84373311,
+            "deferred_proj": 11370075,
+            "rho": 7.420646829506402,
+            "digest": "15684740505939286935"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.20576,
+            "min_s": 0.20554,
+            "max_s": 0.20614,
+            "median_lookup_chain_s": 0.0594,
+            "median_project_s": 0.01113,
+            "median_agg_s": 0.13521,
+            "direct_proj": 84373311,
+            "deferred_proj": 11418117,
+            "rho": 7.3894242807286,
+            "digest": "15684740505939286935"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.3147,
+            "min_s": 0.31361,
+            "max_s": 0.31933,
+            "median_lookup_chain_s": 0.03538,
+            "median_project_s": 0.05885,
+            "median_agg_s": 0.22048,
+            "direct_proj": 84373311,
+            "deferred_proj": 40099645,
+            "rho": 2.10409122075769,
+            "digest": "15684740505939286935"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.41683,
+            "min_s": 0.41347,
+            "max_s": 0.4226,
+            "median_lookup_chain_s": 0.24827,
+            "median_project_s": 0.02809,
+            "median_agg_s": 0.14047,
+            "direct_proj": 84373311,
+            "deferred_proj": 11438485,
+            "rho": 7.3762662625338935,
+            "digest": "15684740505939286935"
+          }
+        }
+      },
+      {
+        "locus": "chr19_35648323_35664394",
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 0.13916,
+            "min_s": 0.13851,
+            "max_s": 0.13933,
+            "median_lookup_chain_s": 0.03931,
+            "median_project_s": 0.00817,
+            "median_agg_s": 0.09169,
+            "direct_proj": 72062573,
+            "deferred_proj": 9780149,
+            "rho": 7.368248990889607,
+            "digest": "12352447717763879230"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.14172,
+            "min_s": 0.1414,
+            "max_s": 0.14178,
+            "median_lookup_chain_s": 0.04272,
+            "median_project_s": 0.00857,
+            "median_agg_s": 0.09042,
+            "direct_proj": 72062573,
+            "deferred_proj": 9612290,
+            "rho": 7.496920400861813,
+            "digest": "12352447717763879230"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.29821,
+            "min_s": 0.2978,
+            "max_s": 0.30078,
+            "median_lookup_chain_s": 0.03509,
+            "median_project_s": 0.04259,
+            "median_agg_s": 0.22053,
+            "direct_proj": 72062573,
+            "deferred_proj": 28313509,
+            "rho": 2.5451657369632286,
+            "digest": "12352447717763879230"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.3472,
+            "min_s": 0.34716,
+            "max_s": 0.34872,
+            "median_lookup_chain_s": 0.22625,
+            "median_project_s": 0.02661,
+            "median_agg_s": 0.09439,
+            "direct_proj": 72062573,
+            "deferred_proj": 9632888,
+            "rho": 7.480889739401102,
+            "digest": "12352447717763879230"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 0.16717,
+            "min_s": 0.16714,
+            "max_s": 0.16882,
+            "median_lookup_chain_s": 0.04138,
+            "median_project_s": 0.00865,
+            "median_agg_s": 0.11717,
+            "direct_proj": 72062573,
+            "deferred_proj": 9780149,
+            "rho": 7.368248990889607,
+            "digest": "12352447717763879230"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.16943,
+            "min_s": 0.1694,
+            "max_s": 0.17195,
+            "median_lookup_chain_s": 0.04417,
+            "median_project_s": 0.00904,
+            "median_agg_s": 0.11627,
+            "direct_proj": 72062573,
+            "deferred_proj": 9612290,
+            "rho": 7.496920400861813,
+            "digest": "12352447717763879230"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.25391,
+            "min_s": 0.25373,
+            "max_s": 0.25411,
+            "median_lookup_chain_s": 0.03602,
+            "median_project_s": 0.0428,
+            "median_agg_s": 0.17508,
+            "direct_proj": 72062573,
+            "deferred_proj": 28313509,
+            "rho": 2.5451657369632286,
+            "digest": "12352447717763879230"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.37662,
+            "min_s": 0.37636,
+            "max_s": 0.37769,
+            "median_lookup_chain_s": 0.22803,
+            "median_project_s": 0.02683,
+            "median_agg_s": 0.12176,
+            "direct_proj": 72062573,
+            "deferred_proj": 9632888,
+            "rho": 7.480889739401102,
+            "digest": "12352447717763879230"
+          }
+        }
+      },
+      {
+        "locus": "chr19_39238867_39252540",
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 0.04613,
+            "min_s": 0.04601,
+            "max_s": 0.04647,
+            "median_lookup_chain_s": 0.02332,
+            "median_project_s": 0.00234,
+            "median_agg_s": 0.02048,
+            "direct_proj": 44216357,
+            "deferred_proj": 2290276,
+            "rho": 19.306125986562318,
+            "digest": "8377951324252088773"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.04472,
+            "min_s": 0.04419,
+            "max_s": 0.04587,
+            "median_lookup_chain_s": 0.02177,
+            "median_project_s": 0.00228,
+            "median_agg_s": 0.02065,
+            "direct_proj": 44216357,
+            "deferred_proj": 2299524,
+            "rho": 19.228482503335474,
+            "digest": "8377951324252088773"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.08088,
+            "min_s": 0.08085,
+            "max_s": 0.08126,
+            "median_lookup_chain_s": 0.03561,
+            "median_project_s": 0.00802,
+            "median_agg_s": 0.03725,
+            "direct_proj": 44216357,
+            "deferred_proj": 4741813,
+            "rho": 9.324778729148534,
+            "digest": "8377951324252088773"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.08623,
+            "min_s": 0.08493,
+            "max_s": 0.08709,
+            "median_lookup_chain_s": 0.06003,
+            "median_project_s": 0.00506,
+            "median_agg_s": 0.02114,
+            "direct_proj": 44216357,
+            "deferred_proj": 2286224,
+            "rho": 19.34034329094612,
+            "digest": "8377951324252088773"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 0.04622,
+            "min_s": 0.04619,
+            "max_s": 0.04636,
+            "median_lookup_chain_s": 0.02342,
+            "median_project_s": 0.0024,
+            "median_agg_s": 0.0204,
+            "direct_proj": 44216357,
+            "deferred_proj": 2290276,
+            "rho": 19.306125986562318,
+            "digest": "8377951324252088773"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.04658,
+            "min_s": 0.04503,
+            "max_s": 0.04728,
+            "median_lookup_chain_s": 0.02361,
+            "median_project_s": 0.00237,
+            "median_agg_s": 0.0206,
+            "direct_proj": 44216357,
+            "deferred_proj": 2299524,
+            "rho": 19.228482503335474,
+            "digest": "8377951324252088773"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.06923,
+            "min_s": 0.06918,
+            "max_s": 0.06932,
+            "median_lookup_chain_s": 0.03602,
+            "median_project_s": 0.00804,
+            "median_agg_s": 0.0252,
+            "direct_proj": 44216357,
+            "deferred_proj": 4741813,
+            "rho": 9.324778729148534,
+            "digest": "8377951324252088773"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.08713,
+            "min_s": 0.08676,
+            "max_s": 0.08819,
+            "median_lookup_chain_s": 0.06063,
+            "median_project_s": 0.00515,
+            "median_agg_s": 0.02146,
+            "direct_proj": 44216357,
+            "deferred_proj": 2286224,
+            "rho": 19.34034329094612,
+            "digest": "8377951324252088773"
+          }
+        }
+      },
+      {
+        "locus": "chr19_43504943_43527249",
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 0.11472,
+            "min_s": 0.11465,
+            "max_s": 0.11605,
+            "median_lookup_chain_s": 0.04347,
+            "median_project_s": 0.00658,
+            "median_agg_s": 0.06471,
+            "direct_proj": 68723429,
+            "deferred_proj": 7142696,
+            "rho": 9.621497120975048,
+            "digest": "2153676745369478164"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.11607,
+            "min_s": 0.11562,
+            "max_s": 0.11661,
+            "median_lookup_chain_s": 0.04346,
+            "median_project_s": 0.00689,
+            "median_agg_s": 0.06565,
+            "direct_proj": 68723429,
+            "deferred_proj": 7294217,
+            "rho": 9.421632095672503,
+            "digest": "2153676745369478164"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.26988,
+            "min_s": 0.26939,
+            "max_s": 0.27012,
+            "median_lookup_chain_s": 0.03486,
+            "median_project_s": 0.0386,
+            "median_agg_s": 0.19625,
+            "direct_proj": 68723429,
+            "deferred_proj": 25955912,
+            "rho": 2.647698489654303,
+            "digest": "2153676745369478164"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.28945,
+            "min_s": 0.28853,
+            "max_s": 0.28969,
+            "median_lookup_chain_s": 0.20208,
+            "median_project_s": 0.0202,
+            "median_agg_s": 0.06716,
+            "direct_proj": 68723429,
+            "deferred_proj": 7191269,
+            "rho": 9.556509289250618,
+            "digest": "2153676745369478164"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 0.12868,
+            "min_s": 0.12867,
+            "max_s": 0.12921,
+            "median_lookup_chain_s": 0.04435,
+            "median_project_s": 0.00691,
+            "median_agg_s": 0.0775,
+            "direct_proj": 68723429,
+            "deferred_proj": 7142696,
+            "rho": 9.621497120975048,
+            "digest": "2153676745369478164"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.13066,
+            "min_s": 0.1298,
+            "max_s": 0.13184,
+            "median_lookup_chain_s": 0.0456,
+            "median_project_s": 0.00722,
+            "median_agg_s": 0.07784,
+            "direct_proj": 68723429,
+            "deferred_proj": 7294217,
+            "rho": 9.421632095672503,
+            "digest": "2153676745369478164"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.20444,
+            "min_s": 0.20433,
+            "max_s": 0.20451,
+            "median_lookup_chain_s": 0.03556,
+            "median_project_s": 0.03866,
+            "median_agg_s": 0.13023,
+            "direct_proj": 68723429,
+            "deferred_proj": 25955912,
+            "rho": 2.647698489654303,
+            "digest": "2153676745369478164"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.30287,
+            "min_s": 0.30286,
+            "max_s": 0.3039,
+            "median_lookup_chain_s": 0.20214,
+            "median_project_s": 0.02022,
+            "median_agg_s": 0.08061,
+            "direct_proj": 68723429,
+            "deferred_proj": 7191269,
+            "rho": 9.556509289250618,
+            "digest": "2153676745369478164"
+          }
+        }
+      },
+      {
+        "locus": "chr19_48746700_48757222",
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 0.04923,
+            "min_s": 0.04854,
+            "max_s": 0.05091,
+            "median_lookup_chain_s": 0.02822,
+            "median_project_s": 0.00254,
+            "median_agg_s": 0.01851,
+            "direct_proj": 43569279,
+            "deferred_proj": 2164895,
+            "rho": 20.125354347439483,
+            "digest": "14615601348958659475"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.05028,
+            "min_s": 0.04989,
+            "max_s": 0.05315,
+            "median_lookup_chain_s": 0.02922,
+            "median_project_s": 0.00264,
+            "median_agg_s": 0.01843,
+            "direct_proj": 43569279,
+            "deferred_proj": 2165108,
+            "rho": 20.123374445986066,
+            "digest": "14615601348958659475"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.07899,
+            "min_s": 0.07827,
+            "max_s": 0.0791,
+            "median_lookup_chain_s": 0.03798,
+            "median_project_s": 0.00737,
+            "median_agg_s": 0.03359,
+            "direct_proj": 43569279,
+            "deferred_proj": 4476448,
+            "rho": 9.733002371523137,
+            "digest": "14615601348958659475"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.17585,
+            "min_s": 0.17559,
+            "max_s": 0.17702,
+            "median_lookup_chain_s": 0.14746,
+            "median_project_s": 0.00917,
+            "median_agg_s": 0.01922,
+            "direct_proj": 43569279,
+            "deferred_proj": 2146492,
+            "rho": 20.29789954959068,
+            "digest": "14615601348958659475"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 0.04942,
+            "min_s": 0.04849,
+            "max_s": 0.04999,
+            "median_lookup_chain_s": 0.02809,
+            "median_project_s": 0.00261,
+            "median_agg_s": 0.01871,
+            "direct_proj": 43569279,
+            "deferred_proj": 2164895,
+            "rho": 20.125354347439483,
+            "digest": "14615601348958659475"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.05034,
+            "min_s": 0.04941,
+            "max_s": 0.05044,
+            "median_lookup_chain_s": 0.0289,
+            "median_project_s": 0.00271,
+            "median_agg_s": 0.01856,
+            "direct_proj": 43569279,
+            "deferred_proj": 2165108,
+            "rho": 20.123374445986066,
+            "digest": "14615601348958659475"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.07091,
+            "min_s": 0.07061,
+            "max_s": 0.0717,
+            "median_lookup_chain_s": 0.03796,
+            "median_project_s": 0.00739,
+            "median_agg_s": 0.02558,
+            "direct_proj": 43569279,
+            "deferred_proj": 4476448,
+            "rho": 9.733002371523137,
+            "digest": "14615601348958659475"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.17602,
+            "min_s": 0.17358,
+            "max_s": 0.18099,
+            "median_lookup_chain_s": 0.14634,
+            "median_project_s": 0.00934,
+            "median_agg_s": 0.02047,
+            "direct_proj": 43569279,
+            "deferred_proj": 2146492,
+            "rho": 20.29789954959068,
+            "digest": "14615601348958659475"
+          }
+        }
+      },
+      {
+        "locus": "chr19_49952015_49977744",
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 0.05962,
+            "min_s": 0.05937,
+            "max_s": 0.06494,
+            "median_lookup_chain_s": 0.02735,
+            "median_project_s": 0.0032,
+            "median_agg_s": 0.02905,
+            "direct_proj": 50308562,
+            "deferred_proj": 3184118,
+            "rho": 15.799842216902766,
+            "digest": "1518847875725026400"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.05858,
+            "min_s": 0.05841,
+            "max_s": 0.06217,
+            "median_lookup_chain_s": 0.02552,
+            "median_project_s": 0.00325,
+            "median_agg_s": 0.02981,
+            "direct_proj": 50308562,
+            "deferred_proj": 3303135,
+            "rho": 15.230549765601467,
+            "digest": "1518847875725026400"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.11046,
+            "min_s": 0.1104,
+            "max_s": 0.11052,
+            "median_lookup_chain_s": 0.03487,
+            "median_project_s": 0.01275,
+            "median_agg_s": 0.0628,
+            "direct_proj": 50308562,
+            "deferred_proj": 8022092,
+            "rho": 6.271252187085364,
+            "digest": "1518847875725026400"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.13333,
+            "min_s": 0.1323,
+            "max_s": 0.13463,
+            "median_lookup_chain_s": 0.09461,
+            "median_project_s": 0.00839,
+            "median_agg_s": 0.03031,
+            "direct_proj": 50308562,
+            "deferred_proj": 3208413,
+            "rho": 15.680201395518594,
+            "digest": "1518847875725026400"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 0.06268,
+            "min_s": 0.06251,
+            "max_s": 0.06514,
+            "median_lookup_chain_s": 0.0281,
+            "median_project_s": 0.00335,
+            "median_agg_s": 0.03117,
+            "direct_proj": 50308562,
+            "deferred_proj": 3184118,
+            "rho": 15.799842216902766,
+            "digest": "1518847875725026400"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.06061,
+            "min_s": 0.06038,
+            "max_s": 0.06102,
+            "median_lookup_chain_s": 0.02591,
+            "median_project_s": 0.00338,
+            "median_agg_s": 0.03132,
+            "direct_proj": 50308562,
+            "deferred_proj": 3303135,
+            "rho": 15.230549765601467,
+            "digest": "1518847875725026400"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.09303,
+            "min_s": 0.09283,
+            "max_s": 0.09319,
+            "median_lookup_chain_s": 0.03524,
+            "median_project_s": 0.01277,
+            "median_agg_s": 0.04495,
+            "direct_proj": 50308562,
+            "deferred_proj": 8022092,
+            "rho": 6.271252187085364,
+            "digest": "1518847875725026400"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.13632,
+            "min_s": 0.13537,
+            "max_s": 0.13666,
+            "median_lookup_chain_s": 0.0954,
+            "median_project_s": 0.00848,
+            "median_agg_s": 0.03247,
+            "direct_proj": 50308562,
+            "deferred_proj": 3208413,
+            "rho": 15.680201395518594,
+            "digest": "1518847875725026400"
+          }
+        }
+      },
+      {
+        "locus": "chr19_55132698_55149206",
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 0.08703,
+            "min_s": 0.08604,
+            "max_s": 0.08711,
+            "median_lookup_chain_s": 0.03972,
+            "median_project_s": 0.00481,
+            "median_agg_s": 0.04245,
+            "direct_proj": 54919623,
+            "deferred_proj": 4686777,
+            "rho": 11.717993623336463,
+            "digest": "752894734926417400"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.08467,
+            "min_s": 0.0839,
+            "max_s": 0.08481,
+            "median_lookup_chain_s": 0.03634,
+            "median_project_s": 0.00466,
+            "median_agg_s": 0.04367,
+            "direct_proj": 54919623,
+            "deferred_proj": 4853080,
+            "rho": 11.316447081028954,
+            "digest": "752894734926417400"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.17873,
+            "min_s": 0.17872,
+            "max_s": 0.17888,
+            "median_lookup_chain_s": 0.0346,
+            "median_project_s": 0.02422,
+            "median_agg_s": 0.11991,
+            "direct_proj": 54919623,
+            "deferred_proj": 15779205,
+            "rho": 3.4805063372964606,
+            "digest": "752894734926417400"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.43681,
+            "min_s": 0.43675,
+            "max_s": 0.43682,
+            "median_lookup_chain_s": 0.36457,
+            "median_project_s": 0.02802,
+            "median_agg_s": 0.04422,
+            "direct_proj": 54919623,
+            "deferred_proj": 4700168,
+            "rho": 11.684608507610792,
+            "digest": "752894734926417400"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 0.0948,
+            "min_s": 0.0944,
+            "max_s": 0.09642,
+            "median_lookup_chain_s": 0.04016,
+            "median_project_s": 0.00503,
+            "median_agg_s": 0.0497,
+            "direct_proj": 54919623,
+            "deferred_proj": 4686777,
+            "rho": 11.717993623336463,
+            "digest": "752894734926417400"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.09143,
+            "min_s": 0.09106,
+            "max_s": 0.09246,
+            "median_lookup_chain_s": 0.03617,
+            "median_project_s": 0.00491,
+            "median_agg_s": 0.05016,
+            "direct_proj": 54919623,
+            "deferred_proj": 4853080,
+            "rho": 11.316447081028954,
+            "digest": "752894734926417400"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.13733,
+            "min_s": 0.13716,
+            "max_s": 0.13741,
+            "median_lookup_chain_s": 0.03517,
+            "median_project_s": 0.02428,
+            "median_agg_s": 0.07782,
+            "direct_proj": 54919623,
+            "deferred_proj": 15779205,
+            "rho": 3.4805063372964606,
+            "digest": "752894734926417400"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.44809,
+            "min_s": 0.44768,
+            "max_s": 0.44979,
+            "median_lookup_chain_s": 0.36583,
+            "median_project_s": 0.02812,
+            "median_agg_s": 0.05416,
+            "direct_proj": 54919623,
+            "deferred_proj": 4700168,
+            "rho": 11.684608507610792,
+            "digest": "752894734926417400"
+          }
+        }
+      },
+      {
+        "locus": "chr19_571180_583493",
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 0.04267,
+            "min_s": 0.04243,
+            "max_s": 0.04368,
+            "median_lookup_chain_s": 0.02729,
+            "median_project_s": 0.00201,
+            "median_agg_s": 0.01357,
+            "direct_proj": 40189955,
+            "deferred_proj": 1543700,
+            "rho": 26.03482218047548,
+            "digest": "8418100216980535053"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.04097,
+            "min_s": 0.04016,
+            "max_s": 0.04266,
+            "median_lookup_chain_s": 0.02573,
+            "median_project_s": 0.00184,
+            "median_agg_s": 0.01311,
+            "direct_proj": 40189955,
+            "deferred_proj": 1516328,
+            "rho": 26.50478986076891,
+            "digest": "8418100216980535053"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.0618,
+            "min_s": 0.06105,
+            "max_s": 0.06329,
+            "median_lookup_chain_s": 0.03668,
+            "median_project_s": 0.00507,
+            "median_agg_s": 0.01971,
+            "direct_proj": 40189955,
+            "deferred_proj": 2635298,
+            "rho": 15.250630099518157,
+            "digest": "8418100216980535053"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.13793,
+            "min_s": 0.13741,
+            "max_s": 0.13799,
+            "median_lookup_chain_s": 0.11661,
+            "median_project_s": 0.00681,
+            "median_agg_s": 0.01445,
+            "direct_proj": 40189955,
+            "deferred_proj": 1546291,
+            "rho": 25.991197646497326,
+            "digest": "8418100216980535053"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 0.04094,
+            "min_s": 0.04009,
+            "max_s": 0.04413,
+            "median_lookup_chain_s": 0.02834,
+            "median_project_s": 0.00204,
+            "median_agg_s": 0.01056,
+            "direct_proj": 40189955,
+            "deferred_proj": 1543700,
+            "rho": 26.03482218047548,
+            "digest": "8418100216980535053"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.03767,
+            "min_s": 0.03675,
+            "max_s": 0.03989,
+            "median_lookup_chain_s": 0.02557,
+            "median_project_s": 0.00189,
+            "median_agg_s": 0.01044,
+            "direct_proj": 40189955,
+            "deferred_proj": 1516328,
+            "rho": 26.50478986076891,
+            "digest": "8418100216980535053"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.05576,
+            "min_s": 0.05551,
+            "max_s": 0.06072,
+            "median_lookup_chain_s": 0.03813,
+            "median_project_s": 0.00519,
+            "median_agg_s": 0.01264,
+            "direct_proj": 40189955,
+            "deferred_proj": 2635298,
+            "rho": 15.250630099518157,
+            "digest": "8418100216980535053"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.13529,
+            "min_s": 0.13461,
+            "max_s": 0.13906,
+            "median_lookup_chain_s": 0.11636,
+            "median_project_s": 0.00697,
+            "median_agg_s": 0.01196,
+            "direct_proj": 40189955,
+            "deferred_proj": 1546291,
+            "rho": 25.991197646497326,
+            "digest": "8418100216980535053"
+          }
+        }
+      },
+      {
+        "locus": "chr19_57486736_57503462",
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 0.05693,
+            "min_s": 0.05602,
+            "max_s": 0.05719,
+            "median_lookup_chain_s": 0.03006,
+            "median_project_s": 0.00289,
+            "median_agg_s": 0.02343,
+            "direct_proj": 52429062,
+            "deferred_proj": 2521714,
+            "rho": 20.79104212452324,
+            "digest": "2468418319286827782"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.0593,
+            "min_s": 0.05782,
+            "max_s": 0.05987,
+            "median_lookup_chain_s": 0.03205,
+            "median_project_s": 0.00312,
+            "median_agg_s": 0.02402,
+            "direct_proj": 52429062,
+            "deferred_proj": 2566020,
+            "rho": 20.432055089204294,
+            "digest": "2468418319286827782"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.0905,
+            "min_s": 0.08959,
+            "max_s": 0.09082,
+            "median_lookup_chain_s": 0.03514,
+            "median_project_s": 0.00958,
+            "median_agg_s": 0.04577,
+            "direct_proj": 52429062,
+            "deferred_proj": 5650845,
+            "rho": 9.278092391491892,
+            "digest": "2468418319286827782"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.18072,
+            "min_s": 0.17881,
+            "max_s": 0.18256,
+            "median_lookup_chain_s": 0.14594,
+            "median_project_s": 0.00983,
+            "median_agg_s": 0.02495,
+            "direct_proj": 52429062,
+            "deferred_proj": 2519194,
+            "rho": 20.81183981860865,
+            "digest": "2468418319286827782"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 0.05669,
+            "min_s": 0.05593,
+            "max_s": 0.05952,
+            "median_lookup_chain_s": 0.03147,
+            "median_project_s": 0.00297,
+            "median_agg_s": 0.02249,
+            "direct_proj": 52429062,
+            "deferred_proj": 2521714,
+            "rho": 20.79104212452324,
+            "digest": "2468418319286827782"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.05763,
+            "min_s": 0.05753,
+            "max_s": 0.05773,
+            "median_lookup_chain_s": 0.03217,
+            "median_project_s": 0.0032,
+            "median_agg_s": 0.02225,
+            "direct_proj": 52429062,
+            "deferred_proj": 2566020,
+            "rho": 20.432055089204294,
+            "digest": "2468418319286827782"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.07304,
+            "min_s": 0.07292,
+            "max_s": 0.07308,
+            "median_lookup_chain_s": 0.03497,
+            "median_project_s": 0.00947,
+            "median_agg_s": 0.02858,
+            "direct_proj": 52429062,
+            "deferred_proj": 5650845,
+            "rho": 9.278092391491892,
+            "digest": "2468418319286827782"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.1789,
+            "min_s": 0.17865,
+            "max_s": 0.17965,
+            "median_lookup_chain_s": 0.14559,
+            "median_project_s": 0.00976,
+            "median_agg_s": 0.02352,
+            "direct_proj": 52429062,
+            "deferred_proj": 2519194,
+            "rho": 20.81183981860865,
+            "digest": "2468418319286827782"
+          }
+        }
+      },
+      {
+        "locus": "chr19_7636881_7647873",
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 0.05069,
+            "min_s": 0.04877,
+            "max_s": 0.05103,
+            "median_lookup_chain_s": 0.03076,
+            "median_project_s": 0.00259,
+            "median_agg_s": 0.01734,
+            "direct_proj": 41784527,
+            "deferred_proj": 2024227,
+            "rho": 20.64221404022375,
+            "digest": "13124412675609076760"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.04861,
+            "min_s": 0.04735,
+            "max_s": 0.04962,
+            "median_lookup_chain_s": 0.02881,
+            "median_project_s": 0.00257,
+            "median_agg_s": 0.01723,
+            "direct_proj": 41784527,
+            "deferred_proj": 2028334,
+            "rho": 20.60041738688007,
+            "digest": "13124412675609076760"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.08408,
+            "min_s": 0.08408,
+            "max_s": 0.08435,
+            "median_lookup_chain_s": 0.0387,
+            "median_project_s": 0.00826,
+            "median_agg_s": 0.03712,
+            "direct_proj": 41784527,
+            "deferred_proj": 4788690,
+            "rho": 8.72566965078132,
+            "digest": "13124412675609076760"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.12903,
+            "min_s": 0.12784,
+            "max_s": 0.13147,
+            "median_lookup_chain_s": 0.10416,
+            "median_project_s": 0.00679,
+            "median_agg_s": 0.01808,
+            "direct_proj": 41784527,
+            "deferred_proj": 2000722,
+            "rho": 20.884724114594633,
+            "digest": "13124412675609076760"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 0.05429,
+            "min_s": 0.04909,
+            "max_s": 0.05609,
+            "median_lookup_chain_s": 0.03364,
+            "median_project_s": 0.00268,
+            "median_agg_s": 0.01796,
+            "direct_proj": 41784527,
+            "deferred_proj": 2024227,
+            "rho": 20.64221404022375,
+            "digest": "13124412675609076760"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 0.05063,
+            "min_s": 0.04865,
+            "max_s": 0.05072,
+            "median_lookup_chain_s": 0.03038,
+            "median_project_s": 0.00263,
+            "median_agg_s": 0.01762,
+            "direct_proj": 41784527,
+            "deferred_proj": 2028334,
+            "rho": 20.60041738688007,
+            "digest": "13124412675609076760"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 0.07258,
+            "min_s": 0.07244,
+            "max_s": 0.07258,
+            "median_lookup_chain_s": 0.03903,
+            "median_project_s": 0.00828,
+            "median_agg_s": 0.02524,
+            "direct_proj": 41784527,
+            "deferred_proj": 4788690,
+            "rho": 8.72566965078132,
+            "digest": "13124412675609076760"
+          },
+          "REG47_tile_chain": {
+            "median_s": 0.13264,
+            "min_s": 0.12888,
+            "max_s": 0.13291,
+            "median_lookup_chain_s": 0.1065,
+            "median_project_s": 0.00687,
+            "median_agg_s": 0.01922,
+            "direct_proj": 41784527,
+            "deferred_proj": 2000722,
+            "rho": 20.884724114594633,
+            "digest": "13124412675609076760"
+          }
+        }
+      }
+    ],
+    "mhc_n50": {
+      "MHC_N50_step1": {
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 1.84665,
+            "min_s": 1.84105,
+            "max_s": 1.84783,
+            "median_lookup_chain_s": 0.78435,
+            "median_project_s": 0.16927,
+            "median_agg_s": 0.89199,
+            "direct_proj": 293492723,
+            "deferred_proj": 65687883,
+            "rho": 4.467988761336699,
+            "digest": "5204572672895720627"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 1.90077,
+            "min_s": 1.89794,
+            "max_s": 1.90534,
+            "median_lookup_chain_s": 0.80861,
+            "median_project_s": 0.18302,
+            "median_agg_s": 0.90913,
+            "direct_proj": 293492723,
+            "deferred_proj": 67148529,
+            "rho": 4.370798993973494,
+            "digest": "5204572672895720627"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 4.40383,
+            "min_s": 4.38962,
+            "max_s": 4.41027,
+            "median_lookup_chain_s": 0.09723,
+            "median_project_s": 0.44439,
+            "median_agg_s": 3.86222,
+            "direct_proj": 293492723,
+            "deferred_proj": 281086971,
+            "rho": 1.0441349236354325,
+            "digest": "5204572672895720627"
+          },
+          "REG47_tile_chain": {
+            "median_s": 1.84001,
+            "min_s": 1.83654,
+            "max_s": 1.86207,
+            "median_lookup_chain_s": 0.78056,
+            "median_project_s": 0.16967,
+            "median_agg_s": 0.88978,
+            "direct_proj": 293492723,
+            "deferred_proj": 65687883,
+            "rho": 4.467988761336699,
+            "digest": "5204572672895720627"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 2.84372,
+            "min_s": 2.83639,
+            "max_s": 2.84392,
+            "median_lookup_chain_s": 0.80486,
+            "median_project_s": 0.20082,
+            "median_agg_s": 1.83756,
+            "direct_proj": 293492723,
+            "deferred_proj": 65687883,
+            "rho": 4.467988761336699,
+            "digest": "5204572672895720627"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 2.88866,
+            "min_s": 2.88098,
+            "max_s": 2.89121,
+            "median_lookup_chain_s": 0.83242,
+            "median_project_s": 0.21655,
+            "median_agg_s": 1.83949,
+            "direct_proj": 293492723,
+            "deferred_proj": 67148529,
+            "rho": 4.370798993973494,
+            "digest": "5204572672895720627"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 3.86072,
+            "min_s": 3.85285,
+            "max_s": 3.86128,
+            "median_lookup_chain_s": 0.10041,
+            "median_project_s": 0.46332,
+            "median_agg_s": 3.29665,
+            "direct_proj": 293492723,
+            "deferred_proj": 281086971,
+            "rho": 1.0441349236354325,
+            "digest": "5204572672895720627"
+          },
+          "REG47_tile_chain": {
+            "median_s": 2.8394,
+            "min_s": 2.82797,
+            "max_s": 2.84157,
+            "median_lookup_chain_s": 0.80297,
+            "median_project_s": 0.20058,
+            "median_agg_s": 1.83525,
+            "direct_proj": 293492723,
+            "deferred_proj": 65687883,
+            "rho": 4.467988761336699,
+            "digest": "5204572672895720627"
+          }
+        },
+        "best_clmt_s": 1.90077,
+        "best_pf2_s": 3.86072
+      },
+      "MHC_N50_minw4": {
+        "radix": {
+          "CDC_tile_chain": {
+            "median_s": 1.37014,
+            "min_s": 1.36938,
+            "max_s": 1.38421,
+            "median_lookup_chain_s": 0.47173,
+            "median_project_s": 0.13462,
+            "median_agg_s": 0.76394,
+            "direct_proj": 148988885,
+            "deferred_proj": 55536664,
+            "rho": 2.6827121809116945,
+            "digest": "15805847435353727332"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 1.43013,
+            "min_s": 1.42651,
+            "max_s": 1.44479,
+            "median_lookup_chain_s": 0.50694,
+            "median_project_s": 0.1451,
+            "median_agg_s": 0.77834,
+            "direct_proj": 148988885,
+            "deferred_proj": 56715902,
+            "rho": 2.6269331835716905,
+            "digest": "15805847435353727332"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 2.18011,
+            "min_s": 2.17643,
+            "max_s": 2.19531,
+            "median_lookup_chain_s": 0.04642,
+            "median_project_s": 0.22206,
+            "median_agg_s": 1.91183,
+            "direct_proj": 148988885,
+            "deferred_proj": 145085396,
+            "rho": 1.0269047685543762,
+            "digest": "15805847435353727332"
+          },
+          "REG47_tile_chain": {
+            "median_s": 1.36824,
+            "min_s": 1.36531,
+            "max_s": 1.37555,
+            "median_lookup_chain_s": 0.47115,
+            "median_project_s": 0.13388,
+            "median_agg_s": 0.76321,
+            "direct_proj": 148988885,
+            "deferred_proj": 55536664,
+            "rho": 2.6827121809116945,
+            "digest": "15805847435353727332"
+          }
+        },
+        "hash": {
+          "CDC_tile_chain": {
+            "median_s": 2.23555,
+            "min_s": 2.23035,
+            "max_s": 2.23616,
+            "median_lookup_chain_s": 0.48755,
+            "median_project_s": 0.1628,
+            "median_agg_s": 1.58283,
+            "direct_proj": 148988885,
+            "deferred_proj": 55536664,
+            "rho": 2.6827121809116945,
+            "digest": "15805847435353727332"
+          },
+          "CLMT_tile_chain": {
+            "median_s": 2.28721,
+            "min_s": 2.28647,
+            "max_s": 2.29314,
+            "median_lookup_chain_s": 0.52219,
+            "median_project_s": 0.17662,
+            "median_agg_s": 1.5882,
+            "direct_proj": 148988885,
+            "deferred_proj": 56715902,
+            "rho": 2.6269331835716905,
+            "digest": "15805847435353727332"
+          },
+          "PF2_unitig_chain": {
+            "median_s": 2.65694,
+            "min_s": 2.65668,
+            "max_s": 2.65801,
+            "median_lookup_chain_s": 0.04973,
+            "median_project_s": 0.23667,
+            "median_agg_s": 2.37055,
+            "direct_proj": 148988885,
+            "deferred_proj": 145085396,
+            "rho": 1.0269047685543762,
+            "digest": "15805847435353727332"
+          },
+          "REG47_tile_chain": {
+            "median_s": 2.23011,
+            "min_s": 2.22949,
+            "max_s": 2.23102,
+            "median_lookup_chain_s": 0.48476,
+            "median_project_s": 0.16244,
+            "median_agg_s": 1.58316,
+            "direct_proj": 148988885,
+            "deferred_proj": 55536664,
+            "rho": 2.6827121809116945,
+            "digest": "15805847435353727332"
+          }
+        },
+        "best_clmt_s": 1.43013,
+        "best_pf2_s": 2.18011
+      }
+    }
+  },
+  "part_b_k_decomp": {
+    "hla": [
+      {
+        "k": 15,
+        "seqs": 28533,
+        "pooled_u_occs": 66141085,
+        "solo_u_occs_est": 409500,
+        "solo_share": 0.0062,
+        "clmt_origins": 2980207,
+        "occ_ratio": 22.1935,
+        "u_dir": 1329646614,
+        "u_def": 1155591835,
+        "u_rho": 1.1506,
+        "t_dir": 1329856140,
+        "t_def": 78442934,
+        "t_rho": 16.9532,
+        "work_ratio": 14.7316
+      },
+      {
+        "k": 21,
+        "seqs": 28533,
+        "pooled_u_occs": 57968119,
+        "solo_u_occs_est": 166179,
+        "solo_share": 0.0029,
+        "clmt_origins": 2980207,
+        "occ_ratio": 19.451,
+        "u_dir": 999360241,
+        "u_def": 814494157,
+        "u_rho": 1.227,
+        "t_dir": 999589532,
+        "t_def": 57831041,
+        "t_rho": 17.2847,
+        "work_ratio": 14.084
+      },
+      {
+        "k": 31,
+        "seqs": 28533,
+        "pooled_u_occs": 50595960,
+        "solo_u_occs_est": 69003,
+        "solo_share": 0.0014,
+        "clmt_origins": 2980207,
+        "occ_ratio": 16.9773,
+        "u_dir": 674350509,
+        "u_def": 511410428,
+        "u_rho": 1.3186,
+        "t_dir": 674656419,
+        "t_def": 37295257,
+        "t_rho": 18.0896,
+        "work_ratio": 13.7125
+      }
+    ],
+    "chr19": [
+      {
+        "k": 15,
+        "pooled_u_occs": 2493084,
+        "solo_u_occs_est": 1830856,
+        "solo_share": 0.734373972156574,
+        "clmt_origins": 537901,
+        "occ_ratio": 4.634838009224746,
+        "u_rho": 3.8661728176905177,
+        "t_rho": 11.742920803576952,
+        "work_ratio": 3.037350205827493
+      },
+      {
+        "k": 21,
+        "pooled_u_occs": 1408693,
+        "solo_u_occs_est": 748219,
+        "solo_share": 0.5311441172775048,
+        "clmt_origins": 537901,
+        "occ_ratio": 2.618870386929937,
+        "u_rho": 9.946046383202523,
+        "t_rho": 20.169860615690148,
+        "work_ratio": 2.027927463695948
+      },
+      {
+        "k": 31,
+        "pooled_u_occs": 821693,
+        "solo_u_occs_est": 193505,
+        "solo_share": 0.2354954952762163,
+        "clmt_origins": 537901,
+        "occ_ratio": 1.5275915084746077,
+        "u_rho": 23.338747943686336,
+        "t_rho": 28.39100051673068,
+        "work_ratio": 1.2164748762544948
+      }
+    ],
+    "mhc": [
+      {
+        "k": 15,
+        "seqs": 10,
+        "pooled_u_occs": 12228193,
+        "solo_u_occs_est": 11019065,
+        "solo_share": 0.9011,
+        "clmt_origins": 1029160,
+        "occ_ratio": 11.8817,
+        "u_dir": 58632348,
+        "u_def": 56237498,
+        "u_rho": 1.0426,
+        "t_dir": 58632348,
+        "t_def": 13422637,
+        "t_rho": 4.3682,
+        "work_ratio": 4.1898,
+        "N": 10
+      },
+      {
+        "k": 21,
+        "seqs": 10,
+        "pooled_u_occs": 5095067,
+        "solo_u_occs_est": 4234122,
+        "solo_share": 0.831,
+        "clmt_origins": 1029160,
+        "occ_ratio": 4.9507,
+        "u_dir": 15620568,
+        "u_def": 13086835,
+        "u_rho": 1.1936,
+        "t_dir": 15620568,
+        "t_def": 3117606,
+        "t_rho": 5.0104,
+        "work_ratio": 4.1977,
+        "N": 10
+      },
+      {
+        "k": 31,
+        "seqs": 10,
+        "pooled_u_occs": 2408856,
+        "solo_u_occs_est": 1665033,
+        "solo_share": 0.6912,
+        "clmt_origins": 1029160,
+        "occ_ratio": 2.3406,
+        "u_dir": 3822842,
+        "u_def": 1595801,
+        "u_rho": 2.3956,
+        "t_dir": 3822842,
+        "t_def": 405429,
+        "t_rho": 9.4291,
+        "work_ratio": 3.9361,
+        "N": 10
+      },
+      {
+        "k": 15,
+        "seqs": 50,
+        "pooled_u_occs": 64029235,
+        "solo_u_occs_est": 55235544,
+        "solo_share": 0.8627,
+        "clmt_origins": 5150744,
+        "occ_ratio": 12.4311,
+        "u_dir": 293492723,
+        "u_def": 281858594,
+        "u_rho": 1.0413,
+        "t_dir": 293492723,
+        "t_def": 67148529,
+        "t_rho": 4.3708,
+        "work_ratio": 4.1975,
+        "N": 50
+      },
+      {
+        "k": 21,
+        "seqs": 50,
+        "pooled_u_occs": 27723806,
+        "solo_u_occs_est": 21244547,
+        "solo_share": 0.7663,
+        "clmt_origins": 5150744,
+        "occ_ratio": 5.3825,
+        "u_dir": 78223293,
+        "u_def": 65832327,
+        "u_rho": 1.1882,
+        "t_dir": 78223293,
+        "t_def": 15618697,
+        "t_rho": 5.0083,
+        "work_ratio": 4.215,
+        "N": 50
+      },
+      {
+        "k": 31,
+        "seqs": 50,
+        "pooled_u_occs": 14137177,
+        "solo_u_occs_est": 8356225,
+        "solo_share": 0.5911,
+        "clmt_origins": 5150744,
+        "occ_ratio": 2.7447,
+        "u_dir": 19108810,
+        "u_def": 8154488,
+        "u_rho": 2.3433,
+        "t_dir": 19108810,
+        "t_def": 2030792,
+        "t_rho": 9.4095,
+        "work_ratio": 4.0154,
+        "N": 50
+      },
+      {
+        "k": 15,
+        "seqs": 100,
+        "pooled_u_occs": 129953702,
+        "solo_u_occs_est": 110316200,
+        "solo_share": 0.8489,
+        "clmt_origins": 10293813,
+        "occ_ratio": 12.6244,
+        "u_dir": 586447238,
+        "u_def": 563407867,
+        "u_rho": 1.0409,
+        "t_dir": 586447238,
+        "t_def": 134150162,
+        "t_rho": 4.3716,
+        "work_ratio": 4.1998,
+        "N": 100
+      },
+      {
+        "k": 21,
+        "seqs": 100,
+        "pooled_u_occs": 57028148,
+        "solo_u_occs_est": 42416554,
+        "solo_share": 0.7438,
+        "clmt_origins": 10293813,
+        "occ_ratio": 5.54,
+        "u_dir": 156333589,
+        "u_def": 131734246,
+        "u_rho": 1.1867,
+        "t_dir": 156333589,
+        "t_def": 31209746,
+        "t_rho": 5.0091,
+        "work_ratio": 4.2209,
+        "N": 100
+      },
+      {
+        "k": 31,
+        "seqs": 100,
+        "pooled_u_occs": 29865238,
+        "solo_u_occs_est": 16679045,
+        "solo_share": 0.5585,
+        "clmt_origins": 10293813,
+        "occ_ratio": 2.9013,
+        "u_dir": 38206427,
+        "u_def": 16423335,
+        "u_rho": 2.3264,
+        "t_dir": 38206427,
+        "t_def": 4060150,
+        "t_rho": 9.4101,
+        "work_ratio": 4.045,
+        "N": 100
+      }
+    ]
+  },
+  "elapsed_s": 3960.9557917118073
+}

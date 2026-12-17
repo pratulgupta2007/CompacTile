@@ -1,0 +1,200 @@
+{
+  "chr21_move_rlzsa": {
+    "build": {
+      "bytes": 847919065,
+      "bytes_mib": 808.6386,
+      "build_s": null,
+      "build_rss_gib": null
+    },
+    "load": {
+      "load_s": 0.626453,
+      "load_rss_mib": 944.68,
+      "queries": 50000,
+      "abs_clean": 1000000
+    },
+    "query_peak_rss_mib": 1051.34,
+    "tasks": {
+      "locate_sorted": {
+        "task": "locate_sorted",
+        "median_s": 0.591014,
+        "ns_per_q": 11820.29,
+        "hits": 17338896
+      },
+      "locate_unsorted": {
+        "task": "locate_unsorted",
+        "median_s": 0.365405,
+        "ns_per_q": 7308.1,
+        "hits": 17338896
+      },
+      "count": {
+        "task": "count",
+        "median_s": 0.223324,
+        "ns_per_q": 4466.47,
+        "hits": 17338896
+      },
+      "absent": {
+        "task": "absent",
+        "median_s": 2.059044,
+        "ns_per_q": 2059.04,
+        "hits": 0
+      }
+    }
+  },
+  "chr21_unprojected_scaling": {
+    "N10": {
+      "N": 10,
+      "total_bp": 344215162,
+      "CLMT_clade": {
+        "mode": "clmt",
+        "k": 31,
+        "w": 13,
+        "param": 23,
+        "W_anc": 4096,
+        "ld": 1,
+        "N": 10,
+        "n_clusters": 1,
+        "M_anc": 8142,
+        "flat_build_s": 15.130276,
+        "clade_enc_save_s": 1.921762,
+        "total_build_s": 17.052038,
+        "bytes": 117706668,
+        "bytes_mib": 112.254,
+        "bits_per_bp": 2.7357,
+        "tiles": 943967,
+        "origins": 7278502,
+        "anc_entries": 81387,
+        "build_rss_gib": 1.047
+      },
+      "CLMT_flat": {
+        "mode": "clmt",
+        "k": 31,
+        "w": 13,
+        "param": 23,
+        "build_s": 15.230368,
+        "bytes": 135991933,
+        "tiles": 943967,
+        "origins": 7278502,
+        "heavy": 2559,
+        "mean_bp": 47.29,
+        "disk_mib": 129.692
+      },
+      "Move_r_move": {
+        "build_s": 28.927988,
+        "text_bp": 344215172,
+        "bytes": 346031421,
+        "bytes_mib": 330.0013,
+        "build_rss_gib": 2.426
+      },
+      "piscem_sshash": {
+        "build_s": 38.045,
+        "build_rss_gib": 0.684,
+        "bytes": 95993366,
+        "disk_mib": 91.546
+      }
+    },
+    "N25": {
+      "N": 25,
+      "total_bp": 861120704,
+      "CLMT_clade": {
+        "mode": "clmt",
+        "k": 31,
+        "w": 13,
+        "param": 23,
+        "W_anc": 4096,
+        "ld": 1,
+        "N": 25,
+        "n_clusters": 1,
+        "M_anc": 8341,
+        "flat_build_s": 30.835521,
+        "clade_enc_save_s": 4.915045,
+        "total_build_s": 35.750566,
+        "bytes": 140067996,
+        "bytes_mib": 133.579,
+        "bits_per_bp": 1.3013,
+        "tiles": 1056305,
+        "origins": 18208740,
+        "anc_entries": 206228,
+        "build_rss_gib": 1.744
+      },
+      "CLMT_flat": {
+        "mode": "clmt",
+        "k": 31,
+        "w": 13,
+        "param": 23,
+        "build_s": 30.889444,
+        "bytes": 196652093,
+        "tiles": 1056305,
+        "origins": 18208740,
+        "heavy": 3226,
+        "mean_bp": 47.29,
+        "disk_mib": 187.542
+      },
+      "Move_r_move": {
+        "build_s": 54.62308,
+        "text_bp": 861120729,
+        "bytes": 381492313,
+        "bytes_mib": 363.8194,
+        "build_rss_gib": 5.343
+      },
+      "piscem_sshash": {
+        "build_s": 91.362,
+        "build_rss_gib": 0.874,
+        "bytes": 205330972,
+        "disk_mib": 195.819
+      }
+    },
+    "N50": {
+      "N": 50,
+      "total_bp": 1721277640,
+      "CLMT_clade": {
+        "mode": "clmt",
+        "k": 31,
+        "w": 13,
+        "param": 23,
+        "W_anc": 4096,
+        "ld": 1,
+        "N": 50,
+        "n_clusters": 1,
+        "M_anc": 8369,
+        "flat_build_s": 56.555345,
+        "clade_enc_save_s": 9.908902,
+        "total_build_s": 66.464246,
+        "bytes": 158676716,
+        "bytes_mib": 151.326,
+        "bits_per_bp": 0.7375,
+        "tiles": 1150967,
+        "origins": 36396376,
+        "anc_entries": 413299,
+        "build_rss_gib": 2.878
+      },
+      "CLMT_flat": {
+        "mode": "clmt",
+        "k": 31,
+        "w": 13,
+        "param": 23,
+        "build_s": 56.675781,
+        "bytes": 285406621,
+        "tiles": 1150967,
+        "origins": 36396376,
+        "heavy": 3819,
+        "mean_bp": 47.29,
+        "disk_mib": 272.185
+      },
+      "Move_r_move": {
+        "build_s": 98.795621,
+        "text_bp": 1721277690,
+        "bytes": 406842925,
+        "bytes_mib": 387.9956,
+        "build_rss_gib": 10.179
+      },
+      "piscem_sshash": {
+        "build_s": 179.755,
+        "build_rss_gib": 1.786,
+        "bytes": 405201936,
+        "disk_mib": 386.431
+      }
+    }
+  },
+  "freq_start_ghz": 1.586,
+  "freq_end_ghz": 1.425
+}

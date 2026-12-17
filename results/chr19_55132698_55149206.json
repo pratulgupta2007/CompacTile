@@ -1,0 +1,812 @@
+{
+  "panel": "chr19_55132698_55149206",
+  "donor": "HG01530",
+  "ref_sha": "da45d8acc4a633bb3ff026537bf7575879c38a738a5198eb2e5251d38969ee66",
+  "query_sha": "3a7c3120a55c4c4afae788e74e0355998c3c6ca0938d2a735099ff8fcd1d9be6",
+  "ids_sha": "ffbc7514fdcbad9f7a27b1dccfc00cce2edca614cd60728103eec1f7aea09315",
+  "audit_tuple": "35832 5194860 4096 9170553 6468 155 472 2181",
+  "builds": {
+    "content": {
+      "build_seconds": 0.104062266,
+      "build_rss_kib": 7848,
+      "distinct_tiles": 823,
+      "total_origins": 55159,
+      "heavy_anchors": 4,
+      "promoted_plus_heavy_bytes": 5980,
+      "light_bytes": 65693,
+      "dna_origin_meta_bytes": 183040,
+      "index_file_bytes": 254713,
+      "sha256": "ab55895c65a6ea81347ebcfc198f40d44c3bfcc002f312f5fa5a08a767135315"
+    },
+    "regular": {
+      "build_seconds": 0.297789635,
+      "build_rss_kib": 14744,
+      "distinct_tiles": 14379,
+      "total_origins": 130054,
+      "heavy_anchors": 65,
+      "promoted_plus_heavy_bytes": 83784,
+      "light_bytes": 438133,
+      "dna_origin_meta_bytes": 572984,
+      "index_file_bytes": 1094901,
+      "sha256": "6e3a1f1f865567d433a71663e11c2e6f2e6bd5f9b14601ed3f3a22e21ccd1df1"
+    },
+    "move_rlzsa": {
+      "build_seconds": 0.859292759,
+      "build_rss_kib": 30568,
+      "index_bytes": 358021,
+      "bounds_bytes": 624
+    },
+    "move_move": {
+      "build_seconds": 0.448896962,
+      "build_rss_kib": 28628,
+      "index_bytes": 163105,
+      "bounds_bytes": 624
+    },
+    "pf2_dense": {
+      "build_seconds": 3.653861396,
+      "build_rss_kib": 23668,
+      "num_contigs": 1122,
+      "contig_vec_entries": 276820,
+      "total_unitig_bases": 33624
+    },
+    "pf2_sbv4": {
+      "sparsify_seconds": 0.194737967,
+      "sparsify_rss_kib": 10140,
+      "total_build_seconds": 3.848599363,
+      "total_build_rss_kib": 23668
+    },
+    "pf2_sbv8": {
+      "sparsify_seconds": 0.206187171,
+      "sparsify_rss_kib": 10508,
+      "total_build_seconds": 3.8600485669999998,
+      "total_build_rss_kib": 23668
+    },
+    "pf2_minimal": {
+      "sparsify_seconds": 0.22418953,
+      "sparsify_rss_kib": 10680,
+      "total_build_seconds": 3.878050926,
+      "total_build_rss_kib": 23668
+    }
+  },
+  "pf2_minimal_verified": {
+    "engine_bytes": 966621,
+    "deployed_bytes": 968168,
+    "timed_out": true,
+    "exceeded_wall_s": 15.0,
+    "note": "Unbounded minimal SPT walk exceeded 15 s (>100x slower than TessLocate)."
+  },
+  "arms": {
+    "content_packed": {
+      "audit": "35832 5194860 4096 9170553 6468 155 472 2181",
+      "ids_bytes": 1547,
+      "engine_bytes": 254713,
+      "deployed_bytes": 256260,
+      "files": {
+        "ids": 1547,
+        "content.idx": 254713
+      }
+    },
+    "content_decoded": {
+      "audit": "35832 5194860 4096 9170553 6468 155 472 2181",
+      "ids_bytes": 1547,
+      "engine_bytes": 254713,
+      "deployed_bytes": 256260,
+      "files": {
+        "ids": 1547,
+        "content.idx": 254713
+      }
+    },
+    "regular_packed": {
+      "audit": "35832 5194860 4096 9170553 6468 155 472 2181",
+      "ids_bytes": 1547,
+      "engine_bytes": 1094901,
+      "deployed_bytes": 1096448,
+      "files": {
+        "ids": 1547,
+        "regular.idx": 1094901
+      }
+    },
+    "move_rlzsa": {
+      "audit": "35832 5194860 4096 9170553 6468 155 472 2181",
+      "ids_bytes": 1547,
+      "engine_bytes": 358645,
+      "deployed_bytes": 360192,
+      "files": {
+        "ids": 1547,
+        "move_rlzsa.idx": 358021,
+        "move_rlzsa.idx.bounds": 624
+      }
+    },
+    "move_move": {
+      "audit": "35832 5194860 4096 9170553 6468 155 472 2181",
+      "ids_bytes": 1547,
+      "engine_bytes": 163729,
+      "deployed_bytes": 165276,
+      "files": {
+        "ids": 1547,
+        "move_move.idx": 163105,
+        "move_move.idx.bounds": 624
+      }
+    },
+    "pf2_dense": {
+      "audit": "35832 5194860 4096 9170553 6468 155 472 2181",
+      "ids_bytes": 1547,
+      "engine_bytes": 2935437,
+      "deployed_bytes": 2936984,
+      "files": {
+        "ids": 1547,
+        "pf2_dense/complete_ref_lens.bin": 628,
+        "pf2_dense/ctable.bin": 2217836,
+        "pf2_dense/ctg_offsets.bin": 2704,
+        "pf2_dense/info.json": 989,
+        "pf2_dense/mphf.bin": 12924,
+        "pf2_dense/pos.bin": 35864,
+        "pf2_dense/rank.bin": 4240,
+        "pf2_dense/refAccumLengths.bin": 1248,
+        "pf2_dense/reflengths.bin": 628,
+        "pf2_dense/refseq.bin": 649936,
+        "pf2_dense/seq.bin": 8440
+      }
+    },
+    "pf2_sbv4": {
+      "audit": "35832 5194860 4096 9170553 6468 155 472 2181",
+      "ids_bytes": 1547,
+      "engine_bytes": 1504814,
+      "deployed_bytes": 1506361,
+      "files": {
+        "ids": 1547,
+        "pf2_sbv4/base_index.bin": 665735,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/ctable_info.json": 154,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/ref_names.bin": 2640,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sparse_ctg_is_samp_bv.bin": 163,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sparse_ctg_notsamp_is_pop_bv.bin": 131,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sparse_ctg_notsamp_occs.bin": 1289,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sparse_ctg_notsamp_offsets.bin": 288,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sparse_ctg_notsamp_pred_wm.bin": 76947,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sparse_ctg_notsamp_succ_wm.bin": 102566,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sparse_ctg_sampled_is_pop_bv.bin": 59,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sparse_ctg_sampled_occs.bin": 567040,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sparse_ctg_sampled_offsets.bin": 640,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sparse_ctg_sampled_succ_wm.bin": 35430,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sprase_ctg_notsamp_wm_offsets.bin": 1512,
+        "pf2_sbv4/ctable_sparseWM_s=64_n=64_stridebv_s=4/sprase_ctg_sampled_wm_offsets.bin": 504,
+        "pf2_sbv4/info.json": 917,
+        "pf2_sbv4/k2u_dense/k2u_info.json": 7,
+        "pf2_sbv4/k2u_dense/pos.bin": 35864,
+        "pf2_sbv4/mphf.bin": 12928
+      }
+    },
+    "pf2_sbv8": {
+      "audit": "35832 5194860 4096 9170553 6468 155 472 2181",
+      "ids_bytes": 1547,
+      "engine_bytes": 1241653,
+      "deployed_bytes": 1243200,
+      "files": {
+        "ids": 1547,
+        "pf2_sbv8/base_index.bin": 665735,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/ctable_info.json": 154,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/ref_names.bin": 2640,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sparse_ctg_is_samp_bv.bin": 163,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sparse_ctg_notsamp_is_pop_bv.bin": 147,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sparse_ctg_notsamp_occs.bin": 1568,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sparse_ctg_notsamp_offsets.bin": 336,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sparse_ctg_notsamp_pred_wm.bin": 89787,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sparse_ctg_notsamp_succ_wm.bin": 119686,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sparse_ctg_sampled_is_pop_bv.bin": 43,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sparse_ctg_sampled_occs.bin": 291032,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sparse_ctg_sampled_offsets.bin": 320,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sparse_ctg_sampled_succ_wm.bin": 18310,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sprase_ctg_notsamp_wm_offsets.bin": 1752,
+        "pf2_sbv8/ctable_sparseWM_s=64_n=64_stridebv_s=8/sprase_ctg_sampled_wm_offsets.bin": 264,
+        "pf2_sbv8/info.json": 917,
+        "pf2_sbv8/k2u_dense/k2u_info.json": 7,
+        "pf2_sbv8/k2u_dense/pos.bin": 35864,
+        "pf2_sbv8/mphf.bin": 12928
+      }
+    }
+  },
+  "summary": {
+    "content_packed": {
+      "deployed_bytes": 256260,
+      "engine_bytes": 254713,
+      "median_load_ms": 0.07650948828085,
+      "median_query_s": 0.431920368501,
+      "median_wall_s": 0.4547004775,
+      "median_rss_mib": 9.197265625,
+      "max_rss_mib": 10.1953125
+    },
+    "content_decoded": {
+      "deployed_bytes": 256260,
+      "engine_bytes": 254713,
+      "median_load_ms": 0.2655080024855,
+      "median_query_s": 0.372260285498,
+      "median_wall_s": 0.3951240315,
+      "median_rss_mib": 9.4765625,
+      "max_rss_mib": 9.5703125
+    },
+    "regular_packed": {
+      "deployed_bytes": 1096448,
+      "engine_bytes": 1094901,
+      "median_load_ms": 0.34938700264300004,
+      "median_query_s": 0.607901148993,
+      "median_wall_s": 0.6345445195,
+      "median_rss_mib": 9.81640625,
+      "max_rss_mib": 9.93359375
+    },
+    "move_rlzsa": {
+      "deployed_bytes": 360192,
+      "engine_bytes": 358645,
+      "median_load_ms": 0.544551512576,
+      "median_query_s": 0.6465601019880001,
+      "median_wall_s": 0.6662650065,
+      "median_rss_mib": 10.095703125,
+      "max_rss_mib": 10.18359375
+    },
+    "move_move": {
+      "deployed_bytes": 165276,
+      "engine_bytes": 163729,
+      "median_load_ms": 0.14916248619550002,
+      "median_query_s": 1.1799944915,
+      "median_wall_s": 1.204349718,
+      "median_rss_mib": 9.7578125,
+      "max_rss_mib": 9.82421875
+    },
+    "pf2_dense": {
+      "deployed_bytes": 2936984,
+      "engine_bytes": 2935437,
+      "median_load_ms": 12.6403384929,
+      "median_query_s": 0.316770734993,
+      "median_wall_s": 0.357304907,
+      "median_rss_mib": 16.11328125,
+      "max_rss_mib": 16.69921875
+    },
+    "pf2_sbv4": {
+      "deployed_bytes": 1506361,
+      "engine_bytes": 1504814,
+      "median_load_ms": 1.161847510955,
+      "median_query_s": 8.388691258005,
+      "median_wall_s": 8.4215298465,
+      "median_rss_mib": 12.068359375,
+      "max_rss_mib": 12.1875
+    },
+    "pf2_sbv8": {
+      "deployed_bytes": 1243200,
+      "engine_bytes": 1241653,
+      "median_load_ms": 1.08546249976,
+      "median_query_s": 17.892651698,
+      "median_wall_s": 17.919051824,
+      "median_rss_mib": 11.951171875,
+      "max_rss_mib": 11.9765625
+    }
+  },
+  "rows": [
+    {
+      "rep": 0,
+      "slot": 0,
+      "arm": "content_packed",
+      "load_s": 7.51280167606e-05,
+      "query_s": 0.539222944004,
+      "wall_s": 0.568360037,
+      "rss_kib": 9412,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 0,
+      "slot": 1,
+      "arm": "content_decoded",
+      "load_s": 0.000266809016466,
+      "query_s": 0.479325580003,
+      "wall_s": 0.508706152,
+      "rss_kib": 9652,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 0,
+      "slot": 2,
+      "arm": "regular_packed",
+      "load_s": 0.000348000990925,
+      "query_s": 0.675472100993,
+      "wall_s": 0.7046867,
+      "rss_kib": 10052,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 0,
+      "slot": 3,
+      "arm": "move_rlzsa",
+      "load_s": 0.000542883004528,
+      "query_s": 0.718165526981,
+      "wall_s": 0.735190041,
+      "rss_kib": 10324,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 0,
+      "slot": 4,
+      "arm": "move_move",
+      "load_s": 0.000149239989696,
+      "query_s": 1.30504310603,
+      "wall_s": 1.334330236,
+      "rss_kib": 10036,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 0,
+      "slot": 5,
+      "arm": "pf2_dense",
+      "load_s": 0.0141687919968,
+      "query_s": 0.345352225006,
+      "wall_s": 0.389351912,
+      "rss_kib": 16488,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 0,
+      "slot": 6,
+      "arm": "pf2_sbv4",
+      "load_s": 0.00416374299675,
+      "query_s": 9.381754948,
+      "wall_s": 9.415153227,
+      "rss_kib": 12356,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 0,
+      "slot": 7,
+      "arm": "pf2_sbv8",
+      "load_s": 0.00108576699859,
+      "query_s": 21.723036354,
+      "wall_s": 21.765196831,
+      "rss_kib": 12104,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 1,
+      "slot": 0,
+      "arm": "content_packed",
+      "load_s": 7.65149889048e-05,
+      "query_s": 0.540722615027,
+      "wall_s": 0.566705882,
+      "rss_kib": 9480,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 1,
+      "slot": 1,
+      "arm": "pf2_sbv8",
+      "load_s": 0.00108538501081,
+      "query_s": 22.03827234,
+      "wall_s": 22.066149266,
+      "rss_kib": 12240,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 1,
+      "slot": 2,
+      "arm": "pf2_sbv4",
+      "load_s": 0.00115679501323,
+      "query_s": 9.32953406501,
+      "wall_s": 9.359105783,
+      "rss_kib": 12336,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 1,
+      "slot": 3,
+      "arm": "pf2_dense",
+      "load_s": 0.0141944839852,
+      "query_s": 0.345514783985,
+      "wall_s": 0.392111121,
+      "rss_kib": 16492,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 1,
+      "slot": 4,
+      "arm": "move_move",
+      "load_s": 0.000152252003318,
+      "query_s": 1.31935351199,
+      "wall_s": 1.347675367,
+      "rss_kib": 10040,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 1,
+      "slot": 5,
+      "arm": "move_rlzsa",
+      "load_s": 0.000545779999811,
+      "query_s": 0.718772045017,
+      "wall_s": 0.747623585,
+      "rss_kib": 10400,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 1,
+      "slot": 6,
+      "arm": "regular_packed",
+      "load_s": 0.000350787013303,
+      "query_s": 0.675656585023,
+      "wall_s": 0.704698348,
+      "rss_kib": 10172,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 1,
+      "slot": 7,
+      "arm": "content_decoded",
+      "load_s": 0.000264433008851,
+      "query_s": 0.466000913002,
+      "wall_s": 0.494814585,
+      "rss_kib": 9736,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 2,
+      "slot": 0,
+      "arm": "regular_packed",
+      "load_s": 0.000350773014361,
+      "query_s": 0.675731693016,
+      "wall_s": 0.704547651,
+      "rss_kib": 10048,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 2,
+      "slot": 1,
+      "arm": "move_rlzsa",
+      "load_s": 0.000544753012946,
+      "query_s": 0.718983878993,
+      "wall_s": 0.748271646,
+      "rss_kib": 10352,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 2,
+      "slot": 2,
+      "arm": "move_move",
+      "load_s": 0.000149084982695,
+      "query_s": 1.30430319798,
+      "wall_s": 1.332783209,
+      "rss_kib": 10060,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 2,
+      "slot": 3,
+      "arm": "pf2_dense",
+      "load_s": 0.0141426869959,
+      "query_s": 0.346411610022,
+      "wall_s": 0.402254892,
+      "rss_kib": 16472,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 2,
+      "slot": 4,
+      "arm": "pf2_sbv4",
+      "load_s": 0.0011528400064,
+      "query_s": 9.31334322799,
+      "wall_s": 9.355277666,
+      "rss_kib": 12480,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 2,
+      "slot": 5,
+      "arm": "pf2_sbv8",
+      "load_s": 0.00107184902299,
+      "query_s": 18.267896169,
+      "wall_s": 18.297269252,
+      "rss_kib": 12212,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 2,
+      "slot": 6,
+      "arm": "content_packed",
+      "load_s": 7.65229924582e-05,
+      "query_s": 0.431259282981,
+      "wall_s": 0.453565343,
+      "rss_kib": 9416,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 2,
+      "slot": 7,
+      "arm": "content_decoded",
+      "load_s": 0.000266245973762,
+      "query_s": 0.371562499,
+      "wall_s": 0.394624653,
+      "rss_kib": 9672,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 3,
+      "slot": 0,
+      "arm": "regular_packed",
+      "load_s": 0.000347179011442,
+      "query_s": 0.540113086987,
+      "wall_s": 0.562635421,
+      "rss_kib": 10052,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 3,
+      "slot": 1,
+      "arm": "content_decoded",
+      "load_s": 0.000265240989393,
+      "query_s": 0.372409964999,
+      "wall_s": 0.395601412,
+      "rss_kib": 9800,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 3,
+      "slot": 2,
+      "arm": "content_packed",
+      "load_s": 7.58729875088e-05,
+      "query_s": 0.431765321002,
+      "wall_s": 0.45470724,
+      "rss_kib": 9420,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 3,
+      "slot": 3,
+      "arm": "pf2_sbv8",
+      "load_s": 0.00108176501817,
+      "query_s": 17.517407227,
+      "wall_s": 17.540834396,
+      "rss_kib": 12248,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 3,
+      "slot": 4,
+      "arm": "pf2_sbv4",
+      "load_s": 0.00116492601228,
+      "query_s": 7.46275119999,
+      "wall_s": 7.486532624,
+      "rss_kib": 12360,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 3,
+      "slot": 5,
+      "arm": "pf2_dense",
+      "load_s": 0.0111379899899,
+      "query_s": 0.28818924498,
+      "wall_s": 0.325257902,
+      "rss_kib": 16616,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 3,
+      "slot": 6,
+      "arm": "move_move",
+      "load_s": 0.000150092993863,
+      "query_s": 1.05568578502,
+      "wall_s": 1.075916227,
+      "rss_kib": 9828,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 3,
+      "slot": 7,
+      "arm": "move_rlzsa",
+      "load_s": 0.000544350012206,
+      "query_s": 0.574644979002,
+      "wall_s": 0.597339972,
+      "rss_kib": 10288,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 4,
+      "slot": 0,
+      "arm": "move_move",
+      "load_s": 0.000147820974234,
+      "query_s": 1.043081607,
+      "wall_s": 1.065720638,
+      "rss_kib": 9932,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 4,
+      "slot": 1,
+      "arm": "pf2_dense",
+      "load_s": 0.0110855409876,
+      "query_s": 0.277567393001,
+      "wall_s": 0.312443462,
+      "rss_kib": 16508,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 4,
+      "slot": 2,
+      "arm": "pf2_sbv4",
+      "load_s": 0.00115876900963,
+      "query_s": 7.45604279102,
+      "wall_s": 7.483193267,
+      "rss_kib": 12380,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 4,
+      "slot": 3,
+      "arm": "pf2_sbv8",
+      "load_s": 0.00108553998871,
+      "query_s": 17.314687178,
+      "wall_s": 17.338075245,
+      "rss_kib": 12264,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 4,
+      "slot": 4,
+      "arm": "content_packed",
+      "load_s": 7.65039876569e-05,
+      "query_s": 0.431855031988,
+      "wall_s": 0.454689969,
+      "rss_kib": 9392,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 4,
+      "slot": 5,
+      "arm": "content_decoded",
+      "load_s": 0.000265311013209,
+      "query_s": 0.372110605997,
+      "wall_s": 0.394646651,
+      "rss_kib": 9664,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 4,
+      "slot": 6,
+      "arm": "regular_packed",
+      "load_s": 0.000345449981978,
+      "query_s": 0.540330196993,
+      "wall_s": 0.564541388,
+      "rss_kib": 10116,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 4,
+      "slot": 7,
+      "arm": "move_rlzsa",
+      "load_s": 0.000533740007086,
+      "query_s": 0.574954676995,
+      "wall_s": 0.594658935,
+      "rss_kib": 10428,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 5,
+      "slot": 0,
+      "arm": "move_move",
+      "load_s": 0.000147228012793,
+      "query_s": 1.044589367,
+      "wall_s": 1.066695329,
+      "rss_kib": 9948,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 5,
+      "slot": 1,
+      "arm": "move_rlzsa",
+      "load_s": 0.00355218499317,
+      "query_s": 0.561770980014,
+      "wall_s": 0.594538423,
+      "rss_kib": 10252,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 5,
+      "slot": 2,
+      "arm": "regular_packed",
+      "load_s": 0.000360905018169,
+      "query_s": 0.537234674994,
+      "wall_s": 0.56073656,
+      "rss_kib": 10036,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 5,
+      "slot": 3,
+      "arm": "content_decoded",
+      "load_s": 0.000265704991762,
+      "query_s": 0.371893025003,
+      "wall_s": 0.394568062,
+      "rss_kib": 9796,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 5,
+      "slot": 4,
+      "arm": "content_packed",
+      "load_s": 8.44369933475e-05,
+      "query_s": 0.431985705014,
+      "wall_s": 0.454693715,
+      "rss_kib": 10440,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 5,
+      "slot": 5,
+      "arm": "pf2_sbv8",
+      "load_s": 0.00110047700582,
+      "query_s": 17.466632273,
+      "wall_s": 17.481388642,
+      "rss_kib": 12236,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 5,
+      "slot": 6,
+      "arm": "pf2_sbv4",
+      "load_s": 0.00118034199113,
+      "query_s": 7.46403928802,
+      "wall_s": 7.487782027,
+      "rss_kib": 12264,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    },
+    {
+      "rep": 5,
+      "slot": 7,
+      "arm": "pf2_dense",
+      "load_s": 0.0111301669967,
+      "query_s": 0.280268168019,
+      "wall_s": 0.310973018,
+      "rss_kib": 17100,
+      "hits": 9170553,
+      "digest": "6663616343068449678"
+    }
+  ]
+}

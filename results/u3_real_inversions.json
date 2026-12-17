@@ -1,0 +1,282 @@
+{
+  "loci": {
+    "chr17q21_MAPT": {
+      "chrom": "GRCh38.chr17",
+      "start": 45400000,
+      "end": 46900000,
+      "stats": {
+        "n_haplotypes": 459,
+        "total_bp": 600526029,
+        "total_plus_bp": 564134532,
+        "total_minus_bp": 36391497,
+        "minus_frac_pct": 6.06,
+        "majority_minus_haps": 42,
+        "mixed_internal_inv_haps_gt50kb": 42
+      },
+      "builds": {
+        "clmt_r15_native": {
+          "distinct_tiles": 70111,
+          "origins": 19198859,
+          "heavy_anchors": 715,
+          "build_s": 16.043317,
+          "index_bytes": 79326213,
+          "index_mib": 75.651
+        },
+        "cdc_m16_native": {
+          "distinct_tiles": 104407,
+          "origins": 19422345,
+          "heavy_anchors": 943,
+          "build_s": 6.270287,
+          "index_bytes": 83372689,
+          "index_mib": 79.51
+        },
+        "cdc_m16_whole_canon": {
+          "distinct_tiles": 104407,
+          "origins": 19422345,
+          "heavy_anchors": 943,
+          "build_s": 6.275313,
+          "index_bytes": 83372689,
+          "index_mib": 79.51
+        },
+        "cdc_m16_majority_orient": {
+          "distinct_tiles": 99382,
+          "origins": 19427012,
+          "heavy_anchors": 926,
+          "build_s": 6.200093,
+          "index_bytes": 82962953,
+          "index_mib": 79.12
+        },
+        "clmt_r23_native": {
+          "distinct_tiles": 54025,
+          "origins": 12675834,
+          "heavy_anchors": 948,
+          "build_s": 14.407035,
+          "index_bytes": 55713197,
+          "index_mib": 53.132
+        },
+        "cdc_m32_native": {
+          "distinct_tiles": 78804,
+          "origins": 12818605,
+          "heavy_anchors": 1088,
+          "build_s": 5.485694,
+          "index_bytes": 59583769,
+          "index_mib": 56.824
+        },
+        "cdc_m32_whole_canon": {
+          "distinct_tiles": 78804,
+          "origins": 12818605,
+          "heavy_anchors": 1088,
+          "build_s": 5.441748,
+          "index_bytes": 59583769,
+          "index_mib": 56.824
+        },
+        "cdc_m32_majority_orient": {
+          "distinct_tiles": 76726,
+          "origins": 12824510,
+          "heavy_anchors": 1095,
+          "build_s": 5.427653,
+          "index_bytes": 59350689,
+          "index_mib": 56.601
+        },
+        "clmt_r31_native": {
+          "distinct_tiles": 45739,
+          "origins": 9445250,
+          "heavy_anchors": 1134,
+          "build_s": 13.725851,
+          "index_bytes": 44842293,
+          "index_mib": 42.765
+        },
+        "cdc_m48_native": {
+          "distinct_tiles": 66311,
+          "origins": 9559872,
+          "heavy_anchors": 1254,
+          "build_s": 5.049291,
+          "index_bytes": 48453537,
+          "index_mib": 46.209
+        },
+        "cdc_m48_whole_canon": {
+          "distinct_tiles": 66311,
+          "origins": 9559872,
+          "heavy_anchors": 1254,
+          "build_s": 5.032178,
+          "index_bytes": 48453537,
+          "index_mib": 46.209
+        },
+        "cdc_m48_majority_orient": {
+          "distinct_tiles": 65633,
+          "origins": 9560818,
+          "heavy_anchors": 1273,
+          "build_s": 5.035344,
+          "index_bytes": 48376385,
+          "index_mib": 46.135
+        },
+        "clmt_r23_native_k31": {
+          "distinct_tiles": 58018,
+          "origins": 12675834,
+          "heavy_anchors": 241,
+          "build_s": 15.275307,
+          "index_bytes": 57103397,
+          "index_mib": 54.458
+        },
+        "cdc_m32_native_k31": {
+          "distinct_tiles": 85004,
+          "origins": 12818604,
+          "heavy_anchors": 294,
+          "build_s": 5.521298,
+          "index_bytes": 61511673,
+          "index_mib": 58.662
+        },
+        "cdc_m32_majority_orient_k31": {
+          "distinct_tiles": 83751,
+          "origins": 12824467,
+          "heavy_anchors": 298,
+          "build_s": 5.566464,
+          "index_bytes": 61361649,
+          "index_mib": 58.519
+        },
+        "move_move_native": {
+          "build_s": 29.16,
+          "index_bytes": 24374437,
+          "index_mib": 23.245
+        }
+      }
+    },
+    "chr8p23_inv": {
+      "chrom": "GRCh38.chr8",
+      "start": 7500000,
+      "end": 12500000,
+      "stats": {
+        "n_haplotypes": 459,
+        "total_bp": 2089215179,
+        "total_plus_bp": 1171884608,
+        "total_minus_bp": 917330571,
+        "minus_frac_pct": 43.91,
+        "majority_minus_haps": 218,
+        "mixed_internal_inv_haps_gt50kb": 227
+      },
+      "builds": {
+        "clmt_r15_native": {
+          "distinct_tiles": 313787,
+          "origins": 66882414,
+          "heavy_anchors": 2012,
+          "build_s": 64.328176,
+          "index_bytes": 299938077,
+          "index_mib": 286.043
+        },
+        "cdc_m16_native": {
+          "distinct_tiles": 580133,
+          "origins": 67417589,
+          "heavy_anchors": 4670,
+          "build_s": 32.251866,
+          "index_bytes": 329987433,
+          "index_mib": 314.701
+        },
+        "cdc_m16_whole_canon": {
+          "distinct_tiles": 600905,
+          "origins": 67403906,
+          "heavy_anchors": 5036,
+          "build_s": 32.915548,
+          "index_bytes": 332329401,
+          "index_mib": 316.934
+        },
+        "cdc_m16_majority_orient": {
+          "distinct_tiles": 400031,
+          "origins": 67342199,
+          "heavy_anchors": 3004,
+          "build_s": 30.093144,
+          "index_bytes": 310873073,
+          "index_mib": 296.472
+        },
+        "clmt_r23_native": {
+          "distinct_tiles": 249676,
+          "origins": 44259761,
+          "heavy_anchors": 2947,
+          "build_s": 56.118904,
+          "index_bytes": 214367797,
+          "index_mib": 204.437
+        },
+        "cdc_m32_native": {
+          "distinct_tiles": 460781,
+          "origins": 44440083,
+          "heavy_anchors": 6478,
+          "build_s": 26.311472,
+          "index_bytes": 245040393,
+          "index_mib": 233.689
+        },
+        "cdc_m32_whole_canon": {
+          "distinct_tiles": 480131,
+          "origins": 44438794,
+          "heavy_anchors": 7119,
+          "build_s": 26.708768,
+          "index_bytes": 248074057,
+          "index_mib": 236.582
+        },
+        "cdc_m32_majority_orient": {
+          "distinct_tiles": 326024,
+          "origins": 44428030,
+          "heavy_anchors": 4313,
+          "build_s": 25.23781,
+          "index_bytes": 226177777,
+          "index_mib": 215.7
+        },
+        "clmt_r31_native": {
+          "distinct_tiles": 216584,
+          "origins": 32980112,
+          "heavy_anchors": 4130,
+          "build_s": 52.902974,
+          "index_bytes": 176226989,
+          "index_mib": 168.063
+        },
+        "cdc_m48_native": {
+          "distinct_tiles": 401564,
+          "origins": 33169127,
+          "heavy_anchors": 8899,
+          "build_s": 24.527764,
+          "index_bytes": 209587561,
+          "index_mib": 199.878
+        },
+        "cdc_m48_whole_canon": {
+          "distinct_tiles": 420164,
+          "origins": 33169143,
+          "heavy_anchors": 9903,
+          "build_s": 24.709601,
+          "index_bytes": 213413449,
+          "index_mib": 203.527
+        },
+        "cdc_m48_majority_orient": {
+          "distinct_tiles": 289434,
+          "origins": 33170561,
+          "heavy_anchors": 6116,
+          "build_s": 22.624837,
+          "index_bytes": 188384129,
+          "index_mib": 179.657
+        },
+        "clmt_r23_native_k31": {
+          "distinct_tiles": 273861,
+          "origins": 44259761,
+          "heavy_anchors": 863,
+          "build_s": 60.176981,
+          "index_bytes": 223339453,
+          "index_mib": 212.993
+        },
+        "cdc_m32_native_k31": {
+          "distinct_tiles": 510419,
+          "origins": 44440083,
+          "heavy_anchors": 1819,
+          "build_s": 27.027979,
+          "index_bytes": 258955745,
+          "index_mib": 246.959
+        },
+        "cdc_m32_majority_orient_k31": {
+          "distinct_tiles": 366478,
+          "origins": 44428016,
+          "heavy_anchors": 1376,
+          "build_s": 25.644731,
+          "index_bytes": 236738257,
+          "index_mib": 225.771
+        }
+      }
+    }
+  },
+  "elapsed_s": 712.3103601932526
+}

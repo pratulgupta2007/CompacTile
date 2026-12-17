@@ -1,0 +1,3038 @@
+{
+  "n_donors": 15,
+  "total_alleles": 90,
+  "correct_k15": 83,
+  "accuracy_k15_pct": 92.22,
+  "correct_k31": 83,
+  "accuracy_k31_pct": 92.22,
+  "sum_k15_clade_s": 239.088,
+  "sum_k15_clade_pig21_s": 229.714,
+  "sum_k15_pf2_s": 599.241,
+  "sum_k31_clade_s": 209.0,
+  "sum_k31_pf2_s": 351.328,
+  "freq_start_ghz": 2.064,
+  "freq_end_ghz": 1.344,
+  "donors": [
+    {
+      "donor": "NA12812",
+      "region": "EUR",
+      "pop": "CEU",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*02:01",
+          "HLA-A*02:01"
+        ],
+        "HLA-B": [
+          "HLA-B*44:02",
+          "HLA-B*44:02"
+        ],
+        "HLA-C": [
+          "HLA-C*05:01",
+          "HLA-C*05:01"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2163,
+          "assigned": 2130,
+          "avg_alleles": 1564.7995,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 3.3926,
+          "verify_s": 4.2418,
+          "em_s": 3.1815,
+          "total_s": 10.8229,
+          "rss_mib": 195.5547,
+          "proj_ops": 168495403,
+          "pruned_pct": 0.0,
+          "digest": "d47d5eb0bff8677e",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*02:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*05:01",
+              "HLA-C*05:01"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 2163,
+          "assigned": 2130,
+          "avg_alleles": 1564.7995,
+          "em_iters": 1000,
+          "load_s": 0.0056,
+          "vote_s": 3.0367,
+          "verify_s": 4.1105,
+          "em_s": 3.1843,
+          "total_s": 10.3384,
+          "rss_mib": 195.3984,
+          "proj_ops": 133572410,
+          "pruned_pct": 26.3679,
+          "digest": "d47d5eb0bff8677e",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*02:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*05:01",
+              "HLA-C*05:01"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2163,
+          "assigned": 2130,
+          "avg_alleles": 1564.7995,
+          "em_iters": 1000,
+          "load_s": 0.1964,
+          "vote_s": 19.81,
+          "verify_s": 5.2829,
+          "em_s": 3.1801,
+          "total_s": 28.471,
+          "rss_mib": 1214.1211,
+          "proj_ops": 2505383241,
+          "pruned_pct": 0.0,
+          "digest": "d47d5eb0bff8677e",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*02:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*05:01",
+              "HLA-C*05:01"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2163,
+          "assigned": 2130,
+          "avg_alleles": 1566.2948,
+          "em_iters": 1000,
+          "load_s": 0.0064,
+          "vote_s": 1.6844,
+          "verify_s": 5.194,
+          "em_s": 3.2325,
+          "total_s": 10.1186,
+          "rss_mib": 193.7188,
+          "proj_ops": 80043382,
+          "pruned_pct": 0.0,
+          "digest": "8a94798834f9bde8",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*02:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*05:01",
+              "HLA-C*05:01"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2163,
+          "assigned": 2130,
+          "avg_alleles": 1566.2948,
+          "em_iters": 1000,
+          "load_s": 0.1605,
+          "vote_s": 8.6262,
+          "verify_s": 5.8185,
+          "em_s": 3.2264,
+          "total_s": 17.8328,
+          "rss_mib": 987.9609,
+          "proj_ops": 1116737001,
+          "pruned_pct": 0.0,
+          "digest": "8a94798834f9bde8",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*02:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*05:01",
+              "HLA-C*05:01"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k15_move_rlz": {
+          "mode": "move_rlz",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2163,
+          "assigned": 2130,
+          "avg_alleles": 1564.7995,
+          "em_iters": 1000,
+          "load_s": 0.0308,
+          "vote_s": 29.3303,
+          "verify_s": 4.6646,
+          "em_s": 3.1799,
+          "total_s": 37.2071,
+          "rss_mib": 207.5703,
+          "proj_ops": 2851571739,
+          "pruned_pct": 0.0,
+          "digest": "d47d5eb0bff8677e",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*02:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*05:01",
+              "HLA-C*05:01"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k31_move_rlz": {
+          "mode": "move_rlz",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2163,
+          "assigned": 2130,
+          "avg_alleles": 1566.2948,
+          "em_iters": 1000,
+          "load_s": 0.0308,
+          "vote_s": 15.5182,
+          "verify_s": 5.2022,
+          "em_s": 3.2613,
+          "total_s": 24.0137,
+          "rss_mib": 206.1797,
+          "proj_ops": 1450981447,
+          "pruned_pct": 0.0,
+          "digest": "8a94798834f9bde8",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*02:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*05:01",
+              "HLA-C*05:01"
+            ]
+          },
+          "correct_of_6": 5
+        }
+      },
+      "pig21_exact_digest_match": true,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG00096",
+      "region": "EUR",
+      "pop": "GBR",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*01:01",
+          "HLA-A*29:02"
+        ],
+        "HLA-B": [
+          "HLA-B*08:01",
+          "HLA-B*44:03"
+        ],
+        "HLA-C": [
+          "HLA-C*07:01",
+          "HLA-C*16:01"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2711,
+          "assigned": 2548,
+          "avg_alleles": 1013.0781,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 3.9782,
+          "verify_s": 4.838,
+          "em_s": 2.6256,
+          "total_s": 11.4491,
+          "rss_mib": 191.4844,
+          "proj_ops": 204776184,
+          "pruned_pct": 0.0,
+          "digest": "f8736e4029abdc16",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*07:01"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 2711,
+          "assigned": 2548,
+          "avg_alleles": 1013.0781,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 3.5699,
+          "verify_s": 4.8767,
+          "em_s": 2.6225,
+          "total_s": 11.0764,
+          "rss_mib": 191.6094,
+          "proj_ops": 157307738,
+          "pruned_pct": 27.3433,
+          "digest": "f8736e4029abdc16",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*07:01"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2711,
+          "assigned": 2548,
+          "avg_alleles": 1013.0781,
+          "em_iters": 1000,
+          "load_s": 0.1957,
+          "vote_s": 22.2007,
+          "verify_s": 6.1271,
+          "em_s": 2.6233,
+          "total_s": 31.1486,
+          "rss_mib": 1214.2422,
+          "proj_ops": 2797828812,
+          "pruned_pct": 0.0,
+          "digest": "f8736e4029abdc16",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*07:01"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2711,
+          "assigned": 2548,
+          "avg_alleles": 1015.9631,
+          "em_iters": 1000,
+          "load_s": 0.0069,
+          "vote_s": 1.8957,
+          "verify_s": 5.8858,
+          "em_s": 2.6309,
+          "total_s": 10.4208,
+          "rss_mib": 189.6172,
+          "proj_ops": 91764748,
+          "pruned_pct": 0.0,
+          "digest": "ca97afd9403209c9",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*07:01"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2711,
+          "assigned": 2548,
+          "avg_alleles": 1015.9631,
+          "em_iters": 1000,
+          "load_s": 0.1626,
+          "vote_s": 9.2359,
+          "verify_s": 6.451,
+          "em_s": 2.6485,
+          "total_s": 18.4995,
+          "rss_mib": 988.1719,
+          "proj_ops": 1180716498,
+          "pruned_pct": 0.0,
+          "digest": "ca97afd9403209c9",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*07:01"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_move_rlz": {
+          "mode": "move_rlz",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2711,
+          "assigned": 2548,
+          "avg_alleles": 1013.0781,
+          "em_iters": 1000,
+          "load_s": 0.0308,
+          "vote_s": 35.034,
+          "verify_s": 5.2818,
+          "em_s": 2.6254,
+          "total_s": 42.9736,
+          "rss_mib": 204.1523,
+          "proj_ops": 3168655506,
+          "pruned_pct": 0.0,
+          "digest": "f8736e4029abdc16",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*07:01"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_move_rlz": {
+          "mode": "move_rlz",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2711,
+          "assigned": 2548,
+          "avg_alleles": 1015.9631,
+          "em_iters": 1000,
+          "load_s": 0.0311,
+          "vote_s": 16.6933,
+          "verify_s": 5.8609,
+          "em_s": 2.6653,
+          "total_s": 25.252,
+          "rss_mib": 202.6367,
+          "proj_ops": 1521500774,
+          "pruned_pct": 0.0,
+          "digest": "ca97afd9403209c9",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*07:01"
+            ]
+          },
+          "correct_of_6": 6
+        }
+      },
+      "pig21_exact_digest_match": true,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "NA06984",
+      "region": "EUR",
+      "pop": "CEU",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*01:01",
+          "HLA-A*03:01"
+        ],
+        "HLA-B": [
+          "HLA-B*35:03",
+          "HLA-B*57:01"
+        ],
+        "HLA-C": [
+          "HLA-C*04:01",
+          "HLA-C*06:02"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2680,
+          "assigned": 2494,
+          "avg_alleles": 1624.5052,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 3.2217,
+          "verify_s": 6.1466,
+          "em_s": 4.0168,
+          "total_s": 13.3924,
+          "rss_mib": 199.8203,
+          "proj_ops": 146486505,
+          "pruned_pct": 0.0,
+          "digest": "9d494d371e9d7153",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*35:03",
+              "HLA-B*57:01"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 2680,
+          "assigned": 2500,
+          "avg_alleles": 1623.0844,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 2.5509,
+          "verify_s": 6.2743,
+          "em_s": 4.0429,
+          "total_s": 12.8752,
+          "rss_mib": 197.8242,
+          "proj_ops": 102927145,
+          "pruned_pct": 34.1565,
+          "digest": "50c4133112a0a61b",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*35:03",
+              "HLA-B*57:01"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2680,
+          "assigned": 2494,
+          "avg_alleles": 1624.5052,
+          "em_iters": 1000,
+          "load_s": 0.1969,
+          "vote_s": 15.1055,
+          "verify_s": 7.4993,
+          "em_s": 4.0469,
+          "total_s": 26.8504,
+          "rss_mib": 1214.2656,
+          "proj_ops": 1877297482,
+          "pruned_pct": 0.0,
+          "digest": "9d494d371e9d7153",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*35:03",
+              "HLA-B*57:01"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2680,
+          "assigned": 2469,
+          "avg_alleles": 1648.5047,
+          "em_iters": 1000,
+          "load_s": 0.0065,
+          "vote_s": 1.3353,
+          "verify_s": 4.9077,
+          "em_s": 4.0864,
+          "total_s": 10.3372,
+          "rss_mib": 198.5742,
+          "proj_ops": 62829106,
+          "pruned_pct": 0.0,
+          "digest": "ff49cce53e6b156b",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*35:03",
+              "HLA-B*57:01"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2680,
+          "assigned": 2469,
+          "avg_alleles": 1648.5047,
+          "em_iters": 1000,
+          "load_s": 0.1618,
+          "vote_s": 5.7666,
+          "verify_s": 5.4205,
+          "em_s": 4.1492,
+          "total_s": 15.4993,
+          "rss_mib": 987.9492,
+          "proj_ops": 722562443,
+          "pruned_pct": 0.0,
+          "digest": "ff49cce53e6b156b",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*35:03",
+              "HLA-B*57:01"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_move_rlz": {
+          "mode": "move_rlz",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2680,
+          "assigned": 2494,
+          "avg_alleles": 1624.5052,
+          "em_iters": 1000,
+          "load_s": 0.0307,
+          "vote_s": 22.0013,
+          "verify_s": 6.5077,
+          "em_s": 4.0353,
+          "total_s": 32.5766,
+          "rss_mib": 211.9609,
+          "proj_ops": 2064496691,
+          "pruned_pct": 0.0,
+          "digest": "9d494d371e9d7153",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*35:03",
+              "HLA-B*57:01"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_move_rlz": {
+          "mode": "move_rlz",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2680,
+          "assigned": 2469,
+          "avg_alleles": 1648.5047,
+          "em_iters": 1000,
+          "load_s": 0.0319,
+          "vote_s": 9.7954,
+          "verify_s": 4.8731,
+          "em_s": 4.0764,
+          "total_s": 18.7782,
+          "rss_mib": 211.8867,
+          "proj_ops": 872593992,
+          "pruned_pct": 0.0,
+          "digest": "ff49cce53e6b156b",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*35:03",
+              "HLA-B*57:01"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        }
+      },
+      "pig21_exact_digest_match": false,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG00097",
+      "region": "EUR",
+      "pop": "GBR",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*03:01",
+          "HLA-A*24:02"
+        ],
+        "HLA-B": [
+          "HLA-B*07:02",
+          "HLA-B*07:02"
+        ],
+        "HLA-C": [
+          "HLA-C*07:02",
+          "HLA-C*07:02"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 3034,
+          "assigned": 2995,
+          "avg_alleles": 1086.3683,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 5.1791,
+          "verify_s": 4.6949,
+          "em_s": 3.1018,
+          "total_s": 12.9832,
+          "rss_mib": 195.2852,
+          "proj_ops": 236118299,
+          "pruned_pct": 0.0,
+          "digest": "f44d89cdaef89b36",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 3034,
+          "assigned": 2995,
+          "avg_alleles": 1086.3683,
+          "em_iters": 1000,
+          "load_s": 0.006,
+          "vote_s": 4.6238,
+          "verify_s": 4.6678,
+          "em_s": 3.1038,
+          "total_s": 12.4032,
+          "rss_mib": 194.9609,
+          "proj_ops": 183098166,
+          "pruned_pct": 26.6882,
+          "digest": "f44d89cdaef89b36",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 3034,
+          "assigned": 2995,
+          "avg_alleles": 1086.3683,
+          "em_iters": 1000,
+          "load_s": 0.1984,
+          "vote_s": 25.7051,
+          "verify_s": 5.8214,
+          "em_s": 3.1063,
+          "total_s": 34.8331,
+          "rss_mib": 1214.6328,
+          "proj_ops": 3255472604,
+          "pruned_pct": 0.0,
+          "digest": "f44d89cdaef89b36",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 3034,
+          "assigned": 2995,
+          "avg_alleles": 1087.174,
+          "em_iters": 1000,
+          "load_s": 0.0067,
+          "vote_s": 2.4016,
+          "verify_s": 6.5185,
+          "em_s": 3.1057,
+          "total_s": 12.0342,
+          "rss_mib": 193.4805,
+          "proj_ops": 102077450,
+          "pruned_pct": 0.0,
+          "digest": "ac1ac20ac83dca3",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 3034,
+          "assigned": 2995,
+          "avg_alleles": 1087.174,
+          "em_iters": 1000,
+          "load_s": 0.162,
+          "vote_s": 9.875,
+          "verify_s": 6.8909,
+          "em_s": 3.1274,
+          "total_s": 20.0568,
+          "rss_mib": 988.2617,
+          "proj_ops": 1253552016,
+          "pruned_pct": 0.0,
+          "digest": "ac1ac20ac83dca3",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 6
+        }
+      },
+      "pig21_exact_digest_match": true,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG00099",
+      "region": "EUR",
+      "pop": "GBR",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*01:01",
+          "HLA-A*68:01"
+        ],
+        "HLA-B": [
+          "HLA-B*08:01",
+          "HLA-B*44:02"
+        ],
+        "HLA-C": [
+          "HLA-C*07:01",
+          "HLA-C*07:04"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 3471,
+          "assigned": 3437,
+          "avg_alleles": 1230.7,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 4.9784,
+          "verify_s": 5.6772,
+          "em_s": 3.8921,
+          "total_s": 14.5552,
+          "rss_mib": 201.707,
+          "proj_ops": 266180968,
+          "pruned_pct": 0.0,
+          "digest": "b938b3a8bcfb8d46",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*68:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*08:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:01",
+              "HLA-C*07:04"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 3471,
+          "assigned": 3437,
+          "avg_alleles": 1230.7,
+          "em_iters": 1000,
+          "load_s": 0.0059,
+          "vote_s": 4.3892,
+          "verify_s": 5.6112,
+          "em_s": 3.8898,
+          "total_s": 13.8978,
+          "rss_mib": 201.75,
+          "proj_ops": 206485753,
+          "pruned_pct": 26.9953,
+          "digest": "b938b3a8bcfb8d46",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*68:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*08:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:01",
+              "HLA-C*07:04"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 3471,
+          "assigned": 3437,
+          "avg_alleles": 1230.7,
+          "em_iters": 1000,
+          "load_s": 0.197,
+          "vote_s": 28.7869,
+          "verify_s": 7.0566,
+          "em_s": 3.921,
+          "total_s": 39.9636,
+          "rss_mib": 1214.3828,
+          "proj_ops": 3653103403,
+          "pruned_pct": 0.0,
+          "digest": "b938b3a8bcfb8d46",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*68:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*08:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:01",
+              "HLA-C*07:04"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 3471,
+          "assigned": 3436,
+          "avg_alleles": 1232.1016,
+          "em_iters": 1000,
+          "load_s": 0.0064,
+          "vote_s": 2.4007,
+          "verify_s": 7.4176,
+          "em_s": 3.89,
+          "total_s": 13.7167,
+          "rss_mib": 199.9414,
+          "proj_ops": 116229931,
+          "pruned_pct": 0.0,
+          "digest": "9abf7e87ac1e4f3e",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*68:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:01",
+              "HLA-C*07:04"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 3471,
+          "assigned": 3436,
+          "avg_alleles": 1232.1016,
+          "em_iters": 1000,
+          "load_s": 0.1597,
+          "vote_s": 11.4404,
+          "verify_s": 7.7748,
+          "em_s": 3.8942,
+          "total_s": 23.2709,
+          "rss_mib": 987.9414,
+          "proj_ops": 1468315377,
+          "pruned_pct": 0.0,
+          "digest": "9abf7e87ac1e4f3e",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*68:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:01",
+              "HLA-C*07:04"
+            ]
+          },
+          "correct_of_6": 6
+        }
+      },
+      "pig21_exact_digest_match": true,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG00403",
+      "region": "EAS",
+      "pop": "CHS",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*02:01",
+          "HLA-A*31:01"
+        ],
+        "HLA-B": [
+          "HLA-B*13:01",
+          "HLA-B*35:01"
+        ],
+        "HLA-C": [
+          "HLA-C*03:03",
+          "HLA-C*03:04"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2133,
+          "assigned": 2085,
+          "avg_alleles": 1348.2388,
+          "em_iters": 1000,
+          "load_s": 0.0059,
+          "vote_s": 2.6558,
+          "verify_s": 4.6551,
+          "em_s": 2.9077,
+          "total_s": 10.2259,
+          "rss_mib": 192.543,
+          "proj_ops": 130587253,
+          "pruned_pct": 0.0,
+          "digest": "69292dacc4d6fa21",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*33:03",
+              "HLA-A*02:1061N"
+            ],
+            "HLA-B": [
+              "HLA-B*13:01",
+              "HLA-B*35:01"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:04"
+            ]
+          },
+          "correct_of_6": 4
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 2133,
+          "assigned": 2085,
+          "avg_alleles": 1347.8643,
+          "em_iters": 1000,
+          "load_s": 0.0056,
+          "vote_s": 2.1889,
+          "verify_s": 4.8005,
+          "em_s": 2.9042,
+          "total_s": 9.9004,
+          "rss_mib": 191.1758,
+          "proj_ops": 92828327,
+          "pruned_pct": 33.446,
+          "digest": "13578eed6e983118",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*33:03",
+              "HLA-A*02:1061N"
+            ],
+            "HLA-B": [
+              "HLA-B*13:01",
+              "HLA-B*35:01"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:04"
+            ]
+          },
+          "correct_of_6": 4
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2133,
+          "assigned": 2085,
+          "avg_alleles": 1348.2388,
+          "em_iters": 1000,
+          "load_s": 0.1961,
+          "vote_s": 13.7555,
+          "verify_s": 5.8312,
+          "em_s": 2.9047,
+          "total_s": 22.6889,
+          "rss_mib": 1214.2812,
+          "proj_ops": 1706834750,
+          "pruned_pct": 0.0,
+          "digest": "69292dacc4d6fa21",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*33:03",
+              "HLA-A*02:1061N"
+            ],
+            "HLA-B": [
+              "HLA-B*13:01",
+              "HLA-B*35:01"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:04"
+            ]
+          },
+          "correct_of_6": 4
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2133,
+          "assigned": 2070,
+          "avg_alleles": 1367.7614,
+          "em_iters": 1000,
+          "load_s": 0.0064,
+          "vote_s": 1.1422,
+          "verify_s": 4.2676,
+          "em_s": 3.0068,
+          "total_s": 8.4244,
+          "rss_mib": 191.0234,
+          "proj_ops": 54831751,
+          "pruned_pct": 0.0,
+          "digest": "4c3fdce74b9be043",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*33:03",
+              "HLA-A*02:1061N"
+            ],
+            "HLA-B": [
+              "HLA-B*13:01",
+              "HLA-B*35:01"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:04"
+            ]
+          },
+          "correct_of_6": 4
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2133,
+          "assigned": 2070,
+          "avg_alleles": 1367.7614,
+          "em_iters": 1000,
+          "load_s": 0.161,
+          "vote_s": 5.2573,
+          "verify_s": 4.6758,
+          "em_s": 2.9373,
+          "total_s": 13.0324,
+          "rss_mib": 988.7109,
+          "proj_ops": 668163610,
+          "pruned_pct": 0.0,
+          "digest": "4c3fdce74b9be043",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*33:03",
+              "HLA-A*02:1061N"
+            ],
+            "HLA-B": [
+              "HLA-B*13:01",
+              "HLA-B*35:01"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:04"
+            ]
+          },
+          "correct_of_6": 4
+        }
+      },
+      "pig21_exact_digest_match": false,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG00404",
+      "region": "EAS",
+      "pop": "CHS",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*11:01",
+          "HLA-A*24:02"
+        ],
+        "HLA-B": [
+          "HLA-B*15:12",
+          "HLA-B*27:04"
+        ],
+        "HLA-C": [
+          "HLA-C*03:03",
+          "HLA-C*03:03"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2941,
+          "assigned": 2885,
+          "avg_alleles": 1254.1913,
+          "em_iters": 1000,
+          "load_s": 0.006,
+          "vote_s": 3.8226,
+          "verify_s": 6.4519,
+          "em_s": 3.7052,
+          "total_s": 13.9873,
+          "rss_mib": 197.7266,
+          "proj_ops": 183964452,
+          "pruned_pct": 0.0,
+          "digest": "bc9e32f290cae9a6",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*27:04",
+              "HLA-B*15:12"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:03"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 2941,
+          "assigned": 2887,
+          "avg_alleles": 1253.2477,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 3.1311,
+          "verify_s": 6.4856,
+          "em_s": 3.7243,
+          "total_s": 13.3483,
+          "rss_mib": 195.3867,
+          "proj_ops": 131556470,
+          "pruned_pct": 33.0767,
+          "digest": "f46c44f407e8355f",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*27:04",
+              "HLA-B*15:12"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:03"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2941,
+          "assigned": 2885,
+          "avg_alleles": 1254.1913,
+          "em_iters": 1000,
+          "load_s": 0.1973,
+          "vote_s": 19.1663,
+          "verify_s": 7.9746,
+          "em_s": 3.7058,
+          "total_s": 31.046,
+          "rss_mib": 1214.418,
+          "proj_ops": 2391987373,
+          "pruned_pct": 0.0,
+          "digest": "bc9e32f290cae9a6",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*27:04",
+              "HLA-B*15:12"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:03"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2941,
+          "assigned": 2871,
+          "avg_alleles": 1272.0857,
+          "em_iters": 1000,
+          "load_s": 0.0063,
+          "vote_s": 1.6349,
+          "verify_s": 5.8458,
+          "em_s": 3.7469,
+          "total_s": 11.2354,
+          "rss_mib": 196.1094,
+          "proj_ops": 78781497,
+          "pruned_pct": 0.0,
+          "digest": "5afe98720c3df902",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*27:04",
+              "HLA-B*15:12"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:03"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2941,
+          "assigned": 2871,
+          "avg_alleles": 1272.0857,
+          "em_iters": 1000,
+          "load_s": 0.1616,
+          "vote_s": 7.3906,
+          "verify_s": 6.4452,
+          "em_s": 3.7409,
+          "total_s": 17.7399,
+          "rss_mib": 987.9766,
+          "proj_ops": 928202820,
+          "pruned_pct": 0.0,
+          "digest": "5afe98720c3df902",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*27:04",
+              "HLA-B*15:12"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:03"
+            ]
+          },
+          "correct_of_6": 6
+        }
+      },
+      "pig21_exact_digest_match": false,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG00406",
+      "region": "EAS",
+      "pop": "CHS",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*11:01",
+          "HLA-A*11:01"
+        ],
+        "HLA-B": [
+          "HLA-B*07:02",
+          "HLA-B*15:02"
+        ],
+        "HLA-C": [
+          "HLA-C*07:02",
+          "HLA-C*08:01"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 5501,
+          "assigned": 5411,
+          "avg_alleles": 1212.4689,
+          "em_iters": 1000,
+          "load_s": 0.0061,
+          "vote_s": 7.7548,
+          "verify_s": 11.138,
+          "em_s": 6.52,
+          "total_s": 25.4217,
+          "rss_mib": 216.418,
+          "proj_ops": 391851214,
+          "pruned_pct": 0.0,
+          "digest": "6a0d7fc67c1e9127",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*11:01"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*15:02"
+            ],
+            "HLA-C": [
+              "HLA-C*08:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 5501,
+          "assigned": 5411,
+          "avg_alleles": 1212.469,
+          "em_iters": 1000,
+          "load_s": 0.0058,
+          "vote_s": 6.9329,
+          "verify_s": 11.3184,
+          "em_s": 6.5177,
+          "total_s": 24.7775,
+          "rss_mib": 216.5469,
+          "proj_ops": 298576583,
+          "pruned_pct": 27.0864,
+          "digest": "720c676baf7b065d",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*11:01"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*15:02"
+            ],
+            "HLA-C": [
+              "HLA-C*08:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 5501,
+          "assigned": 5411,
+          "avg_alleles": 1212.4689,
+          "em_iters": 1000,
+          "load_s": 0.1967,
+          "vote_s": 42.6965,
+          "verify_s": 13.9998,
+          "em_s": 6.5467,
+          "total_s": 63.4432,
+          "rss_mib": 1215.1914,
+          "proj_ops": 5331094024,
+          "pruned_pct": 0.0,
+          "digest": "6a0d7fc67c1e9127",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*11:01"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*15:02"
+            ],
+            "HLA-C": [
+              "HLA-C*08:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 5501,
+          "assigned": 5403,
+          "avg_alleles": 1219.6348,
+          "em_iters": 1000,
+          "load_s": 0.0066,
+          "vote_s": 3.5628,
+          "verify_s": 12.0776,
+          "em_s": 6.5583,
+          "total_s": 22.2077,
+          "rss_mib": 215.0547,
+          "proj_ops": 170913184,
+          "pruned_pct": 0.0,
+          "digest": "220f8c45cfdfb001",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*11:01"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*15:02"
+            ],
+            "HLA-C": [
+              "HLA-C*08:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 5501,
+          "assigned": 5403,
+          "avg_alleles": 1219.6348,
+          "em_iters": 1000,
+          "load_s": 0.1614,
+          "vote_s": 17.4631,
+          "verify_s": 13.2351,
+          "em_s": 6.5704,
+          "total_s": 37.4327,
+          "rss_mib": 989.1992,
+          "proj_ops": 2205777008,
+          "pruned_pct": 0.0,
+          "digest": "220f8c45cfdfb001",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*11:01"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*15:02"
+            ],
+            "HLA-C": [
+              "HLA-C*08:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 6
+        }
+      },
+      "pig21_exact_digest_match": false,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG00551",
+      "region": "AMR",
+      "pop": "PUR",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*02:05",
+          "HLA-A*29:02"
+        ],
+        "HLA-B": [
+          "HLA-B*44:03",
+          "HLA-B*50:01"
+        ],
+        "HLA-C": [
+          "HLA-C*06:02",
+          "HLA-C*16:01"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 4021,
+          "assigned": 3915,
+          "avg_alleles": 1313.9594,
+          "em_iters": 1000,
+          "load_s": 0.006,
+          "vote_s": 5.9193,
+          "verify_s": 9.7513,
+          "em_s": 5.302,
+          "total_s": 20.9809,
+          "rss_mib": 207.418,
+          "proj_ops": 257638985,
+          "pruned_pct": 0.0,
+          "digest": "b2a1ee5e0c8527dd",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*29:02",
+              "HLA-A*02:05"
+            ],
+            "HLA-B": [
+              "HLA-B*50:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 4021,
+          "assigned": 3918,
+          "avg_alleles": 1310.8428,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 4.8517,
+          "verify_s": 9.7138,
+          "em_s": 5.3035,
+          "total_s": 19.8768,
+          "rss_mib": 205.9375,
+          "proj_ops": 185353159,
+          "pruned_pct": 33.1287,
+          "digest": "b8d2dc4c8d73052c",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*29:02",
+              "HLA-A*02:05"
+            ],
+            "HLA-B": [
+              "HLA-B*50:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 4021,
+          "assigned": 3915,
+          "avg_alleles": 1313.9594,
+          "em_iters": 1000,
+          "load_s": 0.1972,
+          "vote_s": 28.0569,
+          "verify_s": 12.0533,
+          "em_s": 5.3315,
+          "total_s": 45.6417,
+          "rss_mib": 1214.8789,
+          "proj_ops": 3489259097,
+          "pruned_pct": 0.0,
+          "digest": "b2a1ee5e0c8527dd",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*29:02",
+              "HLA-A*02:05"
+            ],
+            "HLA-B": [
+              "HLA-B*50:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 4021,
+          "assigned": 3896,
+          "avg_alleles": 1338.0529,
+          "em_iters": 1000,
+          "load_s": 0.0067,
+          "vote_s": 2.566,
+          "verify_s": 8.8399,
+          "em_s": 5.4054,
+          "total_s": 16.8201,
+          "rss_mib": 206.1797,
+          "proj_ops": 115735194,
+          "pruned_pct": 0.0,
+          "digest": "110385e91d232f33",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*29:02",
+              "HLA-A*02:05"
+            ],
+            "HLA-B": [
+              "HLA-B*50:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 4021,
+          "assigned": 3896,
+          "avg_alleles": 1338.0529,
+          "em_iters": 1000,
+          "load_s": 0.1621,
+          "vote_s": 11.3392,
+          "verify_s": 9.8534,
+          "em_s": 5.3722,
+          "total_s": 26.729,
+          "rss_mib": 988.4492,
+          "proj_ops": 1419151373,
+          "pruned_pct": 0.0,
+          "digest": "110385e91d232f33",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*29:02",
+              "HLA-A*02:05"
+            ],
+            "HLA-B": [
+              "HLA-B*50:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct_of_6": 6
+        }
+      },
+      "pig21_exact_digest_match": false,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG00553",
+      "region": "AMR",
+      "pop": "PUR",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*02:01",
+          "HLA-A*30:04"
+        ],
+        "HLA-B": [
+          "HLA-B*58:01",
+          "HLA-B*44:03"
+        ],
+        "HLA-C": [
+          "HLA-C*07:06",
+          "HLA-C*07:18"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2851,
+          "assigned": 2428,
+          "avg_alleles": 1199.6355,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 3.7307,
+          "verify_s": 4.8341,
+          "em_s": 2.9915,
+          "total_s": 11.5635,
+          "rss_mib": 193.418,
+          "proj_ops": 194297381,
+          "pruned_pct": 0.0,
+          "digest": "9f13fea454b190a",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*30:04",
+              "HLA-A*30:02"
+            ],
+            "HLA-B": [
+              "HLA-B*44:03",
+              "HLA-B*58:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:06",
+              "HLA-C*07:1138N"
+            ]
+          },
+          "correct_of_6": 4
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 2851,
+          "assigned": 2428,
+          "avg_alleles": 1199.6355,
+          "em_iters": 1000,
+          "load_s": 0.0058,
+          "vote_s": 3.3484,
+          "verify_s": 5.2001,
+          "em_s": 2.9682,
+          "total_s": 11.5241,
+          "rss_mib": 192.9062,
+          "proj_ops": 147413255,
+          "pruned_pct": 28.2943,
+          "digest": "9f13fea454b190a",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*30:04",
+              "HLA-A*30:02"
+            ],
+            "HLA-B": [
+              "HLA-B*44:03",
+              "HLA-B*58:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:06",
+              "HLA-C*07:1138N"
+            ]
+          },
+          "correct_of_6": 4
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2851,
+          "assigned": 2428,
+          "avg_alleles": 1199.6355,
+          "em_iters": 1000,
+          "load_s": 0.1972,
+          "vote_s": 20.1676,
+          "verify_s": 6.0576,
+          "em_s": 2.9694,
+          "total_s": 29.3937,
+          "rss_mib": 1214.543,
+          "proj_ops": 2539577754,
+          "pruned_pct": 0.0,
+          "digest": "9f13fea454b190a",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*30:04",
+              "HLA-A*30:02"
+            ],
+            "HLA-B": [
+              "HLA-B*44:03",
+              "HLA-B*58:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:06",
+              "HLA-C*07:1138N"
+            ]
+          },
+          "correct_of_6": 4
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2851,
+          "assigned": 2425,
+          "avg_alleles": 1199.226,
+          "em_iters": 1000,
+          "load_s": 0.0065,
+          "vote_s": 1.6733,
+          "verify_s": 5.326,
+          "em_s": 2.9572,
+          "total_s": 9.9645,
+          "rss_mib": 191.4141,
+          "proj_ops": 81759610,
+          "pruned_pct": 0.0,
+          "digest": "5a20d692c480ef17",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*30:04",
+              "HLA-A*30:02"
+            ],
+            "HLA-B": [
+              "HLA-B*44:03",
+              "HLA-B*58:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:06",
+              "HLA-C*07:1138N"
+            ]
+          },
+          "correct_of_6": 4
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2851,
+          "assigned": 2425,
+          "avg_alleles": 1199.226,
+          "em_iters": 1000,
+          "load_s": 0.1616,
+          "vote_s": 8.0362,
+          "verify_s": 5.8287,
+          "em_s": 2.9585,
+          "total_s": 16.9864,
+          "rss_mib": 988.9023,
+          "proj_ops": 1027110180,
+          "pruned_pct": 0.0,
+          "digest": "5a20d692c480ef17",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*30:04",
+              "HLA-A*30:02"
+            ],
+            "HLA-B": [
+              "HLA-B*44:03",
+              "HLA-B*58:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:06",
+              "HLA-C*07:1138N"
+            ]
+          },
+          "correct_of_6": 4
+        }
+      },
+      "pig21_exact_digest_match": true,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG01583",
+      "region": "SAS",
+      "pop": "PJL",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*01:01",
+          "HLA-A*33:03"
+        ],
+        "HLA-B": [
+          "HLA-B*37:01",
+          "HLA-B*40:06"
+        ],
+        "HLA-C": [
+          "HLA-C*06:02",
+          "HLA-C*15:02"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2670,
+          "assigned": 2605,
+          "avg_alleles": 1067.5804,
+          "em_iters": 1000,
+          "load_s": 0.0056,
+          "vote_s": 4.5118,
+          "verify_s": 4.8747,
+          "em_s": 2.8499,
+          "total_s": 12.2435,
+          "rss_mib": 192.7188,
+          "proj_ops": 212247573,
+          "pruned_pct": 0.0,
+          "digest": "753b49abe9c3e7d",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*37:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*06:02",
+              "HLA-C*15:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 2670,
+          "assigned": 2605,
+          "avg_alleles": 1067.5804,
+          "em_iters": 1000,
+          "load_s": 0.0062,
+          "vote_s": 4.0781,
+          "verify_s": 4.7812,
+          "em_s": 2.8109,
+          "total_s": 11.6781,
+          "rss_mib": 192.5352,
+          "proj_ops": 166558859,
+          "pruned_pct": 25.1842,
+          "digest": "753b49abe9c3e7d",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*37:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*06:02",
+              "HLA-C*15:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2670,
+          "assigned": 2605,
+          "avg_alleles": 1067.5804,
+          "em_iters": 1000,
+          "load_s": 0.1993,
+          "vote_s": 24.3554,
+          "verify_s": 6.1054,
+          "em_s": 2.8066,
+          "total_s": 33.4685,
+          "rss_mib": 1214.6914,
+          "proj_ops": 3076060383,
+          "pruned_pct": 0.0,
+          "digest": "753b49abe9c3e7d",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*37:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*06:02",
+              "HLA-C*15:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2670,
+          "assigned": 2604,
+          "avg_alleles": 1070.8418,
+          "em_iters": 1000,
+          "load_s": 0.0068,
+          "vote_s": 2.2016,
+          "verify_s": 6.3772,
+          "em_s": 2.8158,
+          "total_s": 11.403,
+          "rss_mib": 190.9609,
+          "proj_ops": 96892163,
+          "pruned_pct": 0.0,
+          "digest": "4945d73fb388884f",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*37:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*06:02",
+              "HLA-C*15:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2670,
+          "assigned": 2604,
+          "avg_alleles": 1070.8418,
+          "em_iters": 1000,
+          "load_s": 0.1611,
+          "vote_s": 10.3502,
+          "verify_s": 7.0456,
+          "em_s": 2.8194,
+          "total_s": 20.3778,
+          "rss_mib": 987.707,
+          "proj_ops": 1322825979,
+          "pruned_pct": 0.0,
+          "digest": "4945d73fb388884f",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*37:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*06:02",
+              "HLA-C*15:02"
+            ]
+          },
+          "correct_of_6": 6
+        }
+      },
+      "pig21_exact_digest_match": true,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG01586",
+      "region": "SAS",
+      "pop": "PJL",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*01:01",
+          "HLA-A*01:01"
+        ],
+        "HLA-B": [
+          "HLA-B*07:02",
+          "HLA-B*08:01"
+        ],
+        "HLA-C": [
+          "HLA-C*07:02",
+          "HLA-C*07:02"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2379,
+          "assigned": 2343,
+          "avg_alleles": 1080.6859,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 3.929,
+          "verify_s": 3.7631,
+          "em_s": 2.3894,
+          "total_s": 10.0885,
+          "rss_mib": 190.7891,
+          "proj_ops": 189376725,
+          "pruned_pct": 0.0,
+          "digest": "57af6dad0342b51e",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:79",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 2379,
+          "assigned": 2343,
+          "avg_alleles": 1080.6859,
+          "em_iters": 1000,
+          "load_s": 0.0056,
+          "vote_s": 3.5222,
+          "verify_s": 3.6737,
+          "em_s": 2.3965,
+          "total_s": 9.5993,
+          "rss_mib": 190.9258,
+          "proj_ops": 146133622,
+          "pruned_pct": 26.2139,
+          "digest": "57af6dad0342b51e",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:79",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 2379,
+          "assigned": 2343,
+          "avg_alleles": 1080.6859,
+          "em_iters": 1000,
+          "load_s": 0.1968,
+          "vote_s": 20.9629,
+          "verify_s": 4.8052,
+          "em_s": 2.4213,
+          "total_s": 28.3878,
+          "rss_mib": 1214.4336,
+          "proj_ops": 2641699627,
+          "pruned_pct": 0.0,
+          "digest": "57af6dad0342b51e",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:79",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2379,
+          "assigned": 2343,
+          "avg_alleles": 1080.9513,
+          "em_iters": 1000,
+          "load_s": 0.0064,
+          "vote_s": 1.9119,
+          "verify_s": 5.2672,
+          "em_s": 2.3845,
+          "total_s": 9.5715,
+          "rss_mib": 189.0117,
+          "proj_ops": 83841389,
+          "pruned_pct": 0.0,
+          "digest": "efced55c10cdeb8a",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:79",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2379,
+          "assigned": 2343,
+          "avg_alleles": 1080.9513,
+          "em_iters": 1000,
+          "load_s": 0.1614,
+          "vote_s": 8.4349,
+          "verify_s": 5.6495,
+          "em_s": 2.3844,
+          "total_s": 16.6316,
+          "rss_mib": 988.1094,
+          "proj_ops": 1077877339,
+          "pruned_pct": 0.0,
+          "digest": "efced55c10cdeb8a",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:79",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 5
+        }
+      },
+      "pig21_exact_digest_match": true,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG01879",
+      "region": "AFR",
+      "pop": "ACB",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*23:01",
+          "HLA-A*68:02"
+        ],
+        "HLA-B": [
+          "HLA-B*13:02",
+          "HLA-B*42:01"
+        ],
+        "HLA-C": [
+          "HLA-C*08:04",
+          "HLA-C*17:01"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 5655,
+          "assigned": 5565,
+          "avg_alleles": 954.6483,
+          "em_iters": 1000,
+          "load_s": 0.0055,
+          "vote_s": 8.2567,
+          "verify_s": 11.4717,
+          "em_s": 5.3703,
+          "total_s": 25.107,
+          "rss_mib": 208.9883,
+          "proj_ops": 408433577,
+          "pruned_pct": 0.0,
+          "digest": "465b6ac206c66cf5",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*68:02"
+            ],
+            "HLA-B": [
+              "HLA-B*13:02",
+              "HLA-B*42:01"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*08:04"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 5655,
+          "assigned": 5565,
+          "avg_alleles": 954.5892,
+          "em_iters": 1000,
+          "load_s": 0.0059,
+          "vote_s": 7.2471,
+          "verify_s": 11.4438,
+          "em_s": 5.598,
+          "total_s": 24.2977,
+          "rss_mib": 208.9688,
+          "proj_ops": 316464629,
+          "pruned_pct": 26.4485,
+          "digest": "6072b91bb76dceb2",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*68:02"
+            ],
+            "HLA-B": [
+              "HLA-B*13:02",
+              "HLA-B*42:01"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*08:04"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 5655,
+          "assigned": 5565,
+          "avg_alleles": 954.6483,
+          "em_iters": 1000,
+          "load_s": 0.1971,
+          "vote_s": 44.7789,
+          "verify_s": 14.3211,
+          "em_s": 5.4108,
+          "total_s": 64.7114,
+          "rss_mib": 1215.5977,
+          "proj_ops": 5632091949,
+          "pruned_pct": 0.0,
+          "digest": "465b6ac206c66cf5",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*68:02"
+            ],
+            "HLA-B": [
+              "HLA-B*13:02",
+              "HLA-B*42:01"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*08:04"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 5655,
+          "assigned": 5554,
+          "avg_alleles": 958.9219,
+          "em_iters": 1000,
+          "load_s": 0.0063,
+          "vote_s": 3.7617,
+          "verify_s": 12.7758,
+          "em_s": 5.4228,
+          "total_s": 21.9695,
+          "rss_mib": 207.668,
+          "proj_ops": 179848789,
+          "pruned_pct": 0.0,
+          "digest": "d600a7f0f9c5be76",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*68:02"
+            ],
+            "HLA-B": [
+              "HLA-B*13:02",
+              "HLA-B*42:01"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*08:04"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 5655,
+          "assigned": 5554,
+          "avg_alleles": 958.9219,
+          "em_iters": 1000,
+          "load_s": 0.1622,
+          "vote_s": 18.1582,
+          "verify_s": 14.0814,
+          "em_s": 5.4026,
+          "total_s": 37.807,
+          "rss_mib": 989.1211,
+          "proj_ops": 2304678163,
+          "pruned_pct": 0.0,
+          "digest": "d600a7f0f9c5be76",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*68:02"
+            ],
+            "HLA-B": [
+              "HLA-B*13:02",
+              "HLA-B*42:01"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*08:04"
+            ]
+          },
+          "correct_of_6": 6
+        }
+      },
+      "pig21_exact_digest_match": false,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG01880",
+      "region": "AFR",
+      "pop": "ACB",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*33:03",
+          "HLA-A*68:02"
+        ],
+        "HLA-B": [
+          "HLA-B*40:06",
+          "HLA-B*42:01"
+        ],
+        "HLA-C": [
+          "HLA-C*12:02",
+          "HLA-C*17:01"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 5832,
+          "assigned": 5710,
+          "avg_alleles": 918.7905,
+          "em_iters": 1000,
+          "load_s": 0.0059,
+          "vote_s": 8.4969,
+          "verify_s": 11.8323,
+          "em_s": 5.3129,
+          "total_s": 25.6508,
+          "rss_mib": 208.7812,
+          "proj_ops": 417965972,
+          "pruned_pct": 0.0,
+          "digest": "2189cb8d70bad55a",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*68:02",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*42:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*12:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 5832,
+          "assigned": 5710,
+          "avg_alleles": 918.7905,
+          "em_iters": 1000,
+          "load_s": 0.0056,
+          "vote_s": 7.6012,
+          "verify_s": 11.9469,
+          "em_s": 5.3474,
+          "total_s": 24.9038,
+          "rss_mib": 208.6484,
+          "proj_ops": 321231241,
+          "pruned_pct": 26.6873,
+          "digest": "2189cb8d70bad55a",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*68:02",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*42:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*12:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 5832,
+          "assigned": 5710,
+          "avg_alleles": 918.7905,
+          "em_iters": 1000,
+          "load_s": 0.199,
+          "vote_s": 45.7315,
+          "verify_s": 14.8547,
+          "em_s": 5.3047,
+          "total_s": 66.0932,
+          "rss_mib": 1215.5781,
+          "proj_ops": 5744062556,
+          "pruned_pct": 0.0,
+          "digest": "2189cb8d70bad55a",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*68:02",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*42:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*12:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 5832,
+          "assigned": 5703,
+          "avg_alleles": 920.772,
+          "em_iters": 1000,
+          "load_s": 0.0068,
+          "vote_s": 3.8739,
+          "verify_s": 13.057,
+          "em_s": 5.3449,
+          "total_s": 22.2853,
+          "rss_mib": 207.1562,
+          "proj_ops": 182469007,
+          "pruned_pct": 0.0,
+          "digest": "5f838c27b85828f7",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*68:02",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*42:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*12:02"
+            ]
+          },
+          "correct_of_6": 6
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 5832,
+          "assigned": 5703,
+          "avg_alleles": 920.772,
+          "em_iters": 1000,
+          "load_s": 0.1601,
+          "vote_s": 18.5686,
+          "verify_s": 14.4269,
+          "em_s": 5.3492,
+          "total_s": 38.5075,
+          "rss_mib": 990.0195,
+          "proj_ops": 2356903523,
+          "pruned_pct": 0.0,
+          "digest": "5f838c27b85828f7",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*68:02",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*42:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*12:02"
+            ]
+          },
+          "correct_of_6": 6
+        }
+      },
+      "pig21_exact_digest_match": true,
+      "pig21_exact_calls_match": true
+    },
+    {
+      "donor": "HG01882",
+      "region": "AFR",
+      "pop": "ACB",
+      "truth": {
+        "HLA-A": [
+          "HLA-A*23:01",
+          "HLA-A*34:02"
+        ],
+        "HLA-B": [
+          "HLA-B*07:02",
+          "HLA-B*44:50"
+        ],
+        "HLA-C": [
+          "HLA-C*04:01",
+          "HLA-C*07:02"
+        ]
+      },
+      "runs": {
+        "k15_clade": {
+          "mode": "clade",
+          "k": 15,
+          "theta": 0,
+          "npairs": 4634,
+          "assigned": 4576,
+          "avg_alleles": 1077.2268,
+          "em_iters": 1000,
+          "load_s": 0.0057,
+          "vote_s": 6.7754,
+          "verify_s": 9.1007,
+          "em_s": 4.7322,
+          "total_s": 20.6164,
+          "rss_mib": 206.1328,
+          "proj_ops": 335840959,
+          "pruned_pct": 0.0,
+          "digest": "95bb4824a3a78a7a",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*34:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k15_clade_pig21": {
+          "mode": "clade_pig",
+          "k": 15,
+          "theta": 21,
+          "npairs": 4634,
+          "assigned": 4576,
+          "avg_alleles": 1077.2268,
+          "em_iters": 1000,
+          "load_s": 0.0055,
+          "vote_s": 5.8175,
+          "verify_s": 8.6979,
+          "em_s": 4.6937,
+          "total_s": 19.2169,
+          "rss_mib": 205.8672,
+          "proj_ops": 258943070,
+          "pruned_pct": 26.3491,
+          "digest": "95bb4824a3a78a7a",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*34:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k15_pf2": {
+          "mode": "pf2",
+          "k": 15,
+          "theta": 0,
+          "npairs": 4634,
+          "assigned": 4576,
+          "avg_alleles": 1077.2268,
+          "em_iters": 1000,
+          "load_s": 0.197,
+          "vote_s": 36.7592,
+          "verify_s": 11.4182,
+          "em_s": 4.7227,
+          "total_s": 53.1,
+          "rss_mib": 1215.2109,
+          "proj_ops": 4620727228,
+          "pruned_pct": 0.0,
+          "digest": "95bb4824a3a78a7a",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*34:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k31_clade": {
+          "mode": "clade",
+          "k": 31,
+          "theta": 0,
+          "npairs": 4634,
+          "assigned": 4572,
+          "avg_alleles": 1082.1107,
+          "em_iters": 1000,
+          "load_s": 0.0067,
+          "vote_s": 3.1491,
+          "verify_s": 10.5031,
+          "em_s": 4.8298,
+          "total_s": 18.4908,
+          "rss_mib": 204.5156,
+          "proj_ops": 145947921,
+          "pruned_pct": 0.0,
+          "digest": "fc57a3a72976334e",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*34:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 5
+        },
+        "k31_pf2": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 4634,
+          "assigned": 4572,
+          "avg_alleles": 1082.1107,
+          "em_iters": 1000,
+          "load_s": 0.1621,
+          "vote_s": 14.5843,
+          "verify_s": 11.4452,
+          "em_s": 4.7306,
+          "total_s": 30.9245,
+          "rss_mib": 989.543,
+          "proj_ops": 1863372350,
+          "pruned_pct": 0.0,
+          "digest": "fc57a3a72976334e",
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*34:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct_of_6": 5
+        }
+      },
+      "pig21_exact_digest_match": true,
+      "pig21_exact_calls_match": true
+    }
+  ],
+  "pooled_speedup_k15_uncap": 2.506,
+  "pooled_speedup_k15_pig21": 2.609,
+  "pooled_speedup_k31": 1.681
+}

@@ -1,0 +1,578 @@
+[
+  {
+    "block": 0,
+    "donor": "NA12812",
+    "slot": 0,
+    "arm": "stock",
+    "run": 0,
+    "wall_s": 217.481378395,
+    "rss_kib": 2439608,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 0,
+    "donor": "NA12812",
+    "slot": 1,
+    "arm": "tile_content",
+    "run": 1,
+    "wall_s": 216.465783297,
+    "rss_kib": 2043636,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 0,
+    "donor": "NA12812",
+    "slot": 2,
+    "arm": "tile_regular",
+    "run": 2,
+    "wall_s": 215.362501277,
+    "rss_kib": 2043444,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 0,
+    "donor": "NA12812",
+    "slot": 3,
+    "arm": "move_rlzsa",
+    "run": 3,
+    "wall_s": 210.12852626,
+    "rss_kib": 2045996,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 0,
+    "donor": "HG00096",
+    "slot": 0,
+    "arm": "tile_regular",
+    "run": 4,
+    "wall_s": 259.820941395,
+    "rss_kib": 2471892,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  },
+  {
+    "block": 0,
+    "donor": "HG00096",
+    "slot": 1,
+    "arm": "move_rlzsa",
+    "run": 5,
+    "wall_s": 262.995235922,
+    "rss_kib": 2474776,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  },
+  {
+    "block": 0,
+    "donor": "HG00096",
+    "slot": 2,
+    "arm": "stock",
+    "run": 6,
+    "wall_s": 267.838848022,
+    "rss_kib": 2870440,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  },
+  {
+    "block": 0,
+    "donor": "HG00096",
+    "slot": 3,
+    "arm": "tile_content",
+    "run": 7,
+    "wall_s": 264.646246127,
+    "rss_kib": 2472668,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  },
+  {
+    "block": 0,
+    "donor": "NA06984",
+    "slot": 0,
+    "arm": "move_rlzsa",
+    "run": 8,
+    "wall_s": 181.333093412,
+    "rss_kib": 2332772,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 0,
+    "donor": "NA06984",
+    "slot": 1,
+    "arm": "tile_regular",
+    "run": 9,
+    "wall_s": 177.808120392,
+    "rss_kib": 2330576,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 0,
+    "donor": "NA06984",
+    "slot": 2,
+    "arm": "tile_content",
+    "run": 10,
+    "wall_s": 178.165118705,
+    "rss_kib": 2330240,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 0,
+    "donor": "NA06984",
+    "slot": 3,
+    "arm": "stock",
+    "run": 11,
+    "wall_s": 171.549467096,
+    "rss_kib": 2728300,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "HG00096",
+    "slot": 0,
+    "arm": "move_rlzsa",
+    "run": 12,
+    "wall_s": 256.469580195,
+    "rss_kib": 2474844,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "HG00096",
+    "slot": 1,
+    "arm": "stock",
+    "run": 13,
+    "wall_s": 266.825550528,
+    "rss_kib": 2870460,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "HG00096",
+    "slot": 2,
+    "arm": "tile_content",
+    "run": 14,
+    "wall_s": 260.808642444,
+    "rss_kib": 2473124,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "HG00096",
+    "slot": 3,
+    "arm": "tile_regular",
+    "run": 15,
+    "wall_s": 181.260383333,
+    "rss_kib": 2472028,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "NA06984",
+    "slot": 0,
+    "arm": "tile_regular",
+    "run": 16,
+    "wall_s": 88.638751,
+    "rss_kib": 2330536,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "NA06984",
+    "slot": 1,
+    "arm": "tile_content",
+    "run": 17,
+    "wall_s": 89.292000105,
+    "rss_kib": 2330276,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "NA06984",
+    "slot": 2,
+    "arm": "stock",
+    "run": 18,
+    "wall_s": 86.188069312,
+    "rss_kib": 2728276,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "NA06984",
+    "slot": 3,
+    "arm": "move_rlzsa",
+    "run": 19,
+    "wall_s": 91.018934446,
+    "rss_kib": 2332640,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "NA12812",
+    "slot": 0,
+    "arm": "tile_content",
+    "run": 20,
+    "wall_s": 106.896590502,
+    "rss_kib": 2043600,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "NA12812",
+    "slot": 1,
+    "arm": "tile_regular",
+    "run": 21,
+    "wall_s": 106.872649324,
+    "rss_kib": 2043384,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "NA12812",
+    "slot": 2,
+    "arm": "move_rlzsa",
+    "run": 22,
+    "wall_s": 104.356687435,
+    "rss_kib": 2045868,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 1,
+    "donor": "NA12812",
+    "slot": 3,
+    "arm": "stock",
+    "run": 23,
+    "wall_s": 106.534512346,
+    "rss_kib": 2439664,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "NA06984",
+    "slot": 0,
+    "arm": "tile_content",
+    "run": 24,
+    "wall_s": 89.491761492,
+    "rss_kib": 2330112,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "NA06984",
+    "slot": 1,
+    "arm": "stock",
+    "run": 25,
+    "wall_s": 86.312581616,
+    "rss_kib": 2728368,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "NA06984",
+    "slot": 2,
+    "arm": "move_rlzsa",
+    "run": 26,
+    "wall_s": 90.390971896,
+    "rss_kib": 2332660,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "NA06984",
+    "slot": 3,
+    "arm": "tile_regular",
+    "run": 27,
+    "wall_s": 89.093904709,
+    "rss_kib": 2330952,
+    "files": {
+      "out_genotype.tsv": "1c3fee3f49f04e6a93d9c43bec50d0770699e62a1aa9ce0951b68456bfc56770",
+      "out_allele.tsv": "54e860fbf030237f8b404e82c38d1b070f7ce134c9e7756a1d2faecefddd54b9",
+      "out_aligned_1.fa": "8ab4a0beb1f84070464af03caeef6c47cd1383466f3003a2208d7f53bf0cbfe2",
+      "out_assign.tsv": "61a7b047557d0982ac3031baea674caf5b019c4b8c3f89fa31f53915a5f741c7",
+      "out_aligned_2.fa": "6031e0c31cc4a1dddba442c89c7674338bf4f054863c2fc139c451704a80e78c"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "NA12812",
+    "slot": 0,
+    "arm": "tile_regular",
+    "run": 28,
+    "wall_s": 105.66242005,
+    "rss_kib": 2043364,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "NA12812",
+    "slot": 1,
+    "arm": "move_rlzsa",
+    "run": 29,
+    "wall_s": 103.601568843,
+    "rss_kib": 2045768,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "NA12812",
+    "slot": 2,
+    "arm": "stock",
+    "run": 30,
+    "wall_s": 106.46301717,
+    "rss_kib": 2439636,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "NA12812",
+    "slot": 3,
+    "arm": "tile_content",
+    "run": 31,
+    "wall_s": 106.341267206,
+    "rss_kib": 2043432,
+    "files": {
+      "out_genotype.tsv": "ebd6158df067d5da18be9fba3fff128351c05171c5c8324dc6550b1e12f65593",
+      "out_allele.tsv": "b581255868f6b3ef9b548cee52728d9773bd414ebd5181dc73c5943a22e63a2e",
+      "out_aligned_1.fa": "8b4e0cf75007d74663b7029daf6126efe737d552ee1b5d3ebe18ffa0ae262087",
+      "out_assign.tsv": "9e96972722565887a53a081ee04ca6f82a4e088ad20d912d46b32a0bd3ec789f",
+      "out_aligned_2.fa": "87f1cbd12d86a109c49d740c6c2b9fc643723a4ced05a1ba5adc4888816493bd"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "HG00096",
+    "slot": 0,
+    "arm": "stock",
+    "run": 32,
+    "wall_s": 132.364236835,
+    "rss_kib": 2870500,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "HG00096",
+    "slot": 1,
+    "arm": "tile_content",
+    "run": 33,
+    "wall_s": 130.452964162,
+    "rss_kib": 2472696,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "HG00096",
+    "slot": 2,
+    "arm": "tile_regular",
+    "run": 34,
+    "wall_s": 129.273389008,
+    "rss_kib": 2471900,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  },
+  {
+    "block": 2,
+    "donor": "HG00096",
+    "slot": 3,
+    "arm": "move_rlzsa",
+    "run": 35,
+    "wall_s": 130.389238973,
+    "rss_kib": 2474768,
+    "files": {
+      "out_genotype.tsv": "ab93316ddf8fad38a8b2373741bdf41d35c9246b15c229a67c2c0533578ced85",
+      "out_allele.tsv": "2f3b5fe686c3a559afc5a6db2425c91702099628de07d1055c1912e8651e5e81",
+      "out_aligned_1.fa": "7818af51e4b6bfad0dc4b09a37e53321ac122f77722f835e8177e931c0214173",
+      "out_assign.tsv": "700e0aea113ec43d963776d3c2f6c28852d55b4b27c17918b2d168dffbeb8f9a",
+      "out_aligned_2.fa": "a6f5b549bd190b920796abae932427f7eb4d2ff98769ee0eed07420104bfe923"
+    }
+  }
+]

@@ -1,0 +1,2715 @@
+{
+  "predictions": {
+    "P1_pf2_occs_per_hap_rise_and_rho_falls": true,
+    "P2_cdc_origins_per_hap_flat_and_rho_stable": true,
+    "P3_mover_move_bytes_per_hap_fall": true
+  },
+  "hla_series": [
+    {
+      "tag": "HLA_N250",
+      "N": 250,
+      "total_bp": 1286800,
+      "mean_bp": 5147.2,
+      "tess": {
+        "cdc": {
+          "tiles": 8515,
+          "origins": 27382,
+          "heavy": 3,
+          "deployed_bytes": 993830
+        },
+        "reg20": {
+          "tiles": 36219,
+          "origins": 64460,
+          "heavy": 12,
+          "deployed_bytes": 2071194
+        },
+        "reg47": {
+          "tiles": 16951,
+          "origins": 27483,
+          "heavy": 110,
+          "deployed_bytes": 1831226
+        },
+        "reg48": {
+          "tiles": 16817,
+          "origins": 26926,
+          "heavy": 119,
+          "deployed_bytes": 1853726
+        }
+      },
+      "pf2": {
+        "unitigs": 15534,
+        "occs": 204160,
+        "occs_per_hap": 816.64,
+        "ctable_bytes": 1637695,
+        "dense_deployed_bytes": 2748173,
+        "sbv4_deployed_bytes": 1697458
+      },
+      "move_r": {
+        "move_move": {
+          "deployed_bytes": 1517290
+        },
+        "move_rlzsa": {
+          "deployed_bytes": 2203158
+        }
+      },
+      "chaining": {
+        "step1": {
+          "CDC_tile_chain": {
+            "time_s": 0.07607,
+            "seeds": 173859,
+            "tile_hits": 1369289,
+            "unique_chains": 92186,
+            "direct_proj": 11364773,
+            "deferred_proj": 678707,
+            "rho": 16.74474110330378
+          },
+          "REG47_tile_chain": {
+            "time_s": 0.18896,
+            "seeds": 173859,
+            "tile_hits": 4178518,
+            "unique_chains": 267188,
+            "direct_proj": 11364773,
+            "deferred_proj": 683813,
+            "rho": 16.619708897023017
+          },
+          "REG48_tile_chain": {
+            "time_s": 0.19224,
+            "seeds": 173859,
+            "tile_hits": 4321019,
+            "unique_chains": 274510,
+            "direct_proj": 11364773,
+            "deferred_proj": 684917,
+            "rho": 16.592920018045984
+          },
+          "REG20_tile_chain": {
+            "time_s": 0.15951,
+            "seeds": 173859,
+            "tile_hits": 3019913,
+            "unique_chains": 313747,
+            "direct_proj": 11364773,
+            "deferred_proj": 1086757,
+            "rho": 10.457510740671557
+          },
+          "PF2_unitig_chain": {
+            "time_s": 0.06268,
+            "seeds": 173859,
+            "tile_hits": 165825,
+            "unique_chains": 39244,
+            "direct_proj": 11364773,
+            "deferred_proj": 3225863,
+            "rho": 3.523017871496713
+          },
+          "CDC_per_seed": {
+            "time_s": 0.13553,
+            "seeds": 173859,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 11364773,
+            "deferred_proj": 11364773,
+            "rho": 1.0
+          },
+          "PF2_per_seed": {
+            "time_s": 0.12509,
+            "seeds": 173859,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 11364773,
+            "deferred_proj": 11364773,
+            "rho": 1.0
+          }
+        },
+        "minw4": {
+          "CDC_tile_chain": {
+            "time_s": 0.0395,
+            "seeds": 68408,
+            "tile_hits": 531165,
+            "unique_chains": 85224,
+            "direct_proj": 4397063,
+            "deferred_proj": 625411,
+            "rho": 7.030677426524318
+          },
+          "REG47_tile_chain": {
+            "time_s": 0.08462,
+            "seeds": 68408,
+            "tile_hits": 1625865,
+            "unique_chains": 246998,
+            "direct_proj": 4397063,
+            "deferred_proj": 633479,
+            "rho": 6.941134591675493
+          },
+          "REG48_tile_chain": {
+            "time_s": 0.08626,
+            "seeds": 68408,
+            "tile_hits": 1678452,
+            "unique_chains": 253220,
+            "direct_proj": 4397063,
+            "deferred_proj": 632595,
+            "rho": 6.950834262047597
+          },
+          "REG20_tile_chain": {
+            "time_s": 0.0745,
+            "seeds": 68408,
+            "tile_hits": 1172650,
+            "unique_chains": 282807,
+            "direct_proj": 4397063,
+            "deferred_proj": 991767,
+            "rho": 4.433564536831736
+          },
+          "PF2_unitig_chain": {
+            "time_s": 0.03976,
+            "seeds": 68408,
+            "tile_hits": 65254,
+            "unique_chains": 29556,
+            "direct_proj": 4397063,
+            "deferred_proj": 2324140,
+            "rho": 1.891909695629351
+          },
+          "CDC_per_seed": {
+            "time_s": 0.05889,
+            "seeds": 68408,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 4397063,
+            "deferred_proj": 4397063,
+            "rho": 1.0
+          },
+          "PF2_per_seed": {
+            "time_s": 0.0521,
+            "seeds": 68408,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 4397063,
+            "deferred_proj": 4397063,
+            "rho": 1.0
+          }
+        }
+      }
+    },
+    {
+      "tag": "HLA_N1000",
+      "N": 1000,
+      "total_bp": 4981466,
+      "mean_bp": 4981.466,
+      "tess": {
+        "cdc": {
+          "tiles": 13107,
+          "origins": 105917,
+          "heavy": 77,
+          "deployed_bytes": 1784674
+        },
+        "reg20": {
+          "tiles": 77976,
+          "origins": 249577,
+          "heavy": 252,
+          "deployed_bytes": 4892770
+        },
+        "reg47": {
+          "tiles": 40985,
+          "origins": 106421,
+          "heavy": 789,
+          "deployed_bytes": 4926946
+        },
+        "reg48": {
+          "tiles": 40798,
+          "origins": 104218,
+          "heavy": 775,
+          "deployed_bytes": 4971114
+        }
+      },
+      "pf2": {
+        "unitigs": 23535,
+        "occs": 1109968,
+        "occs_per_hap": 1109.968,
+        "ctable_bytes": 8897345,
+        "dense_deployed_bytes": 11216712,
+        "sbv4_deployed_bytes": 5531960
+      },
+      "move_r": {
+        "move_move": {
+          "deployed_bytes": 2105290
+        },
+        "move_rlzsa": {
+          "deployed_bytes": 3674838
+        }
+      },
+      "chaining": {
+        "step1": {
+          "CDC_tile_chain": {
+            "time_s": 0.1369,
+            "seeds": 173859,
+            "tile_hits": 2336310,
+            "unique_chains": 164713,
+            "direct_proj": 46678283,
+            "deferred_proj": 2812674,
+            "rho": 16.595696124044238
+          },
+          "REG47_tile_chain": {
+            "time_s": 0.36336,
+            "seeds": 173859,
+            "tile_hits": 8883167,
+            "unique_chains": 588485,
+            "direct_proj": 46678283,
+            "deferred_proj": 2819660,
+            "rho": 16.55457856621011
+          },
+          "REG48_tile_chain": {
+            "time_s": 0.36176,
+            "seeds": 173859,
+            "tile_hits": 8895441,
+            "unique_chains": 583189,
+            "direct_proj": 46678283,
+            "deferred_proj": 2825595,
+            "rho": 16.51980662479938
+          },
+          "REG20_tile_chain": {
+            "time_s": 0.26712,
+            "seeds": 173859,
+            "tile_hits": 4984480,
+            "unique_chains": 548631,
+            "direct_proj": 46678283,
+            "deferred_proj": 4471443,
+            "rho": 10.439198934214302
+          },
+          "PF2_unitig_chain": {
+            "time_s": 0.20992,
+            "seeds": 173859,
+            "tile_hits": 166180,
+            "unique_chains": 56823,
+            "direct_proj": 46678283,
+            "deferred_proj": 19613366,
+            "rho": 2.3799220898646363
+          },
+          "CDC_per_seed": {
+            "time_s": 0.45583,
+            "seeds": 173859,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 46678283,
+            "deferred_proj": 46678283,
+            "rho": 1.0
+          },
+          "PF2_per_seed": {
+            "time_s": 0.41817,
+            "seeds": 173859,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 46678283,
+            "deferred_proj": 46678283,
+            "rho": 1.0
+          }
+        },
+        "minw4": {
+          "CDC_tile_chain": {
+            "time_s": 0.07437,
+            "seeds": 68408,
+            "tile_hits": 907775,
+            "unique_chains": 151764,
+            "direct_proj": 18070197,
+            "deferred_proj": 2591166,
+            "rho": 6.973770495599278
+          },
+          "REG47_tile_chain": {
+            "time_s": 0.16266,
+            "seeds": 68408,
+            "tile_hits": 3457183,
+            "unique_chains": 542955,
+            "direct_proj": 18070197,
+            "deferred_proj": 2610903,
+            "rho": 6.921052601341375
+          },
+          "REG48_tile_chain": {
+            "time_s": 0.16251,
+            "seeds": 68408,
+            "tile_hits": 3456170,
+            "unique_chains": 537081,
+            "direct_proj": 18070197,
+            "deferred_proj": 2607529,
+            "rho": 6.9300080651068505
+          },
+          "REG20_tile_chain": {
+            "time_s": 0.13538,
+            "seeds": 68408,
+            "tile_hits": 1936715,
+            "unique_chains": 492468,
+            "direct_proj": 18070197,
+            "deferred_proj": 4086117,
+            "rho": 4.422339595268564
+          },
+          "PF2_unitig_chain": {
+            "time_s": 0.12863,
+            "seeds": 68408,
+            "tile_hits": 65393,
+            "unique_chains": 37687,
+            "direct_proj": 18070197,
+            "deferred_proj": 12182803,
+            "rho": 1.483254469435318
+          },
+          "CDC_per_seed": {
+            "time_s": 0.18514,
+            "seeds": 68408,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 18070197,
+            "deferred_proj": 18070197,
+            "rho": 1.0
+          },
+          "PF2_per_seed": {
+            "time_s": 0.16673,
+            "seeds": 68408,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 18070197,
+            "deferred_proj": 18070197,
+            "rho": 1.0
+          }
+        }
+      }
+    },
+    {
+      "tag": "HLA_N4000",
+      "N": 4000,
+      "total_bp": 19702461,
+      "mean_bp": 4925.61525,
+      "tess": {
+        "cdc": {
+          "tiles": 21176,
+          "origins": 419351,
+          "heavy": 368,
+          "deployed_bytes": 4010810
+        },
+        "reg20": {
+          "tiles": 156108,
+          "origins": 987109,
+          "heavy": 1258,
+          "deployed_bytes": 11721270
+        },
+        "reg47": {
+          "tiles": 94629,
+          "origins": 420976,
+          "heavy": 4722,
+          "deployed_bytes": 13953266
+        },
+        "reg48": {
+          "tiles": 95931,
+          "origins": 412221,
+          "heavy": 5215,
+          "deployed_bytes": 14509222
+        }
+      },
+      "pf2": {
+        "unitigs": 33811,
+        "occs": 6012816,
+        "occs_per_hap": 1503.204,
+        "ctable_bytes": 48173025,
+        "dense_deployed_bytes": 54587608,
+        "sbv4_deployed_bytes": 23927250
+      },
+      "move_r": {
+        "move_move": {
+          "deployed_bytes": 3315498
+        },
+        "move_rlzsa": {
+          "deployed_bytes": 6965414
+        }
+      },
+      "chaining": {
+        "step1": {
+          "CDC_tile_chain": {
+            "time_s": 0.33957,
+            "seeds": 173859,
+            "tile_hits": 4961159,
+            "unique_chains": 357423,
+            "direct_proj": 185566026,
+            "deferred_proj": 11246209,
+            "rho": 16.500318107195056
+          },
+          "REG47_tile_chain": {
+            "time_s": 0.75329,
+            "seeds": 173859,
+            "tile_hits": 17191511,
+            "unique_chains": 1175069,
+            "direct_proj": 185566026,
+            "deferred_proj": 11270199,
+            "rho": 16.465195157601034
+          },
+          "REG48_tile_chain": {
+            "time_s": 0.75864,
+            "seeds": 173859,
+            "tile_hits": 17425246,
+            "unique_chains": 1175955,
+            "direct_proj": 185566026,
+            "deferred_proj": 11293423,
+            "rho": 16.431335831483512
+          },
+          "REG20_tile_chain": {
+            "time_s": 0.55159,
+            "seeds": 173859,
+            "tile_hits": 7905587,
+            "unique_chains": 923859,
+            "direct_proj": 185566026,
+            "deferred_proj": 17856407,
+            "rho": 10.392125694715627
+          },
+          "PF2_unitig_chain": {
+            "time_s": 1.32382,
+            "seeds": 173859,
+            "tile_hits": 166689,
+            "unique_chains": 83009,
+            "direct_proj": 185566026,
+            "deferred_proj": 112078141,
+            "rho": 1.655684367569944
+          },
+          "CDC_per_seed": {
+            "time_s": 2.18979,
+            "seeds": 173859,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 185566026,
+            "deferred_proj": 185566026,
+            "rho": 1.0
+          },
+          "PF2_per_seed": {
+            "time_s": 2.09873,
+            "seeds": 173859,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 185566026,
+            "deferred_proj": 185566026,
+            "rho": 1.0
+          }
+        },
+        "minw4": {
+          "CDC_tile_chain": {
+            "time_s": 0.21106,
+            "seeds": 68408,
+            "tile_hits": 1925650,
+            "unique_chains": 328559,
+            "direct_proj": 71854230,
+            "deferred_proj": 10357285,
+            "rho": 6.937554581147473
+          },
+          "REG47_tile_chain": {
+            "time_s": 0.37421,
+            "seeds": 68408,
+            "tile_hits": 6686439,
+            "unique_chains": 1081697,
+            "direct_proj": 71854230,
+            "deferred_proj": 10432239,
+            "rho": 6.887709340248052
+          },
+          "REG48_tile_chain": {
+            "time_s": 0.37638,
+            "seeds": 68408,
+            "tile_hits": 6774873,
+            "unique_chains": 1081100,
+            "direct_proj": 71854230,
+            "deferred_proj": 10416158,
+            "rho": 6.898342939882441
+          },
+          "REG20_tile_chain": {
+            "time_s": 0.33926,
+            "seeds": 68408,
+            "tile_hits": 3074612,
+            "unique_chains": 825126,
+            "direct_proj": 71854230,
+            "deferred_proj": 16309122,
+            "rho": 4.405769360239012
+          },
+          "PF2_unitig_chain": {
+            "time_s": 0.69808,
+            "seeds": 68408,
+            "tile_hits": 65617,
+            "unique_chains": 47153,
+            "direct_proj": 71854230,
+            "deferred_proj": 58204821,
+            "rho": 1.234506502476831
+          },
+          "CDC_per_seed": {
+            "time_s": 0.8699,
+            "seeds": 68408,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 71854230,
+            "deferred_proj": 71854230,
+            "rho": 1.0
+          },
+          "PF2_per_seed": {
+            "time_s": 0.82727,
+            "seeds": 68408,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 71854230,
+            "deferred_proj": 71854230,
+            "rho": 1.0
+          }
+        }
+      }
+    },
+    {
+      "tag": "HLA_N12000",
+      "N": 12000,
+      "total_bp": 58644482,
+      "mean_bp": 4887.040166666667,
+      "tess": {
+        "cdc": {
+          "tiles": 34423,
+          "origins": 1247940,
+          "heavy": 1065,
+          "deployed_bytes": 9528688
+        },
+        "reg20": {
+          "tiles": 226574,
+          "origins": 2938191,
+          "heavy": 3495,
+          "deployed_bytes": 22742212
+        },
+        "reg47": {
+          "tiles": 158151,
+          "origins": 1253097,
+          "heavy": 11410,
+          "deployed_bytes": 28652476
+        },
+        "reg48": {
+          "tiles": 158534,
+          "origins": 1227033,
+          "heavy": 12133,
+          "deployed_bytes": 29443312
+        }
+      },
+      "pf2": {
+        "unitigs": 49021,
+        "occs": 23354139,
+        "occs_per_hap": 1946.17825,
+        "ctable_bytes": 187044447,
+        "dense_deployed_bytes": 203906182,
+        "sbv4_deployed_bytes": 86790701
+      },
+      "move_r": {
+        "move_move": {
+          "deployed_bytes": 5373668
+        },
+        "move_rlzsa": {
+          "deployed_bytes": 13258144
+        }
+      },
+      "chaining": {
+        "step1": {
+          "CDC_tile_chain": {
+            "time_s": 0.79782,
+            "seeds": 173859,
+            "tile_hits": 10324131,
+            "unique_chains": 744482,
+            "direct_proj": 560490799,
+            "deferred_proj": 33999882,
+            "rho": 16.48508071292718
+          },
+          "REG47_tile_chain": {
+            "time_s": 1.45719,
+            "seeds": 173859,
+            "tile_hits": 28924279,
+            "unique_chains": 2035509,
+            "direct_proj": 560490799,
+            "deferred_proj": 34075310,
+            "rho": 16.44858987343035
+          },
+          "REG48_tile_chain": {
+            "time_s": 1.46994,
+            "seeds": 173859,
+            "tile_hits": 29439353,
+            "unique_chains": 2043692,
+            "direct_proj": 560490799,
+            "deferred_proj": 34122424,
+            "rho": 16.425878741791614
+          },
+          "REG20_tile_chain": {
+            "time_s": 1.1319,
+            "seeds": 173859,
+            "tile_hits": 11009747,
+            "unique_chains": 1368818,
+            "direct_proj": 560490799,
+            "deferred_proj": 53946700,
+            "rho": 10.38971427353295
+          },
+          "PF2_unitig_chain": {
+            "time_s": 5.10841,
+            "seeds": 173859,
+            "tile_hits": 167075,
+            "unique_chains": 110533,
+            "direct_proj": 560490799,
+            "deferred_proj": 432552738,
+            "rho": 1.2957744796427575
+          },
+          "CDC_per_seed": {
+            "time_s": 6.7148,
+            "seeds": 173859,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 560490799,
+            "deferred_proj": 560490799,
+            "rho": 1.0
+          },
+          "PF2_per_seed": {
+            "time_s": 6.44802,
+            "seeds": 173859,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 560490799,
+            "deferred_proj": 560490799,
+            "rho": 1.0
+          }
+        },
+        "minw4": {
+          "CDC_tile_chain": {
+            "time_s": 0.53327,
+            "seeds": 68408,
+            "tile_hits": 4015933,
+            "unique_chains": 684943,
+            "direct_proj": 216987622,
+            "deferred_proj": 31305664,
+            "rho": 6.931257615235377
+          },
+          "REG47_tile_chain": {
+            "time_s": 0.80625,
+            "seeds": 68408,
+            "tile_hits": 11260922,
+            "unique_chains": 1870510,
+            "direct_proj": 216987622,
+            "deferred_proj": 31531816,
+            "rho": 6.881545357235371
+          },
+          "REG48_tile_chain": {
+            "time_s": 0.80758,
+            "seeds": 68408,
+            "tile_hits": 11465448,
+            "unique_chains": 1876678,
+            "direct_proj": 216987622,
+            "deferred_proj": 31460640,
+            "rho": 6.89711404472382
+          },
+          "REG20_tile_chain": {
+            "time_s": 0.80594,
+            "seeds": 68408,
+            "tile_hits": 4287633,
+            "unique_chains": 1215982,
+            "direct_proj": 216987622,
+            "deferred_proj": 49268304,
+            "rho": 4.404203197252335
+          },
+          "PF2_unitig_chain": {
+            "time_s": 2.29104,
+            "seeds": 68408,
+            "tile_hits": 65770,
+            "unique_chains": 53890,
+            "direct_proj": 216987622,
+            "deferred_proj": 193615979,
+            "rho": 1.120711333438032
+          },
+          "CDC_per_seed": {
+            "time_s": 2.58625,
+            "seeds": 68408,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 216987622,
+            "deferred_proj": 216987622,
+            "rho": 1.0
+          },
+          "PF2_per_seed": {
+            "time_s": 2.49157,
+            "seeds": 68408,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 216987622,
+            "deferred_proj": 216987622,
+            "rho": 1.0
+          }
+        }
+      }
+    },
+    {
+      "tag": "HLA_N28533",
+      "N": 28533,
+      "total_bp": 139224526,
+      "mean_bp": 4879.421231556444,
+      "tess": {
+        "cdc": {
+          "tiles": 54983,
+          "origins": 2963590,
+          "heavy": 2286,
+          "deployed_bytes": 20209514
+        },
+        "reg20": {
+          "tiles": 293730,
+          "origins": 6975388,
+          "heavy": 6104,
+          "deployed_bytes": 40753454
+        },
+        "reg47": {
+          "tiles": 230556,
+          "origins": 2974893,
+          "heavy": 18404,
+          "deployed_bytes": 48518706
+        },
+        "reg48": {
+          "tiles": 231963,
+          "origins": 2913048,
+          "heavy": 19762,
+          "deployed_bytes": 49916634
+        }
+      },
+      "pf2": {
+        "unitigs": 70135,
+        "occs": 66957367,
+        "occs_per_hap": 2346.6641082255633,
+        "ctable_bytes": 536161444,
+        "dense_deployed_bytes": 574100705,
+        "sbv4_deployed_bytes": 241799273
+      },
+      "move_r": {
+        "move_move": {
+          "deployed_bytes": 8606594
+        },
+        "move_rlzsa": {
+          "deployed_bytes": 24476118
+        }
+      },
+      "chaining": {
+        "step1": {
+          "CDC_tile_chain": {
+            "time_s": 1.70536,
+            "seeds": 173859,
+            "tile_hits": 19599323,
+            "unique_chains": 1417660,
+            "direct_proj": 1329856140,
+            "deferred_proj": 80867628,
+            "rho": 16.444851578928468
+          },
+          "REG47_tile_chain": {
+            "time_s": 2.60125,
+            "seeds": 173859,
+            "tile_hits": 43255736,
+            "unique_chains": 3129376,
+            "direct_proj": 1329856140,
+            "deferred_proj": 81035855,
+            "rho": 16.410712764121513
+          },
+          "REG48_tile_chain": {
+            "time_s": 2.61218,
+            "seeds": 173859,
+            "tile_hits": 43691450,
+            "unique_chains": 3125845,
+            "direct_proj": 1329856140,
+            "deferred_proj": 81164427,
+            "rho": 16.384716669040245
+          },
+          "REG20_tile_chain": {
+            "time_s": 2.26619,
+            "seeds": 173859,
+            "tile_hits": 15000666,
+            "unique_chains": 1956646,
+            "direct_proj": 1329856140,
+            "deferred_proj": 128242827,
+            "rho": 10.369828637667197
+          },
+          "PF2_unitig_chain": {
+            "time_s": 15.92513,
+            "seeds": 173859,
+            "tile_hits": 167680,
+            "unique_chains": 133138,
+            "direct_proj": 1329856140,
+            "deferred_proj": 1171605121,
+            "rho": 1.1350719761833474
+          },
+          "CDC_per_seed": {
+            "time_s": 18.77479,
+            "seeds": 173859,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 1329856140,
+            "deferred_proj": 1329856140,
+            "rho": 1.0
+          },
+          "PF2_per_seed": {
+            "time_s": 18.15759,
+            "seeds": 173859,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 1329856140,
+            "deferred_proj": 1329856140,
+            "rho": 1.0
+          }
+        },
+        "minw4": {
+          "CDC_tile_chain": {
+            "time_s": 1.20319,
+            "seeds": 68408,
+            "tile_hits": 7630638,
+            "unique_chains": 1305433,
+            "direct_proj": 514952978,
+            "deferred_proj": 74468120,
+            "rho": 6.915079607219841
+          },
+          "REG47_tile_chain": {
+            "time_s": 1.59226,
+            "seeds": 68408,
+            "tile_hits": 16848471,
+            "unique_chains": 2872885,
+            "direct_proj": 514952978,
+            "deferred_proj": 74975966,
+            "rho": 6.8682406572794275
+          },
+          "REG48_tile_chain": {
+            "time_s": 1.59249,
+            "seeds": 68408,
+            "tile_hits": 17022234,
+            "unique_chains": 2867952,
+            "direct_proj": 514952978,
+            "deferred_proj": 74825356,
+            "rho": 6.882065191911683
+          },
+          "REG20_tile_chain": {
+            "time_s": 1.75494,
+            "seeds": 68408,
+            "tile_hits": 5845219,
+            "unique_chains": 1731994,
+            "direct_proj": 514952978,
+            "deferred_proj": 117095659,
+            "rho": 4.397711942506767
+          },
+          "PF2_unitig_chain": {
+            "time_s": 5.87295,
+            "seeds": 68408,
+            "tile_hits": 66015,
+            "unique_chains": 59384,
+            "direct_proj": 514952978,
+            "deferred_proj": 488863475,
+            "rho": 1.0533676667089926
+          },
+          "CDC_per_seed": {
+            "time_s": 6.34281,
+            "seeds": 68408,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 514952978,
+            "deferred_proj": 514952978,
+            "rho": 1.0
+          },
+          "PF2_per_seed": {
+            "time_s": 6.08586,
+            "seeds": 68408,
+            "tile_hits": 0,
+            "unique_chains": 0,
+            "direct_proj": 514952978,
+            "deferred_proj": 514952978,
+            "rho": 1.0
+          }
+        }
+      }
+    }
+  ],
+  "chr19_series": {
+    "chr19_43504943_43527249": [
+      {
+        "tag": "43504943_N10",
+        "N": 10,
+        "total_bp": 233823,
+        "mean_bp": 23382.3,
+        "tess": {
+          "cdc": {
+            "tiles": 672,
+            "origins": 5062,
+            "heavy": 2,
+            "deployed_bytes": 84693
+          },
+          "reg20": {
+            "tiles": 5485,
+            "origins": 11695,
+            "heavy": 3,
+            "deployed_bytes": 316441
+          },
+          "reg47": {
+            "tiles": 2513,
+            "origins": 4977,
+            "heavy": 3,
+            "deployed_bytes": 265873
+          },
+          "reg48": {
+            "tiles": 2389,
+            "origins": 4877,
+            "heavy": 3,
+            "deployed_bytes": 257589
+          }
+        },
+        "pf2": {
+          "unitigs": 1122,
+          "occs": 26230,
+          "occs_per_hap": 2623.0,
+          "ctable_bytes": 210074,
+          "dense_deployed_bytes": 343860,
+          "sbv4_deployed_bytes": 206820
+        },
+        "move_r": {
+          "move_move": {
+            "deployed_bytes": 160605
+          },
+          "move_rlzsa": {
+            "deployed_bytes": 231745
+          }
+        },
+        "chaining": {
+          "step1": {
+            "CDC_tile_chain": {
+              "time_s": 0.03989,
+              "seeds": 271869,
+              "tile_hits": 661443,
+              "unique_chains": 81905,
+              "direct_proj": 4438021,
+              "deferred_proj": 463137,
+              "rho": 9.582523097917031
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.07789,
+              "seeds": 271869,
+              "tile_hits": 1592538,
+              "unique_chains": 207622,
+              "direct_proj": 4438021,
+              "deferred_proj": 466933,
+              "rho": 9.504620577256265
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.07936,
+              "seeds": 271869,
+              "tile_hits": 1568600,
+              "unique_chains": 200502,
+              "direct_proj": 4438021,
+              "deferred_proj": 464342,
+              "rho": 9.55765577957626
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.08097,
+              "seeds": 271869,
+              "tile_hits": 1533364,
+              "unique_chains": 248210,
+              "direct_proj": 4438021,
+              "deferred_proj": 614797,
+              "rho": 7.218677059256958
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.05207,
+              "seeds": 271869,
+              "tile_hits": 245748,
+              "unique_chains": 26023,
+              "direct_proj": 4438021,
+              "deferred_proj": 1602394,
+              "rho": 2.7696190824478872
+            },
+            "CDC_per_seed": {
+              "time_s": 0.05314,
+              "seeds": 271869,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 4438021,
+              "deferred_proj": 4438021,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.06991,
+              "seeds": 271869,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 4438021,
+              "deferred_proj": 4438021,
+              "rho": 1.0
+            }
+          },
+          "minw4": {
+            "CDC_tile_chain": {
+              "time_s": 0.0237,
+              "seeds": 108696,
+              "tile_hits": 305354,
+              "unique_chains": 73206,
+              "direct_proj": 1912063,
+              "deferred_proj": 405290,
+              "rho": 4.7177650571195935
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.03961,
+              "seeds": 108696,
+              "tile_hits": 710585,
+              "unique_chains": 179835,
+              "direct_proj": 1912063,
+              "deferred_proj": 408649,
+              "rho": 4.678986122564842
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.04021,
+              "seeds": 108696,
+              "tile_hits": 699265,
+              "unique_chains": 173842,
+              "direct_proj": 1912063,
+              "deferred_proj": 408263,
+              "rho": 4.683409958776573
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.03854,
+              "seeds": 108696,
+              "tile_hits": 682298,
+              "unique_chains": 213445,
+              "direct_proj": 1912063,
+              "deferred_proj": 537423,
+              "rho": 3.5578361923475548
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.02777,
+              "seeds": 108696,
+              "tile_hits": 98119,
+              "unique_chains": 16458,
+              "direct_proj": 1912063,
+              "deferred_proj": 947051,
+              "rho": 2.018965187724843
+            },
+            "CDC_per_seed": {
+              "time_s": 0.02748,
+              "seeds": 108696,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 1912063,
+              "deferred_proj": 1912063,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.03367,
+              "seeds": 108696,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 1912063,
+              "deferred_proj": 1912063,
+              "rho": 1.0
+            }
+          }
+        }
+      },
+      {
+        "tag": "43504943_N25",
+        "N": 25,
+        "total_bp": 584237,
+        "mean_bp": 23369.48,
+        "tess": {
+          "cdc": {
+            "tiles": 745,
+            "origins": 12648,
+            "heavy": 2,
+            "deployed_bytes": 112779
+          },
+          "reg20": {
+            "tiles": 10948,
+            "origins": 29222,
+            "heavy": 26,
+            "deployed_bytes": 661675
+          },
+          "reg47": {
+            "tiles": 5286,
+            "origins": 12437,
+            "heavy": 36,
+            "deployed_bytes": 586767
+          },
+          "reg48": {
+            "tiles": 4887,
+            "origins": 12184,
+            "heavy": 24,
+            "deployed_bytes": 546771
+          }
+        },
+        "pf2": {
+          "unitigs": 1185,
+          "occs": 66455,
+          "occs_per_hap": 2658.2,
+          "ctable_bytes": 532189,
+          "dense_deployed_bytes": 755661,
+          "sbv4_deployed_bytes": 410373
+        },
+        "move_r": {
+          "move_move": {
+            "deployed_bytes": 172191
+          },
+          "move_rlzsa": {
+            "deployed_bytes": 273795
+          }
+        },
+        "chaining": {
+          "step1": {
+            "CDC_tile_chain": {
+              "time_s": 0.04784,
+              "seeds": 271869,
+              "tile_hits": 751933,
+              "unique_chains": 101723,
+              "direct_proj": 11060688,
+              "deferred_proj": 1152056,
+              "rho": 9.600824959897782
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.14511,
+              "seeds": 271869,
+              "tile_hits": 3010615,
+              "unique_chains": 416697,
+              "direct_proj": 11060688,
+              "deferred_proj": 1161322,
+              "rho": 9.52422153373483
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.14011,
+              "seeds": 271869,
+              "tile_hits": 2920272,
+              "unique_chains": 390595,
+              "direct_proj": 11060688,
+              "deferred_proj": 1153708,
+              "rho": 9.58707749274513
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.13912,
+              "seeds": 271869,
+              "tile_hits": 2673562,
+              "unique_chains": 454329,
+              "direct_proj": 11060688,
+              "deferred_proj": 1527966,
+              "rho": 7.238831230537852
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.07143,
+              "seeds": 271869,
+              "tile_hits": 245914,
+              "unique_chains": 26292,
+              "direct_proj": 11060688,
+              "deferred_proj": 3992821,
+              "rho": 2.770143715433274
+            },
+            "CDC_per_seed": {
+              "time_s": 0.1104,
+              "seeds": 271869,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 11060688,
+              "deferred_proj": 11060688,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.11812,
+              "seeds": 271869,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 11060688,
+              "deferred_proj": 11060688,
+              "rho": 1.0
+            }
+          },
+          "minw4": {
+            "CDC_tile_chain": {
+              "time_s": 0.03097,
+              "seeds": 108696,
+              "tile_hits": 366217,
+              "unique_chains": 92048,
+              "direct_proj": 4763719,
+              "deferred_proj": 1007318,
+              "rho": 4.729111363045235
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.07048,
+              "seeds": 108696,
+              "tile_hits": 1363284,
+              "unique_chains": 359474,
+              "direct_proj": 4763719,
+              "deferred_proj": 1016072,
+              "rho": 4.688367556629845
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.06934,
+              "seeds": 108696,
+              "tile_hits": 1321172,
+              "unique_chains": 338417,
+              "direct_proj": 4763719,
+              "deferred_proj": 1013553,
+              "rho": 4.7000196339017295
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.06827,
+              "seeds": 108696,
+              "tile_hits": 1205045,
+              "unique_chains": 388410,
+              "direct_proj": 4763719,
+              "deferred_proj": 1335971,
+              "rho": 3.5657353340753652
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.04076,
+              "seeds": 108696,
+              "tile_hits": 98200,
+              "unique_chains": 16676,
+              "direct_proj": 4763719,
+              "deferred_proj": 2359962,
+              "rho": 2.018557502197069
+            },
+            "CDC_per_seed": {
+              "time_s": 0.05204,
+              "seeds": 108696,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 4763719,
+              "deferred_proj": 4763719,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.05571,
+              "seeds": 108696,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 4763719,
+              "deferred_proj": 4763719,
+              "rho": 1.0
+            }
+          }
+        }
+      },
+      {
+        "tag": "43504943_N50",
+        "N": 50,
+        "total_bp": 1168515,
+        "mean_bp": 23370.3,
+        "tess": {
+          "cdc": {
+            "tiles": 827,
+            "origins": 25281,
+            "heavy": 2,
+            "deployed_bytes": 157281
+          },
+          "reg20": {
+            "tiles": 13404,
+            "origins": 58450,
+            "heavy": 57,
+            "deployed_bytes": 873693
+          },
+          "reg47": {
+            "tiles": 6992,
+            "origins": 24877,
+            "heavy": 85,
+            "deployed_bytes": 814729
+          },
+          "reg48": {
+            "tiles": 6823,
+            "origins": 24369,
+            "heavy": 73,
+            "deployed_bytes": 803053
+          }
+        },
+        "pf2": {
+          "unitigs": 1307,
+          "occs": 138483,
+          "occs_per_hap": 2769.66,
+          "ctable_bytes": 1108938,
+          "dense_deployed_bytes": 1481668,
+          "sbv4_deployed_bytes": 746099
+        },
+        "move_r": {
+          "move_move": {
+            "deployed_bytes": 185357
+          },
+          "move_rlzsa": {
+            "deployed_bytes": 322337
+          }
+        },
+        "chaining": {
+          "step1": {
+            "CDC_tile_chain": {
+              "time_s": 0.0658,
+              "seeds": 271869,
+              "tile_hits": 856633,
+              "unique_chains": 120224,
+              "direct_proj": 22139682,
+              "deferred_proj": 2299744,
+              "rho": 9.62702022485981
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.18632,
+              "seeds": 271869,
+              "tile_hits": 3743751,
+              "unique_chains": 556522,
+              "direct_proj": 22139682,
+              "deferred_proj": 2315430,
+              "rho": 9.56180147963877
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.18825,
+              "seeds": 271869,
+              "tile_hits": 3829958,
+              "unique_chains": 544894,
+              "direct_proj": 22139682,
+              "deferred_proj": 2304412,
+              "rho": 9.607518967962326
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.17968,
+              "seeds": 271869,
+              "tile_hits": 3241504,
+              "unique_chains": 576237,
+              "direct_proj": 22139682,
+              "deferred_proj": 3056557,
+              "rho": 7.2433401372851876
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.10919,
+              "seeds": 271869,
+              "tile_hits": 245944,
+              "unique_chains": 27205,
+              "direct_proj": 22139682,
+              "deferred_proj": 8171504,
+              "rho": 2.709376633726178
+            },
+            "CDC_per_seed": {
+              "time_s": 0.20045,
+              "seeds": 271869,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 22139682,
+              "deferred_proj": 22139682,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.20254,
+              "seeds": 271869,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 22139682,
+              "deferred_proj": 22139682,
+              "rho": 1.0
+            }
+          },
+          "minw4": {
+            "CDC_tile_chain": {
+              "time_s": 0.04361,
+              "seeds": 108696,
+              "tile_hits": 423292,
+              "unique_chains": 109116,
+              "direct_proj": 9526297,
+              "deferred_proj": 2011737,
+              "rho": 4.735359045441824
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.09509,
+              "seeds": 108696,
+              "tile_hits": 1722682,
+              "unique_chains": 480092,
+              "direct_proj": 9526297,
+              "deferred_proj": 2027623,
+              "rho": 4.698258502690096
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.09624,
+              "seeds": 108696,
+              "tile_hits": 1755896,
+              "unique_chains": 472175,
+              "direct_proj": 9526297,
+              "deferred_proj": 2025534,
+              "rho": 4.703103971594651
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.09097,
+              "seeds": 108696,
+              "tile_hits": 1486484,
+              "unique_chains": 494243,
+              "direct_proj": 9526297,
+              "deferred_proj": 2671227,
+              "rho": 3.5662626201367384
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.06388,
+              "seeds": 108696,
+              "tile_hits": 98210,
+              "unique_chains": 17375,
+              "direct_proj": 9526297,
+              "deferred_proj": 4824460,
+              "rho": 1.9745830621458154
+            },
+            "CDC_per_seed": {
+              "time_s": 0.09282,
+              "seeds": 108696,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 9526297,
+              "deferred_proj": 9526297,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.0946,
+              "seeds": 108696,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 9526297,
+              "deferred_proj": 9526297,
+              "rho": 1.0
+            }
+          }
+        }
+      },
+      {
+        "tag": "43504943_N100",
+        "N": 100,
+        "total_bp": 2336127,
+        "mean_bp": 23361.27,
+        "tess": {
+          "cdc": {
+            "tiles": 896,
+            "origins": 50525,
+            "heavy": 2,
+            "deployed_bytes": 237342
+          },
+          "reg20": {
+            "tiles": 16343,
+            "origins": 116856,
+            "heavy": 94,
+            "deployed_bytes": 1189742
+          },
+          "reg47": {
+            "tiles": 9266,
+            "origins": 49735,
+            "heavy": 158,
+            "deployed_bytes": 1167702
+          },
+          "reg48": {
+            "tiles": 9080,
+            "origins": 48720,
+            "heavy": 158,
+            "deployed_bytes": 1162962
+          }
+        },
+        "pf2": {
+          "unitigs": 1397,
+          "occs": 284616,
+          "occs_per_hap": 2846.16,
+          "ctable_bytes": 2279049,
+          "dense_deployed_bytes": 2947061,
+          "sbv4_deployed_bytes": 1461048
+        },
+        "move_r": {
+          "move_move": {
+            "deployed_bytes": 200170
+          },
+          "move_rlzsa": {
+            "deployed_bytes": 387094
+          }
+        },
+        "chaining": {
+          "step1": {
+            "CDC_tile_chain": {
+              "time_s": 0.08836,
+              "seeds": 271869,
+              "tile_hits": 954823,
+              "unique_chains": 137010,
+              "direct_proj": 44311759,
+              "deferred_proj": 4607843,
+              "rho": 9.61659479283474
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.25281,
+              "seeds": 271869,
+              "tile_hits": 4916239,
+              "unique_chains": 748872,
+              "direct_proj": 44311759,
+              "deferred_proj": 4638552,
+              "rho": 9.552929233088257
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.25887,
+              "seeds": 271869,
+              "tile_hits": 5042697,
+              "unique_chains": 747053,
+              "direct_proj": 44311759,
+              "deferred_proj": 4617143,
+              "rho": 9.59722473399676
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.2279,
+              "seeds": 271869,
+              "tile_hits": 3783565,
+              "unique_chains": 692094,
+              "direct_proj": 44311759,
+              "deferred_proj": 6131008,
+              "rho": 7.227483474169337
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.18444,
+              "seeds": 271869,
+              "tile_hits": 245962,
+              "unique_chains": 28165,
+              "direct_proj": 44311759,
+              "deferred_proj": 16637765,
+              "rho": 2.6633240101660287
+            },
+            "CDC_per_seed": {
+              "time_s": 0.38085,
+              "seeds": 271869,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 44311759,
+              "deferred_proj": 44311759,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.37535,
+              "seeds": 271869,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 44311759,
+              "deferred_proj": 44311759,
+              "rho": 1.0
+            }
+          },
+          "minw4": {
+            "CDC_tile_chain": {
+              "time_s": 0.06384,
+              "seeds": 108696,
+              "tile_hits": 477372,
+              "unique_chains": 124864,
+              "direct_proj": 19085736,
+              "deferred_proj": 4035719,
+              "rho": 4.729203395974794
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.13753,
+              "seeds": 108696,
+              "tile_hits": 2308839,
+              "unique_chains": 648972,
+              "direct_proj": 19085736,
+              "deferred_proj": 4067595,
+              "rho": 4.692142654320305
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.13934,
+              "seeds": 108696,
+              "tile_hits": 2362674,
+              "unique_chains": 650120,
+              "direct_proj": 19085736,
+              "deferred_proj": 4064935,
+              "rho": 4.695213084588069
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.12719,
+              "seeds": 108696,
+              "tile_hits": 1760476,
+              "unique_chains": 594782,
+              "direct_proj": 19085736,
+              "deferred_proj": 5358135,
+              "rho": 3.562011035556215
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.10926,
+              "seeds": 108696,
+              "tile_hits": 98215,
+              "unique_chains": 18059,
+              "direct_proj": 19085736,
+              "deferred_proj": 9787645,
+              "rho": 1.9499824523672447
+            },
+            "CDC_per_seed": {
+              "time_s": 0.17239,
+              "seeds": 108696,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 19085736,
+              "deferred_proj": 19085736,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.16956,
+              "seeds": 108696,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 19085736,
+              "deferred_proj": 19085736,
+              "rho": 1.0
+            }
+          }
+        }
+      },
+      {
+        "tag": "43504943_N155",
+        "N": 155,
+        "total_bp": 3621679,
+        "mean_bp": 23365.670967741935,
+        "tess": {
+          "cdc": {
+            "tiles": 955,
+            "origins": 78318,
+            "heavy": 2,
+            "deployed_bytes": 331308
+          },
+          "reg20": {
+            "tiles": 16563,
+            "origins": 181162,
+            "heavy": 102,
+            "deployed_bytes": 1373620
+          },
+          "reg47": {
+            "tiles": 9671,
+            "origins": 77105,
+            "heavy": 178,
+            "deployed_bytes": 1286952
+          },
+          "reg48": {
+            "tiles": 9577,
+            "origins": 75528,
+            "heavy": 179,
+            "deployed_bytes": 1295856
+          }
+        },
+        "pf2": {
+          "unitigs": 1483,
+          "occs": 451166,
+          "occs_per_hap": 2910.748387096774,
+          "ctable_bytes": 3612604,
+          "dense_deployed_bytes": 4605254,
+          "sbv4_deployed_bytes": 2242130
+        },
+        "move_r": {
+          "move_move": {
+            "deployed_bytes": 210004
+          },
+          "move_rlzsa": {
+            "deployed_bytes": 437104
+          }
+        },
+        "chaining": {
+          "step1": {
+            "CDC_tile_chain": {
+              "time_s": 0.116,
+              "seeds": 271869,
+              "tile_hits": 1004004,
+              "unique_chains": 143739,
+              "direct_proj": 68723429,
+              "deferred_proj": 7142696,
+              "rho": 9.621497120975048
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.29915,
+              "seeds": 271869,
+              "tile_hits": 5219657,
+              "unique_chains": 806309,
+              "direct_proj": 68723429,
+              "deferred_proj": 7191269,
+              "rho": 9.556509289250618
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.30146,
+              "seeds": 271869,
+              "tile_hits": 5338691,
+              "unique_chains": 808721,
+              "direct_proj": 68723429,
+              "deferred_proj": 7156237,
+              "rho": 9.603291366677766
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.26812,
+              "seeds": 271869,
+              "tile_hits": 3928385,
+              "unique_chains": 720090,
+              "direct_proj": 68723429,
+              "deferred_proj": 9511432,
+              "rho": 7.225350399393067
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.27522,
+              "seeds": 271869,
+              "tile_hits": 245963,
+              "unique_chains": 28927,
+              "direct_proj": 68723429,
+              "deferred_proj": 25955912,
+              "rho": 2.647698489654303
+            },
+            "CDC_per_seed": {
+              "time_s": 0.60602,
+              "seeds": 271869,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 68723429,
+              "deferred_proj": 68723429,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.58757,
+              "seeds": 271869,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 68723429,
+              "deferred_proj": 68723429,
+              "rho": 1.0
+            }
+          },
+          "minw4": {
+            "CDC_tile_chain": {
+              "time_s": 0.08799,
+              "seeds": 108696,
+              "tile_hits": 502402,
+              "unique_chains": 130956,
+              "direct_proj": 29597383,
+              "deferred_proj": 6256244,
+              "rho": 4.730854966654114
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.17142,
+              "seeds": 108696,
+              "tile_hits": 2477526,
+              "unique_chains": 701350,
+              "direct_proj": 29597383,
+              "deferred_proj": 6306592,
+              "rho": 4.693086694049654
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.17158,
+              "seeds": 108696,
+              "tile_hits": 2529993,
+              "unique_chains": 705856,
+              "direct_proj": 29597383,
+              "deferred_proj": 6299943,
+              "rho": 4.698039807661752
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.1585,
+              "seeds": 108696,
+              "tile_hits": 1837625,
+              "unique_chains": 620601,
+              "direct_proj": 29597383,
+              "deferred_proj": 8308689,
+              "rho": 3.5622205861839333
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.15873,
+              "seeds": 108696,
+              "tile_hits": 98215,
+              "unique_chains": 18744,
+              "direct_proj": 29597383,
+              "deferred_proj": 15302475,
+              "rho": 1.9341565988508396
+            },
+            "CDC_per_seed": {
+              "time_s": 0.26095,
+              "seeds": 108696,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 29597383,
+              "deferred_proj": 29597383,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.25227,
+              "seeds": 108696,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 29597383,
+              "deferred_proj": 29597383,
+              "rho": 1.0
+            }
+          }
+        }
+      }
+    ],
+    "chr19_16478831_16496167": [
+      {
+        "tag": "16478831_N10",
+        "N": 10,
+        "total_bp": 173097,
+        "mean_bp": 17309.7,
+        "tess": {
+          "cdc": {
+            "tiles": 573,
+            "origins": 3741,
+            "heavy": 2,
+            "deployed_bytes": 69273
+          },
+          "reg20": {
+            "tiles": 4256,
+            "origins": 8661,
+            "heavy": 5,
+            "deployed_bytes": 247161
+          },
+          "reg47": {
+            "tiles": 2027,
+            "origins": 3688,
+            "heavy": 6,
+            "deployed_bytes": 211857
+          },
+          "reg48": {
+            "tiles": 1986,
+            "origins": 3612,
+            "heavy": 5,
+            "deployed_bytes": 210313
+          }
+        },
+        "pf2": {
+          "unitigs": 1088,
+          "occs": 26227,
+          "occs_per_hap": 2622.7,
+          "ctable_bytes": 210050,
+          "dense_deployed_bytes": 308436,
+          "sbv4_deployed_bytes": 173402
+        },
+        "move_r": {
+          "move_move": {
+            "deployed_bytes": 111113
+          },
+          "move_rlzsa": {
+            "deployed_bytes": 174477
+          }
+        },
+        "chaining": {
+          "step1": {
+            "CDC_tile_chain": {
+              "time_s": 0.05197,
+              "seeds": 270825,
+              "tile_hits": 944683,
+              "unique_chains": 145144,
+              "direct_proj": 5421598,
+              "deferred_proj": 728130,
+              "rho": 7.445920371362257
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.11913,
+              "seeds": 270825,
+              "tile_hits": 2535129,
+              "unique_chains": 399684,
+              "direct_proj": 5421598,
+              "deferred_proj": 733455,
+              "rho": 7.391861804746031
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.11804,
+              "seeds": 270825,
+              "tile_hits": 2539073,
+              "unique_chains": 392296,
+              "direct_proj": 5421598,
+              "deferred_proj": 716709,
+              "rho": 7.564573627511305
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.11764,
+              "seeds": 270825,
+              "tile_hits": 2334486,
+              "unique_chains": 430685,
+              "direct_proj": 5421598,
+              "deferred_proj": 883696,
+              "rho": 6.1351392334015316
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.06123,
+              "seeds": 270825,
+              "tile_hits": 250027,
+              "unique_chains": 35650,
+              "direct_proj": 5421598,
+              "deferred_proj": 2511435,
+              "rho": 2.1587650088495223
+            },
+            "CDC_per_seed": {
+              "time_s": 0.06406,
+              "seeds": 270825,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 5421598,
+              "deferred_proj": 5421598,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.07915,
+              "seeds": 270825,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 5421598,
+              "deferred_proj": 5421598,
+              "rho": 1.0
+            }
+          },
+          "minw4": {
+            "CDC_tile_chain": {
+              "time_s": 0.03243,
+              "seeds": 106936,
+              "tile_hits": 485079,
+              "unique_chains": 131092,
+              "direct_proj": 2476354,
+              "deferred_proj": 634952,
+              "rho": 3.9000648867945924
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.05942,
+              "seeds": 106936,
+              "tile_hits": 1219238,
+              "unique_chains": 348536,
+              "direct_proj": 2476354,
+              "deferred_proj": 635990,
+              "rho": 3.8936995864714854
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.05933,
+              "seeds": 106936,
+              "tile_hits": 1221292,
+              "unique_chains": 341383,
+              "direct_proj": 2476354,
+              "deferred_proj": 623246,
+              "rho": 3.973317117157591
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.0577,
+              "seeds": 106936,
+              "tile_hits": 1126306,
+              "unique_chains": 368264,
+              "direct_proj": 2476354,
+              "deferred_proj": 758691,
+              "rho": 3.2639823063671507
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.03474,
+              "seeds": 106936,
+              "tile_hits": 98680,
+              "unique_chains": 23196,
+              "direct_proj": 2476354,
+              "deferred_proj": 1593809,
+              "rho": 1.5537332265033013
+            },
+            "CDC_per_seed": {
+              "time_s": 0.03456,
+              "seeds": 106936,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 2476354,
+              "deferred_proj": 2476354,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.03979,
+              "seeds": 106936,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 2476354,
+              "deferred_proj": 2476354,
+              "rho": 1.0
+            }
+          }
+        }
+      },
+      {
+        "tag": "16478831_N25",
+        "N": 25,
+        "total_bp": 432776,
+        "mean_bp": 17311.04,
+        "tess": {
+          "cdc": {
+            "tiles": 602,
+            "origins": 9362,
+            "heavy": 2,
+            "deployed_bytes": 87175
+          },
+          "reg20": {
+            "tiles": 6513,
+            "origins": 21655,
+            "heavy": 18,
+            "deployed_bytes": 403259
+          },
+          "reg47": {
+            "tiles": 3149,
+            "origins": 9223,
+            "heavy": 28,
+            "deployed_bytes": 354915
+          },
+          "reg48": {
+            "tiles": 3109,
+            "origins": 9028,
+            "heavy": 27,
+            "deployed_bytes": 355243
+          }
+        },
+        "pf2": {
+          "unitigs": 1127,
+          "occs": 66172,
+          "occs_per_hap": 2646.88,
+          "ctable_bytes": 529925,
+          "dense_deployed_bytes": 694549,
+          "sbv4_deployed_bytes": 343988
+        },
+        "move_r": {
+          "move_move": {
+            "deployed_bytes": 118259
+          },
+          "move_rlzsa": {
+            "deployed_bytes": 197111
+          }
+        },
+        "chaining": {
+          "step1": {
+            "CDC_tile_chain": {
+              "time_s": 0.06542,
+              "seeds": 270825,
+              "tile_hits": 1015487,
+              "unique_chains": 161984,
+              "direct_proj": 13532642,
+              "deferred_proj": 1820517,
+              "rho": 7.433406004997481
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.18624,
+              "seeds": 270825,
+              "tile_hits": 3861706,
+              "unique_chains": 618537,
+              "direct_proj": 13532642,
+              "deferred_proj": 1830836,
+              "rho": 7.391509670991831
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.186,
+              "seeds": 270825,
+              "tile_hits": 3886595,
+              "unique_chains": 616206,
+              "direct_proj": 13532642,
+              "deferred_proj": 1798948,
+              "rho": 7.522530945863916
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.18011,
+              "seeds": 270825,
+              "tile_hits": 3484992,
+              "unique_chains": 657829,
+              "direct_proj": 13532642,
+              "deferred_proj": 2208225,
+              "rho": 6.128289463256688
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.0935,
+              "seeds": 270825,
+              "tile_hits": 250027,
+              "unique_chains": 36151,
+              "direct_proj": 13532642,
+              "deferred_proj": 6271553,
+              "rho": 2.157781653124832
+            },
+            "CDC_per_seed": {
+              "time_s": 0.13845,
+              "seeds": 270825,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 13532642,
+              "deferred_proj": 13532642,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.14519,
+              "seeds": 270825,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 13532642,
+              "deferred_proj": 13532642,
+              "rho": 1.0
+            }
+          },
+          "minw4": {
+            "CDC_tile_chain": {
+              "time_s": 0.0425,
+              "seeds": 106936,
+              "tile_hits": 537133,
+              "unique_chains": 147262,
+              "direct_proj": 6174791,
+              "deferred_proj": 1587238,
+              "rho": 3.8902741743834257
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.09489,
+              "seeds": 106936,
+              "tile_hits": 1856463,
+              "unique_chains": 538299,
+              "direct_proj": 6174791,
+              "deferred_proj": 1586317,
+              "rho": 3.8925328291886174
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.09492,
+              "seeds": 106936,
+              "tile_hits": 1870924,
+              "unique_chains": 535919,
+              "direct_proj": 6174791,
+              "deferred_proj": 1564412,
+              "rho": 3.9470363305829923
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.09149,
+              "seeds": 106936,
+              "tile_hits": 1697345,
+              "unique_chains": 562828,
+              "direct_proj": 6174791,
+              "deferred_proj": 1894840,
+              "rho": 3.258740051930506
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.05525,
+              "seeds": 106936,
+              "tile_hits": 98680,
+              "unique_chains": 23647,
+              "direct_proj": 6174791,
+              "deferred_proj": 3978692,
+              "rho": 1.5519650679167927
+            },
+            "CDC_per_seed": {
+              "time_s": 0.06651,
+              "seeds": 106936,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 6174791,
+              "deferred_proj": 6174791,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.0687,
+              "seeds": 106936,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 6174791,
+              "deferred_proj": 6174791,
+              "rho": 1.0
+            }
+          }
+        }
+      },
+      {
+        "tag": "16478831_N50",
+        "N": 50,
+        "total_bp": 865688,
+        "mean_bp": 17313.76,
+        "tess": {
+          "cdc": {
+            "tiles": 636,
+            "origins": 18727,
+            "heavy": 2,
+            "deployed_bytes": 117093
+          },
+          "reg20": {
+            "tiles": 8102,
+            "origins": 43315,
+            "heavy": 39,
+            "deployed_bytes": 546529
+          },
+          "reg47": {
+            "tiles": 3915,
+            "origins": 18447,
+            "heavy": 50,
+            "deployed_bytes": 461141
+          },
+          "reg48": {
+            "tiles": 3879,
+            "origins": 18058,
+            "heavy": 50,
+            "deployed_bytes": 464289
+          }
+        },
+        "pf2": {
+          "unitigs": 1177,
+          "occs": 134410,
+          "occs_per_hap": 2688.2,
+          "ctable_bytes": 1076354,
+          "dense_deployed_bytes": 1350852,
+          "sbv4_deployed_bytes": 637295
+        },
+        "move_r": {
+          "move_move": {
+            "deployed_bytes": 126273
+          },
+          "move_rlzsa": {
+            "deployed_bytes": 225389
+          }
+        },
+        "chaining": {
+          "step1": {
+            "CDC_tile_chain": {
+              "time_s": 0.08701,
+              "seeds": 270825,
+              "tile_hits": 1077204,
+              "unique_chains": 174205,
+              "direct_proj": 27167493,
+              "deferred_proj": 3659864,
+              "rho": 7.423088125678987
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.23564,
+              "seeds": 270825,
+              "tile_hits": 4657449,
+              "unique_chains": 776690,
+              "direct_proj": 27167493,
+              "deferred_proj": 3678997,
+              "rho": 7.384483597023863
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.2348,
+              "seeds": 270825,
+              "tile_hits": 4692151,
+              "unique_chains": 775904,
+              "direct_proj": 27167493,
+              "deferred_proj": 3607741,
+              "rho": 7.530333524496354
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.23361,
+              "seeds": 270825,
+              "tile_hits": 4185076,
+              "unique_chains": 814327,
+              "direct_proj": 27167493,
+              "deferred_proj": 4429144,
+              "rho": 6.133802152289472
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.15199,
+              "seeds": 270825,
+              "tile_hits": 250033,
+              "unique_chains": 36621,
+              "direct_proj": 27167493,
+              "deferred_proj": 12663897,
+              "rho": 2.1452711594227276
+            },
+            "CDC_per_seed": {
+              "time_s": 0.26054,
+              "seeds": 270825,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 27167493,
+              "deferred_proj": 27167493,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.25933,
+              "seeds": 270825,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 27167493,
+              "deferred_proj": 27167493,
+              "rho": 1.0
+            }
+          },
+          "minw4": {
+            "CDC_tile_chain": {
+              "time_s": 0.06052,
+              "seeds": 106936,
+              "tile_hits": 572068,
+              "unique_chains": 158630,
+              "direct_proj": 12437390,
+              "deferred_proj": 3192924,
+              "rho": 3.8952978523760664
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.12735,
+              "seeds": 106936,
+              "tile_hits": 2284090,
+              "unique_chains": 678080,
+              "direct_proj": 12437390,
+              "deferred_proj": 3192305,
+              "rho": 3.896053165346043
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.12811,
+              "seeds": 106936,
+              "tile_hits": 2308838,
+              "unique_chains": 677216,
+              "direct_proj": 12437390,
+              "deferred_proj": 3141443,
+              "rho": 3.959132793432827
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.12648,
+              "seeds": 106936,
+              "tile_hits": 2076159,
+              "unique_chains": 697426,
+              "direct_proj": 12437390,
+              "deferred_proj": 3803316,
+              "rho": 3.2701437377278144
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.09397,
+              "seeds": 106936,
+              "tile_hits": 98683,
+              "unique_chains": 23886,
+              "direct_proj": 12437390,
+              "deferred_proj": 8058736,
+              "rho": 1.5433425291509735
+            },
+            "CDC_per_seed": {
+              "time_s": 0.124,
+              "seeds": 106936,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 12437390,
+              "deferred_proj": 12437390,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.12235,
+              "seeds": 106936,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 12437390,
+              "deferred_proj": 12437390,
+              "rho": 1.0
+            }
+          }
+        }
+      },
+      {
+        "tag": "16478831_N100",
+        "N": 100,
+        "total_bp": 1731554,
+        "mean_bp": 17315.54,
+        "tess": {
+          "cdc": {
+            "tiles": 686,
+            "origins": 37450,
+            "heavy": 2,
+            "deployed_bytes": 177318
+          },
+          "reg20": {
+            "tiles": 9942,
+            "origins": 86636,
+            "heavy": 61,
+            "deployed_bytes": 762054
+          },
+          "reg47": {
+            "tiles": 4869,
+            "origins": 36894,
+            "heavy": 74,
+            "deployed_bytes": 627842
+          },
+          "reg48": {
+            "tiles": 4814,
+            "origins": 36127,
+            "heavy": 75,
+            "deployed_bytes": 629746
+          }
+        },
+        "pf2": {
+          "unitigs": 1248,
+          "occs": 276412,
+          "occs_per_hap": 2764.12,
+          "ctable_bytes": 2213417,
+          "dense_deployed_bytes": 2709117,
+          "sbv4_deployed_bytes": 1313951
+        },
+        "move_r": {
+          "move_move": {
+            "deployed_bytes": 137058
+          },
+          "move_rlzsa": {
+            "deployed_bytes": 268750
+          }
+        },
+        "chaining": {
+          "step1": {
+            "CDC_tile_chain": {
+              "time_s": 0.12801,
+              "seeds": 270825,
+              "tile_hits": 1202439,
+              "unique_chains": 203413,
+              "direct_proj": 54475309,
+              "deferred_proj": 7344598,
+              "rho": 7.41705795198049
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.32773,
+              "seeds": 270825,
+              "tile_hits": 5962444,
+              "unique_chains": 995023,
+              "direct_proj": 54475309,
+              "deferred_proj": 7383050,
+              "rho": 7.378428833612125
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.33022,
+              "seeds": 270825,
+              "tile_hits": 6076799,
+              "unique_chains": 1005891,
+              "direct_proj": 54475309,
+              "deferred_proj": 7232420,
+              "rho": 7.532099767436073
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.32195,
+              "seeds": 270825,
+              "tile_hits": 5287632,
+              "unique_chains": 1024227,
+              "direct_proj": 54475309,
+              "deferred_proj": 8877438,
+              "rho": 6.136377297143613
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.26875,
+              "seeds": 270825,
+              "tile_hits": 250042,
+              "unique_chains": 37572,
+              "direct_proj": 54475309,
+              "deferred_proj": 25786453,
+              "rho": 2.112555340589107
+            },
+            "CDC_per_seed": {
+              "time_s": 0.49917,
+              "seeds": 270825,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 54475309,
+              "deferred_proj": 54475309,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.48581,
+              "seeds": 270825,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 54475309,
+              "deferred_proj": 54475309,
+              "rho": 1.0
+            }
+          },
+          "minw4": {
+            "CDC_tile_chain": {
+              "time_s": 0.0965,
+              "seeds": 106936,
+              "tile_hits": 665891,
+              "unique_chains": 186418,
+              "direct_proj": 24988067,
+              "deferred_proj": 6409441,
+              "rho": 3.898634373886896
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.18859,
+              "seeds": 106936,
+              "tile_hits": 2963585,
+              "unique_chains": 872923,
+              "direct_proj": 24988067,
+              "deferred_proj": 6411641,
+              "rho": 3.89729665151246
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.19115,
+              "seeds": 106936,
+              "tile_hits": 3068082,
+              "unique_chains": 884726,
+              "direct_proj": 24988067,
+              "deferred_proj": 6303129,
+              "rho": 3.964390860475805
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.18864,
+              "seeds": 106936,
+              "tile_hits": 2663608,
+              "unique_chains": 881564,
+              "direct_proj": 24988067,
+              "deferred_proj": 7625837,
+              "rho": 3.2767638490043782
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.16972,
+              "seeds": 106936,
+              "tile_hits": 98688,
+              "unique_chains": 24403,
+              "direct_proj": 24988067,
+              "deferred_proj": 16294485,
+              "rho": 1.5335291050929194
+            },
+            "CDC_per_seed": {
+              "time_s": 0.2377,
+              "seeds": 106936,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 24988067,
+              "deferred_proj": 24988067,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.23012,
+              "seeds": 106936,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 24988067,
+              "deferred_proj": 24988067,
+              "rho": 1.0
+            }
+          }
+        }
+      },
+      {
+        "tag": "16478831_N155",
+        "N": 155,
+        "total_bp": 2683780,
+        "mean_bp": 17314.709677419356,
+        "tess": {
+          "cdc": {
+            "tiles": 752,
+            "origins": 58054,
+            "heavy": 2,
+            "deployed_bytes": 249100
+          },
+          "reg20": {
+            "tiles": 10512,
+            "origins": 134280,
+            "heavy": 67,
+            "deployed_bytes": 917608
+          },
+          "reg47": {
+            "tiles": 5214,
+            "origins": 57184,
+            "heavy": 84,
+            "deployed_bytes": 713208
+          },
+          "reg48": {
+            "tiles": 5172,
+            "origins": 55993,
+            "heavy": 88,
+            "deployed_bytes": 716776
+          }
+        },
+        "pf2": {
+          "unitigs": 1327,
+          "occs": 437548,
+          "occs_per_hap": 2822.8903225806453,
+          "ctable_bytes": 3503660,
+          "dense_deployed_bytes": 4240614,
+          "sbv4_deployed_bytes": 1950557
+        },
+        "move_r": {
+          "move_move": {
+            "deployed_bytes": 144988
+          },
+          "move_rlzsa": {
+            "deployed_bytes": 312376
+          }
+        },
+        "chaining": {
+          "step1": {
+            "CDC_tile_chain": {
+              "time_s": 0.17355,
+              "seeds": 270825,
+              "tile_hits": 1318170,
+              "unique_chains": 228667,
+              "direct_proj": 84373311,
+              "deferred_proj": 11370075,
+              "rho": 7.420646829506402
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.3859,
+              "seeds": 270825,
+              "tile_hits": 6352414,
+              "unique_chains": 1083230,
+              "direct_proj": 84373311,
+              "deferred_proj": 11438485,
+              "rho": 7.3762662625338935
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.39197,
+              "seeds": 270825,
+              "tile_hits": 6533782,
+              "unique_chains": 1105873,
+              "direct_proj": 84373311,
+              "deferred_proj": 11195093,
+              "rho": 7.536633326762002
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.38049,
+              "seeds": 270825,
+              "tile_hits": 5545714,
+              "unique_chains": 1091038,
+              "direct_proj": 84373311,
+              "deferred_proj": 13753440,
+              "rho": 6.134706008096884
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.39779,
+              "seeds": 270825,
+              "tile_hits": 250043,
+              "unique_chains": 38103,
+              "direct_proj": 84373311,
+              "deferred_proj": 40099645,
+              "rho": 2.10409122075769
+            },
+            "CDC_per_seed": {
+              "time_s": 0.76908,
+              "seeds": 270825,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 84373311,
+              "deferred_proj": 84373311,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.73746,
+              "seeds": 270825,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 84373311,
+              "deferred_proj": 84373311,
+              "rho": 1.0
+            }
+          },
+          "minw4": {
+            "CDC_tile_chain": {
+              "time_s": 0.13623,
+              "seeds": 106936,
+              "tile_hits": 744761,
+              "unique_chains": 210291,
+              "direct_proj": 38667160,
+              "deferred_proj": 9920916,
+              "rho": 3.8975392997985265
+            },
+            "REG47_tile_chain": {
+              "time_s": 0.23685,
+              "seeds": 106936,
+              "tile_hits": 3203087,
+              "unique_chains": 953713,
+              "direct_proj": 38667160,
+              "deferred_proj": 9931695,
+              "rho": 3.893309248824093
+            },
+            "REG48_tile_chain": {
+              "time_s": 0.24082,
+              "seeds": 106936,
+              "tile_hits": 3362634,
+              "unique_chains": 976162,
+              "direct_proj": 38667160,
+              "deferred_proj": 9752150,
+              "rho": 3.964988233363925
+            },
+            "REG20_tile_chain": {
+              "time_s": 0.23914,
+              "seeds": 106936,
+              "tile_hits": 2823570,
+              "unique_chains": 940187,
+              "direct_proj": 38667160,
+              "deferred_proj": 11812748,
+              "rho": 3.2733416475150405
+            },
+            "PF2_unitig_chain": {
+              "time_s": 0.2541,
+              "seeds": 106936,
+              "tile_hits": 98689,
+              "unique_chains": 24766,
+              "direct_proj": 38667160,
+              "deferred_proj": 25295796,
+              "rho": 1.5286002464599255
+            },
+            "CDC_per_seed": {
+              "time_s": 0.36433,
+              "seeds": 106936,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 38667160,
+              "deferred_proj": 38667160,
+              "rho": 1.0
+            },
+            "PF2_per_seed": {
+              "time_s": 0.34803,
+              "seeds": 106936,
+              "tile_hits": 0,
+              "unique_chains": 0,
+              "direct_proj": 38667160,
+              "deferred_proj": 38667160,
+              "rho": 1.0
+            }
+          }
+        }
+      }
+    ]
+  }
+}

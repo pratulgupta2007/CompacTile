@@ -918,7 +918,7 @@ struct IndexV2 {
             if (x >= valid_starts[id]) continue;
             if (word_at(id, x) != (dir ? rcq : cq)) continue;
             U st = q_rev ^ dir;
-            int32_t td = (st == 0) ? (int32_t(x) - read_pos) : (int32_t(x) + read_pos);
+            int64_t td = (st == 0) ? (int64_t(x) - int64_t(read_pos)) : (int64_t(x) + int64_t(read_pos));
             out.push_back({id, td, st});
         }
     }

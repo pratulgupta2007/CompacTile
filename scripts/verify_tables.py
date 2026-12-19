@@ -363,6 +363,24 @@ def main():
     with (REPO / "data/chr21_crossings.csv").open(newline="") as stream:
         crossings = list(csv.DictReader(stream))
     assert len(crossings) == 258
+    # Figure 3A and Table S4 draw the MHC CompacTile-flat series from one receipt
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    from make_all_figures import MHC_NS, mhc_flat_series, paired_slt_mib
+    s4_flat = {int(n): v for n, v in re.findall(
+        r"MHC \$N=(\d+)\$ \([\d.]+\)\}? & (?:\\textbf\{)?[\d.]+\}? & \\textbf\{[\d.]+\} & ([\d.]+) &", sp_raw)}
+    assert sorted(s4_flat) == MHC_NS, s4_flat
+    for n, mib in zip(MHC_NS, mhc_flat_series()):
+        assert s4_flat[n] == f"{mib:.2f}", (n, s4_flat[n], mib)
+    ab_keys = ("HLA_k15", "HLA_k31", "MHC_N100_k31", "MHC_N460_k15")
+    paired = paired_slt_mib(ab_keys)
+    ratios = [ab[k]["piscem_dict_plus_l3_mib"] / v for k, v in zip(ab_keys, paired)]
+    assert [f"{r:.2f}" for r in ratios] == ["1.90", "3.16", "2.48", "29.90"], ratios
+    assert "1.90\u00d7 and 3.16\u00d7 on HLA" in ms_text and "2.48\u00d7 on MHC" in ms_text
+    assert "29.9\u00d7" in ms_text and "3.27\u00d7" not in ms_text and "1.95\u00d7" not in ms_text
+    for v in paired:
+        assert f"\\textbf{{{v:.2f}}}\\\\" in sp_raw, v
+    print("[PASS] Fig 3A = Table S4 flat series; paired unitig/SLT ratios 1.90/3.16/2.48/29.90x.")
     for width, expected, total in ((31, 225, 50000), (150, 33, 2000)):
         rows = [r for r in crossings if int(r["width"]) == width]
         assert len(rows) == len({r["sample_index"] for r in rows}) == expected
@@ -418,7 +436,7 @@ def main():
                         continue
                     if sp["bbox"][1] > 45 and sp["bbox"][3] < pg.rect.height - 35:
                         max_x1_main = max(max_x1_main, sp["bbox"][2])
-                        if len(t) >= 4 and not sp["font"].startswith(("LMSans8", "CM", "LC", "MS", "EU")) and not re.match(r"^[\d.,×–-]+$", t):
+                        if len(t) >= 4 and not sp["font"].startswith(("LMSans8", "CM", "LC", "MS", "EU", "SFSS", "SFSI")) and not re.match(r"^[\d.,×–-]+$", t):
                             min_word_pt = min(min_word_pt, sp["size"])
     max_x1_supp = 0.0
     for pg in d_supp:

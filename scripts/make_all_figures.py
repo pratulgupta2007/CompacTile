@@ -45,6 +45,28 @@ def load_json(name):
     return json.loads((R / name).read_text(encoding="utf8"))
 
 
+MHC_NS = [10, 25, 50, 100, 200, 460]
+
+
+def mhc_flat_series():
+    """CompacTile-flat (k=15) sizes on projected MHC, N=10..460, in MiB.
+
+    All six points come from one build series (results/mhc_5mbp_scaling.json).
+    Figure 3A and the flat column of Table S4 both use this function, so they agree
+    point for point. scripts/verify_tables.py checks Table S4 against it."""
+    mhc = load_json("mhc_5mbp_scaling.json")
+    by_n = {item["N"]: item["builds"]["clmt"]["index_bytes"] / 1048576.0 for item in mhc["series"]}
+    return [by_n[n] for n in MHC_NS]
+
+
+def paired_slt_mib(keys=("HLA_k15", "HLA_k31", "MHC_N100_k31", "MHC_N460_k15")):
+    """CompacTile sizes built with the same encoder version as the unitig CladeRuns
+    ablation (results/locked_2500mhz_suite.json; its k=31 and MHC builds are
+    byte-identical to post_chr21_ablations.json). Figure 3B and Table S5 ratios use these."""
+    lk = load_json("locked_2500mhz_suite.json")["part0_builds"]
+    return [lk[k]["bytes_mib"] for k in keys]
+
+
 def make_fig1():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.05), gridspec_kw={"width_ratios": [1.03, 1.07]})
     ax1.set_xlim(0, 100); ax1.set_ylim(0, 100); ax1.axis("off")
@@ -178,23 +200,21 @@ def make_fig2():
     b2 = ax2.bar(x2 - 0.5*bw, vals_cdcn, bw, color=C_CDC, label="CompacTile (CDC, native)")
     b3 = ax2.bar(x2 + 0.5*bw, vals_cdcm, bw, color="#6FA8DC", label="CompacTile (CDC, maj)")
     b4 = ax2.bar(x2 + 1.5*bw, vals_clmt, bw, color=C_CLADE, label="CompacTile (native, k=31)")
-    for b_idx, bars in enumerate((b1, b2, b3, b4)):
-        for g_idx, bar in enumerate(bars):
+    for bars in (b1, b2, b3, b4):
+        for bar in bars:
             h = bar.get_height()
-            # Slight vertical stagger on tight adjacent bars (chr17 & chr15) so numbers never collide
-            y_off = 2.0
-            if g_idx in (0, 1) and b_idx == 1:
-                y_off = 14.0 if g_idx == 0 else 10.0
-            ax2.text(bar.get_x() + bar.get_width()/2, h + y_off, f"{h:.1f}", ha="center", va="bottom", fontsize=7.1)
+            # Vertical labels stay inside their own bar's column, so neighbours never collide
+            ax2.text(bar.get_x() + bar.get_width()/2, h + 1.5, f"{h:.1f}", ha="center", va="bottom",
+                     fontsize=7.1, rotation=90)
 
     r17 = vals_mr[0] / vals_clmt[0]
     r15 = vals_mr[1] / vals_clmt[1]
     r8  = vals_mr[2] / vals_clmt[2]
-    ax2.annotate(f"{r17:.2f}×", xy=(0 + 1.5*bw, vals_clmt[0] + 10), xytext=(0 + 1.5*bw, 39), ha="center", fontsize=8.8, fontweight="bold", color=C_CLADE,
+    ax2.annotate(f"{r17:.2f}×", xy=(0 + 1.5*bw, vals_clmt[0] + 17), xytext=(0 + 1.5*bw, 50), ha="center", fontsize=8.8, fontweight="bold", color=C_CLADE,
                  arrowprops=dict(arrowstyle="->", color=C_CLADE, lw=1.1))
-    ax2.annotate(f"{r15:.2f}×\n(held-out)", xy=(1 + 1.5*bw, vals_clmt[1] + 10), xytext=(1 + 1.5*bw, 59), ha="center", fontsize=8.5, fontweight="bold", color=C_CLADE,
+    ax2.annotate(f"{r15:.2f}×\n(held-out)", xy=(1 + 1.5*bw, vals_clmt[1] + 17), xytext=(1 + 1.5*bw, 66), ha="center", fontsize=8.5, fontweight="bold", color=C_CLADE,
                  arrowprops=dict(arrowstyle="->", color=C_CLADE, lw=1.1))
-    ax2.annotate(f"{r8:.2f}×", xy=(2 + 1.5*bw, vals_clmt[2] + 10), xytext=(2 + 1.5*bw, 98), ha="center", fontsize=8.8, fontweight="bold", color=C_CLADE,
+    ax2.annotate(f"{r8:.2f}×", xy=(2 + 1.5*bw, vals_clmt[2] + 17), xytext=(2 + 1.5*bw, 104), ha="center", fontsize=8.8, fontweight="bold", color=C_CLADE,
                  arrowprops=dict(arrowstyle="->", color=C_CLADE, lw=1.1))
     ax2.set_xticks(x2)
     ax2.set_xticklabels(groups)
@@ -224,8 +244,7 @@ def make_fig3():
     pf2_s = [item["builds"]["pf2_dense"]["deployed_bytes"] / 1048576.0 for item in mhc["series"]]
     mv_s  = [item["builds"]["move_move"]["deployed_bytes"] / 1048576.0 for item in mhc["series"]]
     mv_s[-1] = b0["MHC460_move_move"]["bytes_mib"]
-    flat_s = [item["builds"]["clmt"]["index_bytes"] / 1048576.0 for item in mhc["series"]]
-    flat_s[-1] = b0["MHC_N460_flat_k15"]["bytes_mib"]
+    flat_s = mhc_flat_series()
     cl15_s = [cprod["mhc_k15_scaling"][f"N{n}"]["build"]["disk_mib"] for n in ns]
     cl15_s[2] = b0["MHC_N50_k15"]["bytes_mib"]
     cl15_s[-1] = b0["MHC_N460_k15"]["bytes_mib"]
@@ -279,12 +298,7 @@ def make_fig3():
         b0["MHC_N100_flat_k31"]["bytes_mib"],
         b0["MHC_N460_flat_k15"]["bytes_mib"],
     ]
-    clmt_clade = [
-        b0["HLA_k15"]["bytes_mib"],
-        b0["HLA_k31"]["bytes_mib"],
-        b0["MHC_N100_k31"]["bytes_mib"],
-        b0["MHC_N460_k15"]["bytes_mib"],
-    ]
+    clmt_clade = paired_slt_mib(keys)
 
     x = np.arange(len(cats))
     bw = 0.20
@@ -293,11 +307,14 @@ def make_fig3():
     ax2.bar(x + 0.5*bw, clmt_flat, bw, color=C_FLAT, label="CompacTile-flat")
     ax2.bar(x + 1.5*bw, clmt_clade, bw, color=C_CLADE, label="CompacTile")
     for xi, (cc, cl) in enumerate(zip(cdbg_clade, clmt_clade)):
-        ax2.text(xi + 1.76*bw, cl * 1.18, f"{cl:.1f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=C_CLADE, bbox=dict(facecolor="white", edgecolor="none", pad=0.3))
+        # Vertical labels sit inside their own bar's column, clear of the taller neighbours
+        ax2.text(xi + 1.5*bw, cl * 1.10, f"{cl:.1f}", ha="center", va="bottom", fontsize=7.6,
+                 fontweight="bold", color=C_CLADE, rotation=90)
         if cc >= 1000:
             ax2.text(xi - 0.25*bw, cc * 1.24, f"{cc:,.0f}", ha="left", va="bottom", fontsize=8.0, fontweight="bold", color="#8C3B00")
         else:
-            ax2.text(xi - 0.82*bw, cc * 1.32, f"{cc:.0f}" if cc >= 100 else f"{cc:.1f}", ha="left", va="bottom", fontsize=7.5, color="#8C3B00", bbox=dict(facecolor="white", edgecolor="none", pad=0.35))
+            ax2.text(xi - 0.5*bw, cc * 1.10, f"{cc:.0f}" if cc >= 100 else f"{cc:.1f}", ha="center", va="bottom",
+                     fontsize=7.5, color="#8C3B00", rotation=90)
     ax2.set_yscale("log")
     ax2.set_ylim(4, 26000)
     ax2.set_xticks(x)

@@ -1,3 +1,4 @@
+#include "vote_key.hpp"
 // TessLocate V2 Unified Benchmark Driver (U1: Canonical 1-Lookup + Branchless Split-Origin; U2: Live 64-bit k=31)
 // Supports build, locate (sorted/unsorted/count/absent), and exact deferred diagonal voting (radix/hash/stream + --seed-cap)
 // for any odd k in [11, 31], comparing CLMT_v2, CDC_v2, and Pufferfish2 dense with exact elementwise verification.
@@ -74,9 +75,7 @@ static WeightedVote* reserve_votes_pf(void* ctx, size_t add) {
     return static_cast<RawBuf<WeightedVote>*>(ctx)->reserve_append(add);
 }
 
-static inline V pack_vote_key(U ref_id, int32_t diag, U strand) {
-    return (V(ref_id) << 33) | (V(U(diag + 0x40000000)) << 1) | V(strand & 1u);
-}
+
 
 static vector<string> read_lines(const string& path, bool fasta = false) {
     ifstream in(path);
@@ -307,25 +306,25 @@ static inline size_t project_chain_raw_v2(const IndexV2& idx, U id, int32_t tile
     if (idx.decoded_mode) {
         for (U j = b0; j < sp; ++j) {
             auto o = idx.origins[j];
-            dst[k++] = {pack_vote_key(o[0], int32_t(o[1]) + tile_diag, strand), weight, 0};
+            dst[k++] = {pack_vote_key(o[0], int64_t(o[1]) + tile_diag, strand), weight, 0};
         }
         if (sp < b1) {
-            int32_t rc_off = int32_t(idx.valid_starts[id]) - 1 - tile_diag;
+            int64_t rc_off = int64_t(idx.valid_starts[id]) - 1 - tile_diag;
             U rstrand = strand ^ 1u;
             for (U j = sp; j < b1; ++j) {
                 auto o = idx.origins[j];
-                dst[k++] = {pack_vote_key(o[0], int32_t(o[1]) + rc_off, rstrand), weight, 0};
+                dst[k++] = {pack_vote_key(o[0], int64_t(o[1]) + rc_off, rstrand), weight, 0};
             }
         }
     } else {
         for (U j = b0; j < sp; ++j) {
-            dst[k++] = {pack_vote_key(U(idx.run_ids.at(j)), int32_t(idx.positions.at(j)) + tile_diag, strand), weight, 0};
+            dst[k++] = {pack_vote_key(U(idx.run_ids.at(j)), int64_t(idx.positions.at(j)) + tile_diag, strand), weight, 0};
         }
         if (sp < b1) {
-            int32_t rc_off = int32_t(idx.valid_starts[id]) - 1 - tile_diag;
+            int64_t rc_off = int64_t(idx.valid_starts[id]) - 1 - tile_diag;
             U rstrand = strand ^ 1u;
             for (U j = sp; j < b1; ++j) {
-                dst[k++] = {pack_vote_key(U(idx.run_ids.at(j)), int32_t(idx.positions.at(j)) + rc_off, rstrand), weight, 0};
+                dst[k++] = {pack_vote_key(U(idx.run_ids.at(j)), int64_t(idx.positions.at(j)) + rc_off, rstrand), weight, 0};
             }
         }
     }
@@ -340,28 +339,28 @@ static inline size_t project_chain_stream_v2(const IndexV2& idx, U id, int32_t t
     if (idx.decoded_mode) {
         for (U j = b0; j < sp; ++j) {
             auto o = idx.origins[j];
-            buf[m++] = {pack_vote_key(o[0], int32_t(o[1]) + tile_diag, strand), weight, 0};
+            buf[m++] = {pack_vote_key(o[0], int64_t(o[1]) + tile_diag, strand), weight, 0};
             if (m == 512) { agg.add_chunk(buf, 512); m = 0; }
         }
         if (sp < b1) {
-            int32_t rc_off = int32_t(idx.valid_starts[id]) - 1 - tile_diag;
+            int64_t rc_off = int64_t(idx.valid_starts[id]) - 1 - tile_diag;
             U rstrand = strand ^ 1u;
             for (U j = sp; j < b1; ++j) {
                 auto o = idx.origins[j];
-                buf[m++] = {pack_vote_key(o[0], int32_t(o[1]) + rc_off, rstrand), weight, 0};
+                buf[m++] = {pack_vote_key(o[0], int64_t(o[1]) + rc_off, rstrand), weight, 0};
                 if (m == 512) { agg.add_chunk(buf, 512); m = 0; }
             }
         }
     } else {
         for (U j = b0; j < sp; ++j) {
-            buf[m++] = {pack_vote_key(U(idx.run_ids.at(j)), int32_t(idx.positions.at(j)) + tile_diag, strand), weight, 0};
+            buf[m++] = {pack_vote_key(U(idx.run_ids.at(j)), int64_t(idx.positions.at(j)) + tile_diag, strand), weight, 0};
             if (m == 512) { agg.add_chunk(buf, 512); m = 0; }
         }
         if (sp < b1) {
-            int32_t rc_off = int32_t(idx.valid_starts[id]) - 1 - tile_diag;
+            int64_t rc_off = int64_t(idx.valid_starts[id]) - 1 - tile_diag;
             U rstrand = strand ^ 1u;
             for (U j = sp; j < b1; ++j) {
-                buf[m++] = {pack_vote_key(U(idx.run_ids.at(j)), int32_t(idx.positions.at(j)) + rc_off, rstrand), weight, 0};
+                buf[m++] = {pack_vote_key(U(idx.run_ids.at(j)), int64_t(idx.positions.at(j)) + rc_off, rstrand), weight, 0};
                 if (m == 512) { agg.add_chunk(buf, 512); m = 0; }
             }
         }
@@ -371,7 +370,7 @@ static inline size_t project_chain_stream_v2(const IndexV2& idx, U id, int32_t t
 }
 
 struct UnitigHit {
-    U ctg; int32_t diag; uint8_t fw; U rep_off; int32_t rep_p;
+    U ctg; int64_t diag; uint8_t fw; U rep_off; int32_t rep_p;
     bool operator<(const UnitigHit& o) const { return tie(ctg, fw, diag) < tie(o.ctg, o.fw, o.diag); }
     bool same_chain(const UnitigHit& o) const { return ctg == o.ctg && fw == o.fw && diag == o.diag; }
 };
@@ -802,7 +801,7 @@ static int cmd_voting(int argc, char** argv) {
             for (auto [p, ptr] : seed_ptrs) {
                 U ctg = 0, off = 0; uint8_t fw = 0;
                 if (dense_unitig_query_k(pf, ptr, klen, &ctg, &off, &fw)) {
-                    int32_t d = fw ? (int32_t(off) - p) : (int32_t(off) + p);
+                    int64_t d = fw ? (int64_t(off) - p) : (int64_t(off) + p);
                     uhits.push_back({ctg, d, fw, off, p});
                 }
             }
@@ -858,7 +857,7 @@ static int cmd_voting(int argc, char** argv) {
             for (auto [p, ptr] : seed_ptrs) {
                 U ctg = 0, off = 0; uint8_t fw = 0;
                 if (dense_unitig_query_k(pf, ptr, klen, &ctg, &off, &fw)) {
-                    int32_t d = fw ? (int32_t(off) - p) : (int32_t(off) + p);
+                    int64_t d = fw ? (int64_t(off) - p) : (int64_t(off) + p);
                     uhits.push_back({ctg, d, fw, off, p});
                 }
             }

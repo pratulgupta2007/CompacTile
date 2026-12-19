@@ -12,8 +12,7 @@ unset PYTHONOPTIMIZE
 git rev-parse HEAD | tee "$dest/commit.txt"
 python3 --version
 g++ --version | head -1
-python3 scripts/verify_all.py
-bash scripts/build_paper.sh
+python3 scripts/verify_all.py --rebuild-paper
 sha256sum paper/oup/*.pdf paper/figures/*.png > "$dest/build.sha256"
 # Differences with another TeX distribution do not imply changed numerical results.
 git diff --stat -- paper

@@ -6,7 +6,7 @@
 4. Checks receipts, source text, citations and PDF layout.
 """
 from pathlib import Path
-import subprocess as sp, sys, tempfile
+import argparse, subprocess as sp, sys, tempfile
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -20,15 +20,21 @@ def main():
     if not __debug__:
         raise RuntimeError("Disable Python optimization for verification")
     import matplotlib, pymupdf  # fail before compiling if required packages are absent
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--rebuild-paper", action="store_true", help="Recompile both PDFs before verifying")
+    args = parser.parse_args()
     py = sys.executable
     with tempfile.TemporaryDirectory(prefix="compactile_verify_") as td:
         bdir = Path(td) / "build"
         run(["cmake", "-S", str(REPO), "-B", str(bdir), "-DCMAKE_BUILD_TYPE=Release"])
         run(["cmake", "--build", str(bdir), "--parallel", "1"])
         run(["ctest", "--test-dir", str(bdir), "--no-tests=error", "--output-on-failure"])
-    run([py, str(REPO / "scripts/run_oracle_audit.py")])
-    run([py, str(REPO / "scripts/make_all_figures.py")])
-    run([py, str(REPO / "scripts" / "verify_tables.py")])
+        run([py, REPO / "scripts/run_oracle_audit.py", "--bin-dir", bdir])
+    if args.rebuild_paper:
+        run(["bash", REPO / "scripts/build_paper.sh"])
+    else:
+        run([py, REPO / "scripts/make_all_figures.py"])
+        run([py, REPO / "scripts/verify_tables.py"])
     print("\nALL_COMPACTILE_REPRODUCIBILITY_CHECKS_PASSED")
 
 

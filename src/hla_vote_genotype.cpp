@@ -1,3 +1,4 @@
+#include "vote_key.hpp"
 // Full-Gene HLA Diploid Genotyping Benchmark (28,533 IPD-IMGT/HLA v3.66 genomic alleles, 139.2 Mbp)
 // Swaps ONLY the exact positional index backend (CLMT_clade, CLMT_clade+Corollary1, PF2_dense, Move-r locate-rlzsa)
 // inside the identical end-to-end pipeline: load -> exact diagonal voting -> base verification -> paired EM calling.
@@ -40,11 +41,8 @@ size_t dense_project_votes_stream_k(
 }
 #endif
 
-static inline V pack_vote_key(U ref_id, int32_t diag, U strand) {
-    return (V(ref_id) << 33) | (V(U(diag + 0x40000000)) << 1) | V(strand & 1u);
-}
+
 static inline U unpack_ref(V key) { return U(key >> 33); }
-static inline int32_t unpack_diag(V key) { return int32_t(U((key >> 1) & 0xFFFFFFFFULL)) - 0x40000000; }
 static inline U unpack_strand(V key) { return U(key & 1ULL); }
 
 struct HashVoteAgg {
@@ -91,7 +89,7 @@ struct HashVoteAgg {
 };
 
 struct UnitigHit {
-    U ctg; int32_t diag; uint8_t fw; U rep_off; int32_t rep_p;
+    U ctg; int64_t diag; uint8_t fw; U rep_off; int32_t rep_p;
     bool operator<(const UnitigHit& o) const { return tie(ctg, fw, diag) < tie(o.ctg, o.fw, o.diag); }
     bool same_chain(const UnitigHit& o) const { return ctg == o.ctg && fw == o.fw && diag == o.diag; }
 };
@@ -322,7 +320,7 @@ int main(int argc, char** argv) {
                 ++total_groups;
                 if (mult < min_mult) { ++total_pruned_groups; i = j; continue; }
                 size_t deg = clade.emit_chain_votes(thits[i].tile_id, thits[i].diag, thits[i].strand, mult,
-                    [&](U h, int64_t d, U st, U w) { agg.add_one(pack_vote_key(h, int32_t(d), st), w); });
+                    [&](U h, int64_t d, U st, U w) { agg.add_one(pack_vote_key(h, d, st), w); });
                 total_proj_ops += deg;
                 i = j;
             }
@@ -334,7 +332,7 @@ int main(int argc, char** argv) {
             for (const auto& sc : seed_codes) {
                 U ctg = 0, off = 0, occ = 0; uint8_t fw = 0;
                 if (dense_unitig_query_u64_k(pf, sc.second, klen, &ctg, &off, &fw, &occ)) {
-                    int32_t d = fw ? (int32_t(off) - sc.first) : (int32_t(off) + sc.first);
+                    int64_t d = fw ? (int64_t(off) - sc.first) : (int64_t(off) + sc.first);
                     uhits.push_back({ctg, d, fw, off, sc.first});
                 }
             }
@@ -357,12 +355,12 @@ int main(int argc, char** argv) {
                 m_qstr.assign(sp.second, klen);
                 mhits.clear();
                 mb->lookup(m_qstr, 0, mhits);
-                for (const auto& h : mhits) agg.add_one(pack_vote_key(h[0], int32_t(h[1]) - sp.first, 0), 1);
+                for (const auto& h : mhits) agg.add_one(pack_vote_key(h[0], int64_t(h[1]) - sp.first, 0), 1);
                 total_proj_ops += mhits.size();
                 fill_revcomp_inplace(m_qstr, m_rcstr);
                 mhits.clear();
                 mb->lookup(m_rcstr, 1, mhits);
-                for (const auto& h : mhits) agg.add_one(pack_vote_key(h[0], int32_t(h[1]) + sp.first, 1), 1);
+                for (const auto& h : mhits) agg.add_one(pack_vote_key(h[0], int64_t(h[1]) + sp.first, 1), 1);
                 total_proj_ops += mhits.size();
                 total_groups += 2;
             }

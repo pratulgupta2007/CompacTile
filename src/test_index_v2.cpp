@@ -4,11 +4,13 @@
 // across k=11 (w=4), k=15 (w=4), k=21 (w=6), and k=31 (w=8 and w=13), plus edge cases (T=0, N=1, palindromic anchors).
 #include "clade_origins.hpp"
 #include <filesystem>
-#include <cassert>
+#include "vote_key.hpp"
+#include <tuple>
 #include <map>
 #include <random>
 
 using namespace std;
+static std::filesystem::path test_dir;
 using namespace tessv2;
 
 static vector<string> make_adversarial_panel(uint64_t seed) {
@@ -85,7 +87,7 @@ static void audit_panel(const vector<string>& panel, U k, U w, int rule) {
     idx.clmt_r = 23;
     idx.build(panel);
 
-    auto tmp_path = std::filesystem::temp_directory_path() /
+    auto tmp_path = test_dir /
         ("test_index_v2_k" + to_string(k) + "_w" + to_string(w) + "_r" + to_string(rule) + ".tlv2");
     string tmp = tmp_path.string();
     size_t sz = idx.save(tmp);
@@ -215,7 +217,7 @@ static void audit_panel(const vector<string>& panel, U k, U w, int rule) {
             cerr << "CLADE TEST ERROR: 0 mode=1 slices!\n";
             exit(1);
         }
-        auto ctmp_path = std::filesystem::temp_directory_path() /
+        auto ctmp_path = test_dir /
             ("test_clade_v2_k" + to_string(k) + "_w" + to_string(w) + ".tlv4");
         string ctmp = ctmp_path.string();
         cidx.save(ctmp);
@@ -274,18 +276,40 @@ static void audit_panel(const vector<string>& panel, U k, U w, int rule) {
     std::filesystem::remove(tmp_path, ec);
 }
 
+static void require_check(bool ok, const char* label) {
+    if (!ok) { cerr << "FAIL: " << label << '\n'; exit(1); }
+}
+
+static void audit_vote_keys() {
+    using Tuple = tuple<uint64_t, int64_t, uint32_t>;
+    constexpr int64_t a = 1LL << 30, b = 1LL << 31;
+    for (int64_t run : {0LL, (1LL<<31)-1, 1LL<<31, (1LL<<31)+1})
+        for (int64_t d : {-b-1,-b,-b+1,-a-1,-a,-a+1,a-1,a,a+1,b-1,b,b+1})
+            for (uint32_t strand : {0u, 1u, 2u}) {
+                bool valid = run < b && d >= -b && d < b && strand < 2;
+                try {
+                    auto key = pack_vote_key(run, d, strand);
+                    Tuple decoded{key >> 33, unpack_diag(key), uint32_t(key & 1)};
+                    require_check(valid && decoded == Tuple{run,d,strand}, "vote tuple round trip");
+                } catch (const out_of_range&) {
+                    require_check(!valid, "valid vote rejected");
+                }
+            }
+    cout << "[PASS] Packed vote boundaries.\n";
+}
+
 static void audit_edge_cases() {
     // T == 0 (all records shorter than k)
     {
         vector<string> empty_p = {"ACGT", "TTTT"};
         IndexV2 idx; idx.rule = 3; idx.seed_length = 15; idx.window = 4; idx.clmt_r = 23;
         idx.build(empty_p);
-        assert(idx.valid_starts.empty());
+        require_check(idx.valid_starts.empty(), "idx.valid_starts.empty()");
         CladeIndexV2 cidx; cidx.build_from_index(idx, 2, 4096, true);
-        assert(cidx.T == 0 && cidx.M == 0);
+        require_check(cidx.T == 0 && cidx.M == 0, "cidx.T == 0 && cidx.M == 0");
         FastRawBuf<Hit> out;
         cidx.find_both(0, out);
-        assert(out.len == 0 && cidx.count_both(0) == 0);
+        require_check(out.len == 0 && cidx.count_both(0) == 0, "out.len == 0 && cidx.count_both(0) == 0");
     }
     // N == 1 single haplotype at k=11 (low_bits == 0 possible)
     {
@@ -296,14 +320,14 @@ static void audit_edge_cases() {
         IndexV2 idx; idx.rule = 3; idx.seed_length = 11; idx.window = 4; idx.clmt_r = 23;
         idx.build(one);
         CladeIndexV2 cidx; cidx.build_from_index(idx, 1, 4096, true);
-        auto p = (std::filesystem::temp_directory_path() / "test_clade_n1_k11.tlv4").string();
+        auto p = (test_dir / "test_clade_n1_k11.tlv4").string();
         cidx.save(p);
         CladeIndexV2 rd; rd.load(p, true);
         FastRawBuf<Hit> out;
         for (U pos = 0; pos + 11 <= s.size(); ++pos) {
             V q = code64(string_view(s).substr(pos, 11));
             out.clear(); rd.find_both(q, out);
-            assert(out.len >= 1 && rd.count_both(q) == out.len);
+            require_check(out.len >= 1 && rd.count_both(q) == out.len, "out.len >= 1 && rd.count_both(q) == out.len");
         }
         std::error_code ec; std::filesystem::remove(p, ec);
     }
@@ -311,6 +335,9 @@ static void audit_edge_cases() {
 }
 
 int main() {
+    test_dir = std::filesystem::temp_directory_path() / ("ct-test-" + to_string(random_device{}()));
+    require_check(std::filesystem::create_directory(test_dir), "create isolated test directory");
+    audit_vote_keys();
     audit_edge_cases();
     auto panel = make_adversarial_panel(20261215ULL);
     for (int rule : {3, 0}) {
@@ -321,5 +348,6 @@ int main() {
         audit_panel(panel, 31, 13, rule);
     }
     cout << "ALL_INDEX_V2_EXHAUSTIVE_ORACLES_PASSED\n";
+    std::filesystem::remove(test_dir);
     return 0;
 }

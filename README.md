@@ -4,6 +4,8 @@
 
 CompacTile (`CladeIndexV2`) is an exact all-occurrence positional *k*-mer index (one fixed odd $k$ from 11 to 31) pairing **Symmetric Local Tiling (SLT)** (CLI mode `clmt`: $s=16$, $r=23$, mean 47 bp, odd-$k$ symmetric flanks, parity-aware midpoint caps) with a **Tiered Minimizer Directory** ($\tau = 64$), alignment-free **Landmark Clade Compression** (`TLV4`: Syntenic Clustering, Dual-Strand Landmarks, LD Reordering, Split-Strand Clade Runs), and exact **Deferred Tile Voting** (Algorithm 1).
 
+See the [results map](RESULTS_MAP.md) for figure and table inputs, archived measurements and replay commands.
+
 ## Repository Layout
 
 ```text

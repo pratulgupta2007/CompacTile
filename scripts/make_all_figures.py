@@ -91,7 +91,7 @@ def make_fig1():
          "Odd-k (11–31) symmetric flanks + midpoint cap\n"
          "Canonical min(T, rc(T)) stored once (2-bit DNA)"),
         (37, 26, "#EAF2F8", C_CDC, "2. Tiered Minimizer Directory",
-         "64-bit minimizer anchors (w=4 k=15; w=13 k=31)\n"
+         "Minimizer anchors (w=4 k=15; w=13 k=31)\n"
          "Light buckets (≤64) + heavy CSR + inline flanks\n"
          "1 lookup returns both strands + O(1)/tile counts"),
         (3, 26, "#FEF5EC", C_PF2, "3. Landmark Clade Compression & Voting",
@@ -184,7 +184,7 @@ def make_fig2():
             # Slight vertical stagger on tight adjacent bars (chr17 & chr15) so numbers never collide
             y_off = 2.0
             if g_idx in (0, 1) and b_idx == 1:
-                y_off = 15.0 if g_idx == 0 else 9.0
+                y_off = 14.0 if g_idx == 0 else 10.0
             ax2.text(bar.get_x() + bar.get_width()/2, h + y_off, f"{h:.1f}", ha="center", va="bottom", fontsize=7.1)
 
     r17 = vals_mr[0] / vals_clmt[0]
@@ -297,7 +297,7 @@ def make_fig3():
         if cc >= 1000:
             ax2.text(xi - 0.25*bw, cc * 1.24, f"{cc:,.0f}", ha="left", va="bottom", fontsize=8.0, fontweight="bold", color="#8C3B00")
         else:
-            ax2.text(xi - 0.9*bw, cc * 1.18, f"{cc:.0f}" if cc >= 100 else f"{cc:.1f}", ha="left", va="bottom", fontsize=7.5, color="#8C3B00", bbox=dict(facecolor="white", edgecolor="none", pad=0.35))
+            ax2.text(xi - 0.82*bw, cc * 1.32, f"{cc:.0f}" if cc >= 100 else f"{cc:.1f}", ha="left", va="bottom", fontsize=7.5, color="#8C3B00", bbox=dict(facecolor="white", edgecolor="none", pad=0.35))
     ax2.set_yscale("log")
     ax2.set_ylim(4, 26000)
     ax2.set_xticks(x)

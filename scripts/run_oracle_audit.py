@@ -12,7 +12,7 @@ Tests:
      and exact Locate + Count + Absent verification at k=15 and k=31.
 """
 from pathlib import Path
-import random, shutil, subprocess as sp, tempfile
+import argparse, random, shutil, subprocess as sp, tempfile
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -29,27 +29,28 @@ def run(cmd):
 
 
 def main():
-    cxx = shutil.which("g++") or shutil.which("clang++")
-    if not cxx:
-        raise SystemExit("ERROR: g++ or clang++ required on PATH.")
-
+    if not __debug__:
+        raise RuntimeError("Enable Python assertions")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bin-dir", type=Path, help="Reuse the CMake build and its CTest results")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory() as td:
         w = Path(td)
-        b_test = w / "test_clmt"
-        b_panel = w / "build_panel"
-        b_kd = w / "k_decomp"
-        b_v2 = w / "test_index_v2"
-        b_clade = w / "bench_clade"
-        for src, dst in [("src/test_clmt.cpp", b_test), ("src/build_panel.cpp", b_panel), ("src/k_decomp.cpp", b_kd), ("src/test_index_v2.cpp", b_v2)]:
-            run([cxx, "-std=c++20", "-O3", "-DNDEBUG", "-I", REPO / "src", REPO / src, "-o", dst])
-        run([cxx, "-std=c++20", "-O3", "-DNDEBUG", "-DNO_PF2", "-I", REPO / "src", REPO / "src/bench_clade.cpp", "-o", b_clade])
-
-        # 1. Zero-arg self-tests (Layer 1 CLMT + Layer 2 IndexV2 k=15/31)
-        out = run([b_test])
-        assert "SELF_TEST_PASS" in out, out
-        out_v2 = run([b_v2])
-        assert "PASS" in out_v2, out_v2
-        print("[PASS] 1. test_clmt (s=16/12) and test_index_v2 (IndexV2 k=15/31) built-in self-tests.")
+        bins = args.bin_dir.resolve() if args.bin_dir else w
+        names = ["test_clmt", "build_panel", "k_decomp", "test_index_v2", "bench_clade", "bench_v2"]
+        b_test, b_panel, b_kd, b_v2, b_clade, b_bv2 = [bins / name for name in names]
+        if not args.bin_dir:
+            cxx = shutil.which("g++") or shutil.which("clang++")
+            if not cxx:
+                raise SystemExit("g++ or clang++ required")
+            for name in names:
+                run([cxx, "-std=c++20", "-O3", "-DNDEBUG", "-DNO_PF2", "-I", REPO / "src",
+                     REPO / "src" / (name + ".cpp"), "-o", bins / name])
+            assert "SELF_TEST_PASS" in run([b_test])
+            assert "ALL_INDEX_V2_EXHAUSTIVE_ORACLES_PASSED" in run([b_v2])
+            print("[PASS] Standalone self-tests")
+        else:
+            print("Reusing CMake executables after CTest.")
 
         # 2. Construct adversarial stress FASTA (N-splits, homopolymers >256 odd/even, palindromes, nested alleles, RC copies)
         rng = random.Random(20261214)
@@ -115,8 +116,6 @@ def main():
         ) + "\n")
         a15.write_text("\n".join("".join(rng.choice("ACGT") for _ in range(15)) for _ in range(32)) + "\n")
         a31.write_text("\n".join("".join(rng.choice("ACGT") for _ in range(31)) for _ in range(32)) + "\n")
-        b_bv2 = w / "bench_v2"
-        run([cxx, "-std=c++20", "-O3", "-DNDEBUG", "-DNO_PF2", "-I", REPO / "src", REPO / "src/bench_v2.cpp", "-o", b_bv2])
         rep_seqs = [sq for _ in range(12) for _, sq in clean_recs if len(sq) >= 40]
         for k, ww, qf, af in [(15, 4, q15, a15), (31, 13, q31, a31)]:
             tl = w / f"stress_k{k}.tlv4"

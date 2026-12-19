@@ -1,3 +1,4 @@
+#include "vote_key.hpp"
 // Block 3E: Exact Pigeonhole Candidate Filter Audit (Symmetric Fairness Check 2)
 // Evaluates exact zero-false-negative thresholded projection reduction for theta in {14, 21, 28}
 // across CLMT (v_min=24, K_max=7), Forward CDC (v_min=32, K_max=6), REG47 (v_min=47, K_max=4),
@@ -42,9 +43,7 @@ WeightedVote* reserve_votes_pf(void* ctx, size_t add) {
     return static_cast<RawBuf<WeightedVote>*>(ctx)->reserve_append(add);
 }
 
-static inline V pack_vote_key(U ref_id, int32_t diag, U strand) {
-    return (V(ref_id) << 33) | (V(U(diag + 0x40000000)) << 1) | V(strand & 1u);
-}
+
 
 struct TileHit {
     U tile_id; int32_t diag; U strand;
@@ -53,7 +52,7 @@ struct TileHit {
 };
 
 struct UnitigHit {
-    U ctg; int32_t diag; uint8_t fw; U rep_off; int32_t rep_p;
+    U ctg; int64_t diag; uint8_t fw; U rep_off; int32_t rep_p;
     bool operator<(const UnitigHit& o) const { return tie(ctg, fw, diag) < tie(o.ctg, o.fw, o.diag); }
     bool same_chain(const UnitigHit& o) const { return ctg == o.ctg && fw == o.fw && diag == o.diag; }
 };
@@ -100,13 +99,13 @@ struct AuditIndex : Index {
             for (size_t k = 0; k < n; ++k) {
                 auto o = origins[b + k];
                 U off = o[1] >> 1, is_rc = o[1] & 1u;
-                int32_t diag = is_rc ? (int32_t(off) + vt_m1 - tile_diag) : (int32_t(off) + tile_diag);
+                int64_t diag = is_rc ? (int64_t(off) + vt_m1 - tile_diag) : (int64_t(off) + tile_diag);
                 dst[k] = {pack_vote_key(o[0], diag, strand ^ is_rc), weight, 0};
             }
         } else {
             for (size_t k = 0; k < n; ++k) {
                 auto o = origins[b + k];
-                dst[k] = {pack_vote_key(o[0], int32_t(o[1]) + tile_diag, strand), weight, 0};
+                dst[k] = {pack_vote_key(o[0], int64_t(o[1]) + tile_diag, strand), weight, 0};
             }
         }
         return n;
@@ -178,7 +177,7 @@ int main(int argc, char** argv) {
                 if (!ok) continue;
                 uint32_t ctg = 0, off = 0; uint8_t fw = 0;
                 if (dense_unitig_query(pf, r.data() + p, &ctg, &off, &fw)) {
-                    int32_t d = fw ? (int32_t(off) - p) : (int32_t(off) + p);
+                    int64_t d = fw ? (int64_t(off) - p) : (int64_t(off) + p);
                     uhits.push_back({ctg, d, fw, off, p});
                 }
             }

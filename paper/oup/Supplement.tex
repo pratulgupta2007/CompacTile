@@ -1,6 +1,7 @@
 \documentclass[numsec,namedate,webpdf,modern,large]{oup-authoring-template}
 
 \newcommand{\societylogo}{}
+\usepackage{float}
 \usepackage[T1]{fontenc}
 
 \graphicspath{{../figures/}}
@@ -55,6 +56,7 @@
 
 We reconstructed the interval selection from the public alignment and its index. The indexed length (3,442,309,338 bp), reverse-strand contribution (42,107,728 bp), holdout identity and length (34,806,534 bp) match the original run metadata. These checks establish agreement on these quantities only. The original FASTA and query file hashes were unavailable. The repository supplies the alignment slice checksum, a per-record manifest and a script to reproduce the audit.
 
+\onecolumn\raggedbottom
 The interval audit (\texttt{scripts/audit\_\allowbreak{}chr21.py}) found source gaps in all 100 records. The reconstruction identified 458,187 joins spanning 338,384,961 omitted positions between successive retained intervals, excluding clipped ends. It removed one additional ambiguous base. Of 3,442,306,338 possible 31-mer starts, 13,604,867 (0.395\%) cross at least one join. Replaying the holdout sampling identified 225 of 50,000 query windows and 33 of 2,000 read windows (150 bp) that cross joins. These windows need not be contiguous in the source. Even within an intact segment, the offset can shift. Exactness, disk and time comparisons in Tables 1, S2B, S4 and S7B refer to the indexed texts. They do not measure search over contiguous native chromosomes.
 
 \textbf{HLA.} For IPD-IMGT/HLA v3.66 \citep{ref28}, we kept genomic sequences of at least 1,800 bp containing only A, C, G and T, sorted by accession. Of 28,555 records, 22 were shorter, leaving 28,533 records (139,224,526 bp). Reconstruction from the versioned public archive reproduced the original FASTA and accession list byte for byte. The separate \texttt{T1K} integration in Section S5 used v3.44.
@@ -63,7 +65,7 @@ The script \texttt{scripts/replay\_\allowbreak{}hla.py} builds CompacTile, its f
 
 \section{Tiling sweeps, synthetic controls, and clade-compression ablations}
 
-\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{SLT radius sensitivity ($r \in \{11, 15, 23, 31, 47\}$, $s=16$) and tiling-rule comparison on IPD-IMGT/HLA v3.66 (139.2 Mbp; \texttt{CompacTile-\allowbreak{}flat} codec).}
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{SLT radius sensitivity ($r \in \{11, 15, 23, 31, 47\}$, $s=16$) and tiling-rule comparison on IPD-IMGT/HLA v3.66 (139.2 Mbp; \texttt{CompacTile-\allowbreak{}flat} codec).}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrrrr}\hline
 Tiling Rule / Radius & $\mathbb{E}[\ell]$ (bp) & Distinct tiles & Heavy anc. & Deployed (MiB) & Build (s) & Locate (s) & Vote \texttt{step=1} (s) & $\rho$\\\hline
@@ -75,11 +77,11 @@ SLT $r=47$ & 95 & 40,395 & 4,461 & 19.66 & 2.54 & 0.973 & 2.167 & 22.70\(\times\
 Forward CDC ($\min 32$) & 47 & 54,983 & 2,286 & 19.34 & 1.71 & 0.926 & 1.707 & 16.44\(\times\)\\
 RC Closed Syncmer ($w_s=94$) & 62.8 & 43,408 & 3,422 & 19.50 & 3.86 & --- & --- & ---\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \addtocounter{table}{-1}\renewcommand{\thetable}{S1B}
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}\caption{Matched-length orientation and internal-inversion controls on HLA v3.66 and ten \texttt{chr19} loci (raw flat \texttt{.idx} sizes excluding shared 0.24 / 0.01 MiB metadata). SLT beats matched forward CDC in all 24 comparisons, with no observed increase in flat bytes or tile count under whole-record flips (\texttt{flip5}, \texttt{flip50}) and breakpoint-local overhead under 30\% internal inversions (\texttt{inv30\_\allowbreak{}half}).}
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}\caption{Matched-length orientation and internal-inversion controls on HLA v3.66 and ten \texttt{chr19} loci (raw flat \texttt{.idx} sizes excluding shared 0.24 / 0.01 MiB metadata). SLT beats matched forward CDC in all 24 comparisons, with no observed increase in flat bytes or tile count under whole-record flips (\texttt{flip5}, \texttt{flip50}) and breakpoint-local overhead under 30\% internal inversions (\texttt{inv30\_\allowbreak{}half}).}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrr}\hline
 Panel / Treatment & SLT $r=15$ (MiB / tiles) & CDC $\min 16$ (MiB / tiles) & \textbf{SLT $r=23$ (MiB / tiles)} & CDC $\min 32$ (MiB / tiles) & SLT $r=31$ (MiB / tiles) & CDC $\min 48$ (MiB / tiles)\\\hline
@@ -92,11 +94,11 @@ HLA \texttt{inv30\_\allowbreak{}half} & \textbf{22.58} / 60,759 & 24.79 / 80,917
 \texttt{chr19} \texttt{flip50} & \textbf{2.94} / 8,527 & 3.55 / 17,326 & \textbf{2.24} / 6,482 & 2.86 / 13,295 & \textbf{1.92} / 5,415 & 2.62 / 11,439\\
 \texttt{chr19} \texttt{inv30\_\allowbreak{}half} & \textbf{3.00} / 9,319 & 3.23 / 12,970 & \textbf{2.32} / 7,174 & 2.53 / 10,152 & \textbf{2.02} / 6,075 & 2.30 / 8,956\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \renewcommand{\thetable}{S\arabic{table}}
 
-\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Fixed-$L$ ($3{,}000$ bp, $N=200$) private-SNP branching, 48-phase shift, and 50\% inversion sweep. Dense Pufferfish2 matches Proposition 2's $N(2B+1)$ occurrences exactly (200 to 64,200) and crosses above \texttt{CompacTile-\allowbreak{}flat} in occurrence count between $B=32$ and $B=64$ (while staying larger in bytes throughout due to dictionary overhead). SLT is bit-for-bit identical under 50\% inversion at every $B$.}
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Fixed-$L$ ($3{,}000$ bp, $N=200$) private-SNP branching, 48-phase shift, and 50\% inversion sweep. Dense Pufferfish2 matches Proposition 2's $N(2B+1)$ occurrences exactly (200 to 64,200) and crosses above \texttt{CompacTile-\allowbreak{}flat} in occurrence count between $B=32$ and $B=64$ (while staying larger in bytes throughout due to dictionary overhead). SLT is bit-for-bit identical under 50\% inversion at every $B$.}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrrr}\hline
 Treatment & $B$ & PF2 unitigs & PF2 occs ($N(2B+1)$) & PF2 dense (KiB) & \texttt{FixedGrid} (KiB) & CDC tiles / KiB & \textbf{SLT tiles / KiB}\\\hline
@@ -112,11 +114,11 @@ Aligned & 160 & 481 & 64,200 (64,200) & 674.6 & 51.5 & 371 / 72.7 & \textbf{313 
 48-phase + 50\% inv. & 64 & 777 & 27,477 & 412.7 & 389.5 & 796 (+50) / 129.0 & \textbf{591 (+0) / 126.1}\\
 48-phase + 50\% inv. & 160 & 1,074 & 65,895 & 719.2 & 395.4 & 994 (+70) / 151.4 & \textbf{750 (+0) / 142.2}\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \addtocounter{table}{-1}\renewcommand{\thetable}{S2B}
 
-\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Landmark clade compression internal ablations on 5 Mbp MHC ($N=460, k=15, w=4$, dual-strand anchor evaluation build) and minimizer window sensitivity ($w=8$ vs. $w=13$ at $k=31$; all timings in this ablation table are from the earlier unlocked \texttt{powersave} sweep\(\dagger\)). $W_{\text{anc}}=4{,}096$ sits at the global disk minimum (44.63 MiB vs. 44.99 MiB before dual-strand anchor evaluation), and LD reordering (\texttt{ld=1}) reduces total disk size by \textbf{16.2\%} (53.26 to 44.63 MiB) while speeding unsorted Locate 2.70\(\times\) (0.955 vs. 2.575 s). Widening the $k=31$ minimizer window from $w=8$ to $w=13$ ($m=19$) cuts disk by 23.5\% on both \texttt{chr21} (232.08 to 177.61 MiB) and \texttt{MHC N=460} (52.29 to 39.99 MiB) with unchanged or faster query latency.}
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Landmark clade compression internal ablations on 5 Mbp MHC ($N=460, k=15, w=4$, dual-strand anchor evaluation build) and minimizer window sensitivity ($w=8$ vs. $w=13$ at $k=31$; all timings in this ablation table are from the earlier unlocked \texttt{powersave} sweep\(\dagger\)). $W_{\text{anc}}=4{,}096$ sits at the global disk minimum (44.63 MiB vs. 44.99 MiB before dual-strand anchor evaluation), and LD reordering (\texttt{ld=1}) reduces total disk size by \textbf{16.2\%} (53.26 to 44.63 MiB) while speeding unsorted Locate 2.70\(\times\) (0.955 vs. 2.575 s). Widening the $k=31$ minimizer window from $w=8$ to $w=13$ ($m=19$) cuts disk by 23.5\% on both \texttt{chr21} (232.08 to 177.61 MiB) and \texttt{MHC N=460} (52.29 to 39.99 MiB) with unchanged or faster query latency.}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrrr}\hline
 Ablation Setting & $M_{\text{anc}}$ & Disk (MiB) & Bits/bp & Build (s) & Loc-S (s) & Loc-U (s) & Count (ns)\\\hline
@@ -129,13 +131,13 @@ MHC $N=460, W_{\text{anc}}=4{,}096$ (\texttt{ld=0}, input order) & 1,231 & 53.26
 \texttt{chr21} $N=100, k=31, w=8$ vs. $w=13$ & 8,382 & 232.08 / \textbf{177.61} & 0.566 / \textbf{0.433} & 130.9 / 131.1 & 0.383 / 0.384 & --- / 0.143 & --- / 649\\
 MHC $N=460, k=31, w=8$ vs. $w=13$ & 1,236 & 52.29 / \textbf{39.99} & 0.196 / \textbf{0.150} & 71.6 / 80.1 & 0.697 / 0.693 & 0.092 / \textbf{0.091} & 474 / \textbf{461}\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \renewcommand{\thetable}{S\arabic{table}}
 
 \section{Real inversions, scaling series, $2\times 2$ isolation, multi-core, and voting details}
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}\caption{HPRC v2.1 \citep{ref66} locus-scale human inversion regions (1.3--4.6 Mbp/haplotype) rebuilt with the audited \texttt{clade\_\allowbreak{}origins.hpp} binary at hardware-locked 2.50 GHz (including held-out \texttt{chr15q13.3} untouched during development; \texttt{Move-\allowbreak{}r} builds on \texttt{chr17q21.31} and \texttt{chr8p23.1} carried from prior \texttt{powersave} sweep\(\dagger\)). SLT reduces tile counts by 31.4--46.3\% relative to native CDC. Stage 1 then separates two orientation groups on each locus. Without orientation-coherent clustering, both alleles merged into one cluster (18.07 / 16.97 MiB on \texttt{chr17q21.31}; 116.39 / 112.19 MiB on \texttt{chr8p23.1}), and single-strand landmarks gave 24.72 and 121.1 MiB. All three audited \texttt{TLV4} indexes passed exact Locate verification against flat \texttt{IndexV2} (5,000 queries each at $k=31$: 3,255,951 hits on \texttt{chr17q21.31}, 4,162,237 on \texttt{chr15q13.3}, and 3,420,233 on \texttt{chr8p23.1}, matching prior full-panel checks against \texttt{CompacTile-\allowbreak{}flat} on \texttt{chr17q21.31} [13.17M hits] and \texttt{chr8p23.1} [12.85M hits] and against \texttt{Move-\allowbreak{}r} on \texttt{chr15q13.3} [176.2M/$k=15$ \& 36.2M/$k=31$]; on held-out \texttt{chr15q13.3}, \texttt{CompacTile} ran 2.65--2.69\(\times\) faster sorted and 9.20--9.28\(\times\) faster unsorted Locate than \texttt{Move-\allowbreak{}r} at locked 2.50 GHz). \texttt{CompacTile (CDC)} is evaluated on both native contig orientations and majority orientation (flipping 42, 218, and 53 minor-strand haplotypes).}
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}\caption{HPRC v2.1 \citep{ref66} locus-scale human inversion regions (1.3--4.6 Mbp/haplotype) rebuilt with the audited \texttt{clade\_\allowbreak{}origins.hpp} binary at hardware-locked 2.50 GHz (including held-out \texttt{chr15q13.3} untouched during development; \texttt{Move-\allowbreak{}r} builds on \texttt{chr17q21.31} and \texttt{chr8p23.1} carried from prior \texttt{powersave} sweep\(\dagger\)). SLT reduces tile counts by 31.4--46.3\% relative to native CDC. Stage 1 then separates two orientation groups on each locus. Without orientation-coherent clustering, both alleles merged into one cluster (18.07 / 16.97 MiB on \texttt{chr17q21.31}; 116.39 / 112.19 MiB on \texttt{chr8p23.1}), and single-strand landmarks gave 24.72 and 121.1 MiB. All three audited \texttt{TLV4} indexes passed exact Locate verification against flat \texttt{IndexV2} (5,000 queries each at $k=31$: 3,255,951 hits on \texttt{chr17q21.31}, 4,162,237 on \texttt{chr15q13.3}, and 3,420,233 on \texttt{chr8p23.1}, matching prior full-panel checks against \texttt{CompacTile-\allowbreak{}flat} on \texttt{chr17q21.31} [13.17M hits] and \texttt{chr8p23.1} [12.85M hits] and against \texttt{Move-\allowbreak{}r} on \texttt{chr15q13.3} [176.2M/$k=15$ \& 36.2M/$k=31$]; on held-out \texttt{chr15q13.3}, \texttt{CompacTile} ran 2.65--2.69\(\times\) faster sorted and 9.20--9.28\(\times\) faster unsorted Locate than \texttt{Move-\allowbreak{}r} at locked 2.50 GHz). \texttt{CompacTile (CDC)} is evaluated on both native contig orientations and majority orientation (flipping 42, 218, and 53 minor-strand haplotypes).}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrr}\hline
 Locus (Haps, Size, Inv.) / Index & $k$ & Clusters & $M_{\text{anc}}$ & Tiles & Disk (MiB) & Build s / GiB ($k=15$ ; $k=31$)\\\hline
@@ -158,11 +160,11 @@ Locus (Haps, Size, Inv.) / Index & $k$ & Clusters & $M_{\text{anc}}$ & Tiles & D
 \texttt{CompacTile-\allowbreak{}flat} ($w=4/13$) & 15 / 31 & --- & --- & 90,543 / 98,347 & 89.97 / 88.05 & 45.0 / --- ; 47.4 / ---\\
 \texttt{Move-\allowbreak{}r} (\texttt{locate-\allowbreak{}move}) & full & --- & --- & --- & 44.28 & 71.0 / 5.58\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \addtocounter{table}{-1}\renewcommand{\thetable}{S3B}
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}\caption{Per-locus HPRC v2.1 \texttt{chr19} MSA oracle (48 bp stride; columns 3--5 show deployed bytes including \texttt{.ids}, while columns 6--7 show index-only \texttt{CompacTile} sizes without \texttt{.ids} [total \texttt{.ids} = 0.015 MiB]). (Two of the 12 loci in \texttt{data/selection.json}, \texttt{chr19\_\allowbreak{}3579030\_\allowbreak{}3606875} and \texttt{chr19\_\allowbreak{}53879190\_\allowbreak{}53907652}, were excluded prior to benchmarking because they lacked complete MAF/donor read panels across the 10-locus suite.)}
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}\caption{Per-locus HPRC v2.1 \texttt{chr19} MSA oracle (48 bp stride; columns 3--5 show deployed bytes including \texttt{.ids}, while columns 6--7 show index-only \texttt{CompacTile} sizes without \texttt{.ids} [total \texttt{.ids} = 0.015 MiB]). (Two of the 12 loci in \texttt{data/selection.json}, \texttt{chr19\_\allowbreak{}3579030\_\allowbreak{}3606875} and \texttt{chr19\_\allowbreak{}53879190\_\allowbreak{}53907652}, were excluded prior to benchmarking because they lacked complete MAF/donor read panels across the 10-locus suite.)}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrr}\hline
 Locus (\texttt{chr19} start) & Recs & \texttt{FixedGrid} (KiB) & \texttt{OracleGrid} (KiB) & \texttt{CompacTile-\allowbreak{}flat} (KiB) & \texttt{CompacTile} $k=15$ (KiB) & \texttt{CompacTile} $k=31$ (KiB)\\\hline
@@ -178,11 +180,11 @@ Locus (\texttt{chr19} start) & Recs & \texttt{FixedGrid} (KiB) & \texttt{OracleG
 \texttt{57486736} & 155 & 731.3 & 220.8 & 245.6 & 107.8 & 89.6\\
 \textbf{Total (10 loci)} & \textbf{1,548} & \textbf{8.19 MiB} & \textbf{2.12 MiB} & \textbf{2.25 MiB} & \textbf{0.97 MiB} (6,482 tiles) & \textbf{0.81 MiB} (6,970 tiles)\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \addtocounter{table}{-1}\renewcommand{\thetable}{S3C}
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}\caption{Pooled totals over the ten HPRC \texttt{chr19} loci of Table S3B, compared with cuts from the multiple alignment (48 bp grid stride). The top rows give deployed sizes, including the \texttt{.ids} file ($r=23$). The bottom rows compare index-only sizes without \texttt{.ids} ($w=4$ and $w=13$) with full-text \texttt{Move-\allowbreak{}r}.}
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}\caption{Pooled totals over the ten HPRC \texttt{chr19} loci of Table S3B, compared with cuts from the multiple alignment (48 bp grid stride). The top rows give deployed sizes, including the \texttt{.ids} file ($r=23$). The bottom rows compare index-only sizes without \texttt{.ids} ($w=4$ and $w=13$) with full-text \texttt{Move-\allowbreak{}r}.}
 \begin{tabular}{p{0.20\textwidth}p{0.17\textwidth}p{0.13\textwidth}p{0.40\textwidth}}\hline
 Policy / Index & Tiles & Disk (MiB) & Recovery / vs. \texttt{Move-\allowbreak{}r}\\\hline
 \texttt{FixedGrid} (no align) & 62,275 & 8.19 & 0.00\% (base)\\
@@ -193,11 +195,11 @@ Forward CDC (flat, $k=15$) & 7,506 & 2.27 & 97.65\%\\
 \textbf{\texttt{CompacTile}} ($k=15$) & 6,482 & \textbf{0.97} & 1.54\(\times\) \(<\) \texttt{Move-\allowbreak{}r}\\
 \textbf{\texttt{CompacTile}} ($k=31$) & 6,970 & \textbf{0.81} & 1.84\(\times\) \(<\) \texttt{Move-\allowbreak{}r}\\
 \hline\end{tabular}
-\end{table*}
+\end{table}
 
 \renewcommand{\thetable}{S\arabic{table}}
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}\caption{Complete 5 Mbp MHC scaling ($N=10..460$, 2.244 Gbp), scaling on \texttt{chr21} MAF concatenations (Section S1.3) ($N=10..100$, 0.344--3.442 Gbp, $k=31, w=13$), and unsupervised 4-panel composite (\texttt{chr21 + MHC + chr8p23 + chr17q21}, 400 records, 4.515 Gbp; intermediate $N<460$/$N<100$ \texttt{Move-\allowbreak{}r} build times are from the earlier \texttt{powersave} sweep\(\dagger\)). At locked 2.50 GHz (Table 1), \texttt{Move-\allowbreak{}r locate-\allowbreak{}rlzsa} uses 199.4 MiB disk (266 MiB standalone 50k RAM, 16.47 s sorted Locate) at MHC $N=460$ ($k=15$) and 808.6 MiB disk (843 MiB RAM, 0.884 s sorted / 0.479 s unsorted Locate) at \texttt{chr21} $N=100$; \texttt{VLBT} \texttt{sr-\allowbreak{}index} \texttt{s=4}/\texttt{16} use 33.2 / 22.3 MiB on MHC $N=460$ (18.8 GiB build RAM) and 184.0 / 112.1 MiB on \texttt{chr21} $N=100$ (28.9 GiB build RAM).}
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}\caption{Complete 5 Mbp MHC scaling ($N=10..460$, 2.244 Gbp), scaling on \texttt{chr21} MAF concatenations (Section S1.3) ($N=10..100$, 0.344--3.442 Gbp, $k=31, w=13$), and unsupervised 4-panel composite (\texttt{chr21 + MHC + chr8p23 + chr17q21}, 400 records, 4.515 Gbp; intermediate $N<460$/$N<100$ \texttt{Move-\allowbreak{}r} build times are from the earlier \texttt{powersave} sweep\(\dagger\)). At locked 2.50 GHz (Table 1), \texttt{Move-\allowbreak{}r locate-\allowbreak{}rlzsa} uses 199.4 MiB disk (266 MiB standalone 50k RAM, 16.47 s sorted Locate) at MHC $N=460$ ($k=15$) and 808.6 MiB disk (843 MiB RAM, 0.884 s sorted / 0.479 s unsorted Locate) at \texttt{chr21} $N=100$; \texttt{VLBT} \texttt{sr-\allowbreak{}index} \texttt{s=4}/\texttt{16} use 33.2 / 22.3 MiB on MHC $N=460$ (18.8 GiB build RAM) and 184.0 / 112.1 MiB on \texttt{chr21} $N=100$ (28.9 GiB build RAM).}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrr}\hline
 $N$ / Panel (Gbp) & \texttt{CompacTile} $k=15$ (MiB) & \texttt{CompacTile} $k=31$ (MiB) & \texttt{CompacTile-\allowbreak{}flat} (MiB) & \texttt{Move-\allowbreak{}r} \texttt{mv} (MiB / s / GiB) & \texttt{piscem} $k=15$ / $k=31$ (MiB) & \texttt{PF2-dense} $k=15$ (MiB)\\\hline
@@ -213,13 +215,13 @@ MHC $N=200$ (0.976) & 35.34 & \textbf{30.66} & 106.94 & 61.28 / 50.7\(\dagger\) 
 \textbf{\texttt{chr21} $N=100$ (3.442)} & --- & \textbf{177.62} & 438.93 ($k=31$) & 417.70 / 321.1 / 19.84 & --- / 815.71 & ---\\
 \textbf{4-Panel Composite (4.515)} & --- & \textbf{241.24} (6 clusters) & 601.40 ($k=31$) & --- & --- & ---\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \emph{4-panel composite under orientation-coherent Stage 1 separates all 4 panels plus both inversion alleles (\texttt{n\_\allowbreak{}clusters=6}; 168.5 s build, 6.97 GiB RSS); sum of separate indexes = 177.61 (\texttt{chr21}) + 26.32 (\texttt{MHC}) + 24.18 (\texttt{chr8p23}) + 6.64 (\texttt{chr17q21}) = 234.74 MiB (+2.77\% overhead). MHC panel SHA-256 (prefix): \texttt{aa55b28a11e9e6bb69bc99aedd9b8010}. Note on GRCh38 MHC projection: \texttt{fetch\_\allowbreak{}hprc\_\allowbreak{}mhc.py} projects \texttt{blocks.maf} onto GRCh38, retaining the longest copy per block and plus-strand orientation. The composite includes the same \texttt{chr21} concatenations.}
 
 \addtocounter{table}{-1}\renewcommand{\thetable}{S4B}
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}\caption{Unified locked-2.50-GHz HLA v3.66 Locate comparison on the 50,838-query donor \texttt{NA11995} 15-mer set (75,836,770 verified hits + 999,047 clean absent queries, all 7 primary engines measured in the same locked-2.50-GHz session with identical 64-bit hit digest \texttt{d89edd5add1c0ade}; standalone 50k kernel \texttt{VmHWM} RAM; \texttt{PF2 strided-\allowbreak{}bv} $s=4$ row preserved from prior 6-rep \texttt{powersave} session\(\dagger\)).}
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}\caption{Unified locked-2.50-GHz HLA v3.66 Locate comparison on the 50,838-query donor \texttt{NA11995} 15-mer set (75,836,770 verified hits + 999,047 clean absent queries, all 7 primary engines measured in the same locked-2.50-GHz session with identical 64-bit hit digest \texttt{d89edd5add1c0ade}; standalone 50k kernel \texttt{VmHWM} RAM; \texttt{PF2 strided-\allowbreak{}bv} $s=4$ row preserved from prior 6-rep \texttt{powersave} session\(\dagger\)).}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrr}\hline
 Method (HLA v3.66, $k=15$) & Disk (+\texttt{.ids}, MiB) & Loc-S (s) & Loc-U (s) & Standalone 50k RAM (MiB) & Absent (ns) & Count (ns)\\\hline
@@ -232,11 +234,11 @@ Method (HLA v3.66, $k=15$) & Disk (+\texttt{.ids}, MiB) & Loc-S (s) & Loc-U (s) 
 \texttt{PF2-dense} (native \texttt{u64}) & 547.33 (547.57) & \textbf{1.489} & \textbf{0.081} & 1,066.2 & \textbf{242} & \textbf{377}\\
 \texttt{PF2} \texttt{strided-\allowbreak{}bv} ($s=4$)\(\dagger\) & 230.66 & 17.414 & --- & 289.5 & 81\(\dagger\) & ---\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \renewcommand{\thetable}{S\arabic{table}}
 
-\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Storage comparison of unitigs and SLT under flat and landmark coding. On projected MHC ($N=460$, $k=15$), unitig coordinates alone cost 2.657 bytes per origin (1,388,150,176 bytes for 522,508,131 origins). The entire SLT index costs 0.988 bytes per origin (46,753,468 bytes for 47,318,916 origins), an upper bound for its coordinate layer. These measurements do not separate fallback costs from run fragmentation. \texttt{cDBG + CladeRuns} measures the serialized origin components alone. \texttt{SSHash + CladeRuns} adds the separately measured SSHash dictionary. This sum estimates space without timing a hybrid query engine. We checked all unitigs on HLA, 60,271 of 241,082 on MHC $N=100$ and 54,158 of 595,737 on MHC $N=460$ against flat occurrences. On the latter panel ($k=15$), 522,508,131 unitig origins and 47,318,916 SLT origins entered the same landmark encoder. The size contrast reflects both the number of origins and their encoding. The measurements do not separate bytes due to multi-copy fallback, missing anchors and flat slices.}
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Storage comparison of unitigs and SLT under flat and landmark coding. On projected MHC ($N=460$, $k=15$), unitig coordinates alone cost 2.657 bytes per origin (1,388,150,176 bytes for 522,508,131 origins). The entire SLT index costs 0.988 bytes per origin (46,753,468 bytes for 47,318,916 origins), an upper bound for its coordinate layer. These measurements do not separate fallback costs from run fragmentation. \texttt{cDBG + CladeRuns} measures the serialized origin components alone. \texttt{SSHash + CladeRuns} adds the separately measured SSHash dictionary. This sum estimates space without timing a hybrid query engine. We checked all unitigs on HLA, 60,271 of 241,082 on MHC $N=100$ and 54,158 of 595,737 on MHC $N=460$ against flat occurrences. On the latter panel ($k=15$), 522,508,131 unitig origins and 47,318,916 SLT origins entered the same landmark encoder. The size contrast reflects both the number of origins and their encoding. The measurements do not separate bytes due to multi-copy fallback, missing anchors and flat slices.}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrrr}\hline
 Panel / $k$ & Unitigs / Occs & \texttt{PF2} flat (MiB) & \texttt{piscem} flat (MiB) & \texttt{cDBG + CladeRuns} (MiB) & \texttt{SSHash + CladeRuns} (MiB) & \texttt{CompacTile-\allowbreak{}flat} (MiB) & \textbf{\texttt{CompacTile} (MiB)}\\\hline
@@ -245,9 +247,9 @@ HLA $k=31$ & 72,235 / 51.9M & 434.34 & 193.73 & 27.17 & 29.11 & 18.47 & \textbf{
 MHC $N=100, k=31$ & 241,082 / 28.3M & 361.29 & 112.44 & 57.71 & 65.18 & 60.40 & \textbf{26.31}\\
 MHC $N=460, k=15$ & 595,737 / 522.5M & 4,546.61 & 2,066.87 & 1,323.84 & 1,334.37 & 217.14 & \textbf{44.59}\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{2.6pt}\caption{Shared-index 1/4/8-thread scaling on \texttt{MHC N=460} ($k=15, w=4$, 536.3M hits, 990,352 clean absent queries; \texttt{reps=5} median [min--max]) at hardware-locked 2.50 GHz using a persistent \texttt{std::barrier} worker pool pinned to physical cores $0, \dots, n_t - 1$ and native 2-bit \texttt{u64} \texttt{PF2-dense}. \texttt{PF2-dense} peaks at 4 threads (0.235 s [0.234--0.239]) and regresses at 8 threads (0.285 s [0.285--0.289]) while \texttt{CompacTile} scales 6.11\(\times\) to 0.264 s [0.263--0.267] (1.08\(\times\) faster than 8t \texttt{PF2-dense} with zero rep overlap at 20.5\(\times\) lower standalone 8-thread \texttt{VmHWM} RAM: 417.9 vs. 8,550.3 MiB; 1.34\(\times\) faster than 8t \texttt{CompacTile-\allowbreak{}flat} at 0.354 s, 941.9 MiB); 4-thread \texttt{PF2-dense} remains fastest overall, and \texttt{PF2-dense} leads 8-thread sorted Locate, Count, and Absent. Headers report 1-thread and 8-thread peak memory in MiB. Bandwidth saturation is one possible explanation. We did not measure memory bandwidth.}
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{2.6pt}\caption{Shared-index 1/4/8-thread scaling on \texttt{MHC N=460} ($k=15, w=4$, 536.3M hits, 990,352 clean absent queries; \texttt{reps=5} median [min--max]) at hardware-locked 2.50 GHz using a persistent \texttt{std::barrier} worker pool pinned to physical cores $0, \dots, n_t - 1$ and native 2-bit \texttt{u64} \texttt{PF2-dense}. \texttt{PF2-dense} peaks at 4 threads (0.235 s [0.234--0.239]) and regresses at 8 threads (0.285 s [0.285--0.289]) while \texttt{CompacTile} scales 6.11\(\times\) to 0.264 s [0.263--0.267] (1.08\(\times\) faster than 8t \texttt{PF2-dense} with zero rep overlap at 20.5\(\times\) lower standalone 8-thread \texttt{VmHWM} RAM: 417.9 vs. 8,550.3 MiB; 1.34\(\times\) faster than 8t \texttt{CompacTile-\allowbreak{}flat} at 0.354 s, 941.9 MiB); 4-thread \texttt{PF2-dense} remains fastest overall, and \texttt{PF2-dense} leads 8-thread sorted Locate, Count, and Absent. Headers report 1-thread and 8-thread peak memory in MiB. Bandwidth saturation is one possible explanation. We did not measure memory bandwidth.}
 \begin{tabular}{lrrr}\hline
 Task (1t / 4t / 8t) & \texttt{CompacTile} (164/418 MiB) & \texttt{CompacTile-\allowbreak{}flat} (626/942 MiB) & \texttt{PF2-dense} (8,551/8,550 MiB)\\\hline
 Unsorted Locate (s) & 1.612 / 0.428 / \textbf{0.264} [0.263--0.267] & 1.145 / 0.363 / 0.354 [0.352--0.358] & \textbf{0.565} / \textbf{0.235} / 0.285 [0.285--0.289]\\
@@ -255,9 +257,9 @@ Sorted Locate (s) & 13.986 / 3.834 / 2.890 & 13.034 / 3.604 / 2.866 & \textbf{12
 Count (50k q): 1t / 4t / 8t (ms) & 37.3 / 9.8 / 6.5 & 38.9 / 10.1 / 6.8 & \textbf{25.9} / \textbf{7.1} / \textbf{4.5}\\
 Absent (990k q): 1t / 4t / 8t (ms) & 364.5 / 92.0 / 46.4 & 360.4 / 91.9 / 45.9 & \textbf{256.7} / \textbf{65.4} / \textbf{33.1}\\
 \hline\end{tabular}
-\end{table*}
+\end{table}
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}\caption{Complete locked-2.50-GHz exact deferred tile voting across all 13 evaluated workloads with native Rocket Lake 2-bit \texttt{u64} \texttt{PF2-dense} (\texttt{MaybeUninit} streaming buffer) and live in-loop \texttt{out\_\allowbreak{}occ} capping (warmed up via untimed elementwise verification; \texttt{reps=5} cyclic rotations [min--max shown] on the 7 headline/tight workloads, \texttt{reps=3} on remaining 6; \texttt{agg} = fastest of \texttt{radix}/\texttt{hash}/\texttt{stream}; \texttt{CT} = \texttt{CompacTile}; 100\% elementwise verified), including all strict-cap regimes where \texttt{PF2-dense} wins (\texttt{MHC N=50 cap 2N}, \texttt{MHC N=460 cap 2N}, \texttt{HLA cap 1,000}). In matched flat runs, forward CDC tracks SLT within 1--15\% on oriented panels. This is consistent with a benefit from grouping local hits on either partition.}
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}\caption{Complete locked-2.50-GHz exact deferred tile voting across all 13 evaluated workloads with native Rocket Lake 2-bit \texttt{u64} \texttt{PF2-dense} (\texttt{MaybeUninit} streaming buffer) and live in-loop \texttt{out\_\allowbreak{}occ} capping (warmed up via untimed elementwise verification; \texttt{reps=5} cyclic rotations [min--max shown] on the 7 headline/tight workloads, \texttt{reps=3} on remaining 6; \texttt{agg} = fastest of \texttt{radix}/\texttt{hash}/\texttt{stream}; \texttt{CT} = \texttt{CompacTile}; 100\% elementwise verified), including all strict-cap regimes where \texttt{PF2-dense} wins (\texttt{MHC N=50 cap 2N}, \texttt{MHC N=460 cap 2N}, \texttt{HLA cap 1,000}). In matched flat runs, forward CDC tracks SLT within 1--15\% on oriented panels. This is consistent with a benefit from grouping local hits on either partition.}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrr}\hline
 Workload (kept hits \%) & \texttt{CompacTile} best (s, agg) & \texttt{CompacTile-\allowbreak{}flat} (s) & \texttt{PF2} \texttt{u64} best (s, agg) & Best \texttt{lookup / proj+agg} (ms, \texttt{CT} vs. \texttt{PF2}) & Speedup (\texttt{PF2/CT})\\\hline
@@ -275,11 +277,11 @@ MHC $N=100, k=31$, cap $2N$ (54.7\%) & \textbf{0.079} [0.079--0.079] (stream) & 
 MHC $N=460, k=15$, uncap (100\%) & \textbf{19.280} (radix) & 18.111 & 51.010 (hash) & 2,361 / \textbf{16,919} vs. 121 / 50,888 & \textbf{2.65\(\times\)}\\
 MHC $N=460, k=15$, cap $2N$ (4.0\%) & 0.319 [0.318--0.324] (hash) & 0.319 & \textbf{0.223} [0.220--0.223] (hash) & 243 / \textbf{75} vs. \textbf{89} / 134 & 0.70\(\times\)\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \addtocounter{table}{-1}\renewcommand{\thetable}{S7B}
 
-\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Corollary 1 candidate filtering and shuffled small-HLA crossover ($k=15$). The candidate audit (\texttt{pigeonhole\_\allowbreak{}filter.json}) found no missed qualifying diagonals on 1,000 HLA and 500 MHC reads. Timings (\texttt{p1\_\allowbreak{}capped\_\allowbreak{}voting.json}) use 2,000 reads per panel and exclude full-weight rescoring. On shuffled \texttt{chr19} \texttt{step=1} (20k reads), \texttt{CompacTile-\allowbreak{}flat} runs 1.41\(\times\) faster than \texttt{PF2} (0.807 vs. 1.142 s) and 4.05\(\times\) faster than \texttt{FixedGrid} (47 bp, 3.269 s). On \texttt{chr21} ($k=31$), \texttt{CompacTile} vs. \texttt{CompacTile-\allowbreak{}flat} voting takes 0.4067 vs. 0.3447 s uncapped \texttt{step=1} (+18.0\%), 0.2998 vs. 0.2453 s uncapped \texttt{min\_\allowbreak{}w4} (+22.2\%), 0.0627 vs. 0.0611 s \texttt{2\(\times\)N} \texttt{step=1} (+2.6\%), and 0.0416 vs. 0.0396 s \texttt{2\(\times\)N} \texttt{min\_\allowbreak{}w4} (+5.2\%).}
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Corollary 1 candidate filtering and shuffled small-HLA crossover ($k=15$). The candidate audit (\texttt{pigeonhole\_\allowbreak{}filter.json}) found no missed qualifying diagonals on 1,000 HLA and 500 MHC reads. Timings (\texttt{p1\_\allowbreak{}capped\_\allowbreak{}voting.json}) use 2,000 reads per panel and exclude full-weight rescoring. On shuffled \texttt{chr19} \texttt{step=1} (20k reads), \texttt{CompacTile-\allowbreak{}flat} runs 1.41\(\times\) faster than \texttt{PF2} (0.807 vs. 1.142 s) and 4.05\(\times\) faster than \texttt{FixedGrid} (47 bp, 3.269 s). On \texttt{chr21} ($k=31$), \texttt{CompacTile} vs. \texttt{CompacTile-\allowbreak{}flat} voting takes 0.4067 vs. 0.3447 s uncapped \texttt{step=1} (+18.0\%), 0.2998 vs. 0.2453 s uncapped \texttt{min\_\allowbreak{}w4} (+22.2\%), 0.0627 vs. 0.0611 s \texttt{2\(\times\)N} \texttt{step=1} (+2.6\%), and 0.0416 vs. 0.0396 s \texttt{2\(\times\)N} \texttt{min\_\allowbreak{}w4} (+5.2\%).}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrrr}\hline
 Pigeonhole Workload & Pruned (FN) & SLT (s) & PF2 (s) & Speedup & Small-HLA $N$ & SLT / PF2 / Move-r (MiB) & \texttt{step=1} / \texttt{min\_\allowbreak{}w4}\\\hline
@@ -288,13 +290,13 @@ HLA $\theta=28$ & 28.16\% (0) & \textbf{0.838} & 4.842 & \textbf{5.78\(\times\)}
 MHC $N=50, \theta=21$ & 40.20\% (0) & \textbf{1.328} & 3.341 & \textbf{2.52\(\times\)} & $N=4{,}000$ & 3.88 / 52.06 / \textbf{3.16} & \textbf{2.11\(\times\)} / \textbf{2.13\(\times\)}\\
 MHC $N=50, \theta=28$ & 51.18\% (0) & \textbf{1.204} & 3.355 & \textbf{2.79\(\times\)} & --- & --- & ---\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \renewcommand{\thetable}{S\arabic{table}}
 
 \addtocounter{table}{-1}\renewcommand{\thetable}{S7C}
 
-\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Randomized-order end-to-end paired-end full-gene diploid HLA genotyping at hardware-locked 2.50 GHz across 15 multi-ancestry 1000 Genomes exome donors (\texttt{src/hla\_\allowbreak{}vote\_\allowbreak{}genotype.cpp}: native 2-bit \texttt{u64} streaming \texttt{PF2-dense}, zero-alloc \texttt{Move-\allowbreak{}r}, ungapped verification over the 28,533 selected IPD-IMGT/HLA v3.66 genomic alleles + 2-field 1,000-iteration-capped EM; HLA-region reads extracted from Phase 3 BAMs, 52,676 read pairs, 90 Class I HLA-A/B/C alleles; \texttt{CT} = \texttt{CompacTile}). Swapping exact uncapped \texttt{CompacTile}, \texttt{PF2-dense}, and fixed-$k$ \texttt{step=1} \texttt{Move-\allowbreak{}r locate-\allowbreak{}rlzsa} (3 core EUR donors) in randomized per-donor arm order yielded 15/15 bit-for-bit identical compatibility digests (\texttt{CompacTile == PF2\_\allowbreak{}dense} at both $k=15$ and $k=31$; 3/3 \texttt{== Move-\allowbreak{}r}) and 83/90 (92.2\%) exact 2-field concordance against the IGSR-hosted \emph{in silico} 1000G HLA callset \citep{ref65} (10/15 donors 6/6 exact; possible explanations for the seven misses include identical exons and ungapped verification). The primary run (\texttt{part4\_\allowbreak{}hla\_\allowbreak{}15donors\_\allowbreak{}fair}) reached the 1,000-iteration EM limit in all four complete arms. Table columns report compute time (\texttt{load + vote + verify + EM}); adding FASTQ I/O (1.66--1.72 s pooled across 15 donors) gives internal wall times before output and cleanup (375.1 vs. 895.1 s at $k=15$, \textbf{2.39\(\times\)}; 321.7 vs. 535.0 s at $k=31$, \textbf{1.66\(\times\)}; 56.5 vs. 193.4 s vs. \texttt{Move-\allowbreak{}r}, \textbf{3.42\(\times\)}). The auxiliary run (\texttt{r2\_\allowbreak{}patch\_\allowbreak{}2500mhz.json}) reused earlier calls after checking pre-EM digests. Re-running all 15 donors with zero-callback buffered \texttt{dense\_\allowbreak{}project\_\allowbreak{}votes\_\allowbreak{}k} \texttt{PF2} and kernel \texttt{VmHWM} (\texttt{part4\_\allowbreak{}hla\_\allowbreak{}15donors\_\allowbreak{}nocallback\_\allowbreak{}vmhwm}) was 4.8\% slower for \texttt{PF2} at $k=15$ and 2.3\% slower at $k=31$ (371.0 vs. 937.7 s, \textbf{2.53\(\times\)} at $k=15$; 318.8 vs. 547.2 s, \textbf{1.72\(\times\)} at $k=31$; median \texttt{VmHWM} 194.7/192.5 vs. 1,210.5/984.3 MiB), confirming L1-resident streaming is \texttt{PF2}'s faster path and median RAM agrees within 3.3 MiB (197.0/195.4 vs. 1,213.2/987.5 MiB; \texttt{Move-\allowbreak{}r} 204--211 MiB). As an external production reference on the same IPD-IMGT/HLA v3.66 genomic FASTA (\texttt{\_\allowbreak{}dna\_\allowbreak{}seq.fa}, \texttt{-\allowbreak{}-\allowbreak{}relaxIntronAlign}, full gapped alignment), unmodified upstream \texttt{T1K} \citep{ref8} required 328.4 / 441.7 / 294.1 s (\texttt{-\allowbreak{}t 1}, 4.46--5.18 GiB RSS) on the 3 core donors and 40.3--107.6 s/donor (\texttt{-\allowbreak{}t 8}, 1,034.8 s total, 5.43 GiB median RSS) across all 15 donors (63/90 strict calls because standalone \texttt{Genotyper} runs 3-field EM over intronic alleles on exome reads; production \texttt{run-\allowbreak{}t1k} uses curated references and gapped alignment, so we claim no clinical accuracy advantage over \texttt{T1K}).}
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Randomized-order end-to-end paired-end full-gene diploid HLA genotyping at hardware-locked 2.50 GHz across 15 multi-ancestry 1000 Genomes exome donors (\texttt{src/hla\_\allowbreak{}vote\_\allowbreak{}genotype.cpp}: native 2-bit \texttt{u64} streaming \texttt{PF2-dense}, zero-alloc \texttt{Move-\allowbreak{}r}, ungapped verification over the 28,533 selected IPD-IMGT/HLA v3.66 genomic alleles + 2-field 1,000-iteration-capped EM; HLA-region reads extracted from Phase 3 BAMs, 52,676 read pairs, 90 Class I HLA-A/B/C alleles; \texttt{CT} = \texttt{CompacTile}). Swapping exact uncapped \texttt{CompacTile}, \texttt{PF2-dense}, and fixed-$k$ \texttt{step=1} \texttt{Move-\allowbreak{}r locate-\allowbreak{}rlzsa} (3 core EUR donors) in randomized per-donor arm order yielded 15/15 bit-for-bit identical compatibility digests (\texttt{CompacTile == PF2\_\allowbreak{}dense} at both $k=15$ and $k=31$; 3/3 \texttt{== Move-\allowbreak{}r}) and 83/90 (92.2\%) exact 2-field concordance against the IGSR-hosted \emph{in silico} 1000G HLA callset \citep{ref65} (10/15 donors 6/6 exact; possible explanations for the seven misses include identical exons and ungapped verification). The primary run (\texttt{part4\_\allowbreak{}hla\_\allowbreak{}15donors\_\allowbreak{}fair}) reached the 1,000-iteration EM limit in all four complete arms. Table columns report compute time (\texttt{load + vote + verify + EM}); adding FASTQ I/O (1.66--1.72 s pooled across 15 donors) gives internal wall times before output and cleanup (375.1 vs. 895.1 s at $k=15$, \textbf{2.39\(\times\)}; 321.7 vs. 535.0 s at $k=31$, \textbf{1.66\(\times\)}; 56.5 vs. 193.4 s vs. \texttt{Move-\allowbreak{}r}, \textbf{3.42\(\times\)}). The auxiliary run (\texttt{r2\_\allowbreak{}patch\_\allowbreak{}2500mhz.json}) reused earlier calls after checking pre-EM digests. Re-running all 15 donors with zero-callback buffered \texttt{dense\_\allowbreak{}project\_\allowbreak{}votes\_\allowbreak{}k} \texttt{PF2} and kernel \texttt{VmHWM} (\texttt{part4\_\allowbreak{}hla\_\allowbreak{}15donors\_\allowbreak{}nocallback\_\allowbreak{}vmhwm}) was 4.8\% slower for \texttt{PF2} at $k=15$ and 2.3\% slower at $k=31$ (371.0 vs. 937.7 s, \textbf{2.53\(\times\)} at $k=15$; 318.8 vs. 547.2 s, \textbf{1.72\(\times\)} at $k=31$; median \texttt{VmHWM} 194.7/192.5 vs. 1,210.5/984.3 MiB), confirming L1-resident streaming is \texttt{PF2}'s faster path and median RAM agrees within 3.3 MiB (197.0/195.4 vs. 1,213.2/987.5 MiB; \texttt{Move-\allowbreak{}r} 204--211 MiB). As an external production reference on the same IPD-IMGT/HLA v3.66 genomic FASTA (\texttt{\_\allowbreak{}dna\_\allowbreak{}seq.fa}, \texttt{-\allowbreak{}-\allowbreak{}relaxIntronAlign}, full gapped alignment), unmodified upstream \texttt{T1K} \citep{ref8} required 328.4 / 441.7 / 294.1 s (\texttt{-\allowbreak{}t 1}, 4.46--5.18 GiB RSS) on the 3 core donors and 40.3--107.6 s/donor (\texttt{-\allowbreak{}t 8}, 1,034.8 s total, 5.43 GiB median RSS) across all 15 donors (63/90 strict calls because standalone \texttt{Genotyper} runs 3-field EM over intronic alleles on exome reads; production \texttt{run-\allowbreak{}t1k} uses curated references and gapped alignment, so we claim no clinical accuracy advantage over \texttt{T1K}).}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrrr}\hline
 Donor (Pop) & Pairs & 2-Field Acc. & $k=15$ \texttt{CT} / \texttt{PF2} (s; vote sp.) & $k=15$ E2E (\texttt{PF2/CT}) & $k=31$ \texttt{CT} / \texttt{PF2} (s; E2E sp.) & \texttt{Move-\allowbreak{}r rlz} $k=15$ (s; \texttt{rlz/CT}) & \texttt{T1K} \texttt{-\allowbreak{}t1} / \texttt{-\allowbreak{}t8} (s)\\\hline
@@ -315,7 +317,7 @@ Donor (Pop) & Pairs & 2-Field Acc. & $k=15$ \texttt{CT} / \texttt{PF2} (s; vote 
 \texttt{HG01882} (AFR/ACB) & 4,634 & 5/6 & \textbf{32.36} / 78.95 (5.23\(\times\)) & \textbf{2.44\(\times\)} & \textbf{27.94} / 46.91 (\textbf{1.68\(\times\)}) & --- & --- / 93.1\\
 \textbf{Pooled (15 donors)} & \textbf{52,676} & \textbf{83/90 (92.2\%)} & \textbf{373.5} / 893.4 (\textbf{5.25\(\times\)} vote) & \textbf{2.39\(\times\)} & \textbf{319.9} / 533.3 (\textbf{1.67\(\times\)}; 4.88\(\times\) vote) & \textbf{3.44\(\times\)} (3 core) & 1,064.2 (3d) / 1,034.8 (15d)\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \renewcommand{\thetable}{S\arabic{table}}
 
@@ -323,7 +325,7 @@ Donor (Pop) & Pairs & 2-Field Acc. & $k=15$ \texttt{CT} / \texttt{PF2} (s; vote 
 
 \texttt{src/k\_\allowbreak{}decomp.cpp} computes single-haplotype ($N=1$) versus pooled edge-centric $(k-1)$-mer cDBG unitig occurrences and exact read-level \texttt{step=1} projection ratios against SLT ($r=23$) across $k \in \{15, 21, 31\}$, verifying exact direct-projection equality on all 15 runs (for HLA's 28,533 records, single-haplotype solo counts are estimated from a 1-in-20 evenly strided sample and scaled by $N/N_{\text{sub}}$). The solo share divides the summed single-record unitig occurrences by the pooled count. It measures fragmentation present before pooling. Even a repeat-free record contributes a unitig. At $k=15$, the ratio is 85.8\% on MHC $N=100$ and 73.4\% on \texttt{chr19}, falling to 58.0\% and 23.5\% at $k=31$. On HLA it is below 0.7\% at every tested $k$. We did not measure this ratio on MHC $N=460$. It estimates neither multi-copy frequency nor the fraction of bytes spent on fallback. These counts use a bidirected graph with canonical two-sided nodes, distinct from the directed model in Proposition 2 and the Pufferfish2 representation in Table S5.
 
-\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Single-haplotype ($N=1$) vs. pooled edge-centric cDBG unitig occurrences and exact \texttt{step=1} projection-work ratios.}
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\caption{Single-haplotype ($N=1$) vs. pooled edge-centric cDBG unitig occurrences and exact \texttt{step=1} projection-work ratios.}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrrrr}\hline
 Panel & $k$ & Pooled unitig occs & Solo ($N=1$) share & SLT origins & Occ ratio & Unitig $\rho$ & SLT $\rho$ & \textbf{Work ratio}\\\hline
@@ -333,11 +335,11 @@ MHC $N=50$ & 15 / 21 / 31 & 63.0M / 26.9M / 13.4M & 87.6 / 78.8 / 62.5\% & 5.14M
 MHC $N=100$ & 15 / 21 / 31 & 128.4M / 55.9M / 28.8M & 85.8 / 75.9 / 58.0\% & 10.28M & 12.5 / 5.4 / 2.8\(\times\) & 1.04 / 1.19 / 2.35\(\times\) & 4.47 / 5.07 / 9.45\(\times\) & \textbf{4.29 / 4.28 / 4.02\(\times\)}\\
 10 shuffled \texttt{chr19} & 15 / 21 / 31 & 2.49M / 1.41M / 0.82M & 73.4 / 53.1 / 23.5\% & 0.54M & 4.6 / 2.6 / 1.5\(\times\) & 3.66 / 9.26 / 22.13\(\times\) & 11.39 / 19.99 / 28.14\(\times\) & \textbf{3.11 / 2.16 / 1.27\(\times\)}\\
 \hline\end{tabular}}
-\end{table*}
+\end{table}
 
 \section{Baseline eligibility, cross-species controls, and \texttt{T1K} compatibility}
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}\caption{Baseline eligibility matrix summarizing inclusion and exclusion across pangenome and $k$-mer indexes.}
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}\caption{Baseline eligibility matrix summarizing inclusion and exclusion across pangenome and $k$-mer indexes.}
 \begin{tabular}{p{0.20\textwidth}p{0.17\textwidth}p{0.13\textwidth}p{0.40\textwidth}}\hline
 Tool / Family & Query Semantics & Included? & Rationale\\\hline
 \textbf{Pufferfish2 (\texttt{dense}, \texttt{strided-\allowbreak{}bv})} \citep{ref4} & Exact all-occ. \texttt{(hap, off, strand)} & \textbf{Yes} (\texttt{strided-\allowbreak{}bv-\allowbreak{}pop} excl.) & Primary SPT/cDBG baseline (native 2-bit \texttt{u64} + live cap; \texttt{strided-\allowbreak{}bv} $s=4$ in Table S4B).\\
@@ -350,10 +352,10 @@ Tool / Family & Query Semantics & Included? & Rationale\\\hline
 \textbf{MetaGraph} \citep{ref40,ref41}, \textbf{U-Index} \citep{ref45} & Graph-axis coord / long patterns & Cited & MetaGraph can store multiple positions per label using differences between adjacent nodes. We did not benchmark strand-aware enumeration. U-Index targets $\ell \gg k$.\\
 \textbf{LCPan} \citep{ref3}, \textbf{synpact} \citep{ref52}, \textbf{SIFT} \citep{ref53}, \textbf{Chonkers} \citep{ref50}, \textbf{AGC} \citep{ref57} & Graph build / chunking / archiving & Cited & Locally consistent chunking (\texttt{SIFT} $v_{\min}=1$, \texttt{synpact} pangenome/HiFi chunking, \texttt{LCPan} graphs) or archiving; not exact $k$-mer Locate.\\
 \hline\end{tabular}
-\end{table*}
+\end{table}
 
 \textbf{Cross-species scope controls.} Comparing local content-defined tiling against fixed-stride grids under the same flat codec confirmed clear domain boundaries. On unaligned \emph{Macaca fascicularis} IPD-MHC \citep{ref32} genomic alleles (1,340 alleles, $k=15$), local content cuts saved space (5.41 vs. 6.02 MiB). On ungapped, pre-trimmed bacterial MLST panels \citep{ref33} (\texttt{Campylobacter}, 7/7 loci at $k=15$: 1.16 vs. 2.60 MiB; \emph{S. thermophilus}, 10/10 loci at $k=11$: 67.3 vs. 81.4 KiB) and T1K's exon-trimmed KIR reference ($k=11$: +75.8\% posting bytes), fixed-stride grids remained smallest because identical start phases with no intervening indels eliminate phase fragmentation.
 
 \textbf{\texttt{T1K} end-to-end negative control.} Substituting prebuilt 11-mer providers (forward content tiles, fixed-stride tiles, and \texttt{Move-\allowbreak{}r} \texttt{locate-\allowbreak{}rlzsa}) in a provider-enabled build of \texttt{T1K} \citep{ref8} (\texttt{commit 9f09f4dc}, IPD-IMGT/HLA 3.44, 12,780 exon-trimmed alleles) passed exhaustive $4^{11}$ count checks, replayed all 2,155,260 native decisions and 822,034,026 consumed positions, and produced byte-identical outputs across all 180 files over 36 runs (\texttt{NA12812}, \texttt{HG00096}, \texttt{NA06984}). These earlier providers did not use SLT or landmark coding. Every prebuilt provider saved 384.5--389.2 MiB peak RAM (1,996--2,417 vs. 2,382--2,803 MiB), with no consistent change in wall time (-3.4\% to +5.7\%, excluding a 2\(\times\) mid-session CPU frequency shift on \texttt{HG00096} block 1/2) because Smith--Waterman alignment dominates 55--70\% of runtime and seed lookup takes only about 6\%.
 
-\clearpage\bibliographystyle{oup-abbrvnat}\bibliography{refs}\end{document}
+\twocolumn\bibliographystyle{oup-abbrvnat}\bibliography{refs}\end{document}

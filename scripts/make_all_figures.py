@@ -55,7 +55,7 @@ def make_fig1():
          [(17, 19, "#F4B6BE"), (36, 19, "#F4B6BE"), (55, 19, "#F4B6BE"), (74, 19, "#F4B6BE")],
          [(17, 13, "#E76F51"), (30, 19, "#E76F51"), (49, 19, "#E76F51"), (68, 19, "#E76F51"), (87, 6, "#E76F51")],
          "Hap 1", "Hap 2"),
-        (54, "2. Global cDBG", C_PF2, "SNPs/repeats split all N haps",
+        (54, "2. Global cDBG", C_PF2, "Variants can split shared paths",
          [(17, 15, "#FAD4B4"), (32, 10, "#F4A261"), (42, 18, "#FAD4B4"), (60, 11, "#F4A261"), (71, 22, "#FAD4B4")],
          [(17, 15, "#FAD4B4"), (32, 10, "#E07A2F"), (42, 18, "#FAD4B4"), (60, 11, "#E07A2F"), (71, 22, "#FAD4B4")],
          "Ref", "Var"),
@@ -184,7 +184,7 @@ def make_fig2():
             # Slight vertical stagger on tight adjacent bars (chr17 & chr15) so numbers never collide
             y_off = 2.0
             if g_idx in (0, 1) and b_idx == 1:
-                y_off = 5.6
+                y_off = 15.0 if g_idx == 0 else 9.0
             ax2.text(bar.get_x() + bar.get_width()/2, h + y_off, f"{h:.1f}", ha="center", va="bottom", fontsize=7.1)
 
     r17 = vals_mr[0] / vals_clmt[0]
@@ -257,7 +257,7 @@ def make_fig3():
     ax1.set_yscale("log")
     ax1.set_xlabel("5 Mbp human MHC haplotypes (N)")
     ax1.set_ylabel("Deployed size (MiB, log)")
-    ax1.set_title("A. MHC scaling (N=10..460, 2.24 Gbp)", loc="left")
+    ax1.set_title("A. Projected MHC (N=10..460, 2.24 Gbp)", loc="left")
     ax1.set_ylim(9, 110000)
     ax1.legend(frameon=False, loc="upper left", ncol=2, fontsize=7.6, columnspacing=0.6, handletextpad=0.35)
     ax1.grid(True, which="major", alpha=0.25)
@@ -289,21 +289,21 @@ def make_fig3():
     x = np.arange(len(cats))
     bw = 0.20
     ax2.bar(x - 1.5*bw, pisc_flat, bw, color=C_PISC, label="cDBG + flat (piscem)")
-    ax2.bar(x - 0.5*bw, cdbg_clade, bw, color=C_PF2, label="SSHash + CladeRuns")
+    ax2.bar(x - 0.5*bw, cdbg_clade, bw, color=C_PF2, label="SSHash + CladeRuns (sum)")
     ax2.bar(x + 0.5*bw, clmt_flat, bw, color=C_FLAT, label="CompacTile-flat")
     ax2.bar(x + 1.5*bw, clmt_clade, bw, color=C_CLADE, label="CompacTile")
     for xi, (cc, cl) in enumerate(zip(cdbg_clade, clmt_clade)):
-        ax2.text(xi + 1.55*bw, cl * 1.18, f"{cl:.1f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=C_CLADE)
+        ax2.text(xi + 1.76*bw, cl * 1.18, f"{cl:.1f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=C_CLADE, bbox=dict(facecolor="white", edgecolor="none", pad=0.3))
         if cc >= 1000:
             ax2.text(xi - 0.25*bw, cc * 1.24, f"{cc:,.0f}", ha="left", va="bottom", fontsize=8.0, fontweight="bold", color="#8C3B00")
         else:
-            ax2.text(xi - 0.5*bw, cc * 1.24, f"{cc:.0f}" if cc >= 100 else f"{cc:.1f}", ha="center", va="bottom", fontsize=7.5, color="#8C3B00")
+            ax2.text(xi - 0.9*bw, cc * 1.18, f"{cc:.0f}" if cc >= 100 else f"{cc:.1f}", ha="left", va="bottom", fontsize=7.5, color="#8C3B00", bbox=dict(facecolor="white", edgecolor="none", pad=0.35))
     ax2.set_yscale("log")
     ax2.set_ylim(4, 26000)
     ax2.set_xticks(x)
     ax2.set_xticklabels(cats)
     ax2.set_ylabel("Total index size (MiB, log)")
-    ax2.set_title("B. 2×2 ablation: {cDBG, SLT} × {Flat, CladeRuns}", loc="left", fontsize=10.2)
+    ax2.set_title("B. Partition and origin storage", loc="left", fontsize=10.2)
     ax2.legend(frameon=False, loc="upper left", fontsize=8.0)
     ax2.grid(axis="y", alpha=0.25)
 

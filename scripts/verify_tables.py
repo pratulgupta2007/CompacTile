@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
-"""Exhaustive verification script for CompacTile (CladeIndexV2, ISMB/ECCB 2027).
-Asserts all headline numbers across Main Tables 1-3, Figures 2-4, and Supplementary
-Tables S1-S9 directly from frozen bare-metal benchmark receipts in results/*.json
-(including results/final_fair_2500mhz_suite.json), plus Markdown table-cell spot checks,
-pure OUP PDF compliance (<= 9 pp, >= 7.0 pt, zero margin overflow), abstract word count
-(<= 250), and 100% bibliography coverage across both CompacTile.tex and Supplement.tex."""
+"""Check archived numbers, selected source text, citations and PDF layout.
+Run with assertions enabled. These tests cannot remeasure historical timings."""
 from pathlib import Path
+import csv
 import json
 import re
 import statistics as st
@@ -20,6 +17,8 @@ def lj(name: str):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Verification requires Python assertions (unset PYTHONOPTIMIZE).")
     j1 = lj("clmt_job1_results.json")
     mhc = lj("mhc_5mbp_scaling.json")
     maf = lj("maf_control.json")
@@ -169,7 +168,7 @@ def main():
     assert abs(p2_rss["MHC460_k31_clade_pak"]["peak_hwm_mib"] - 68.32) < 0.2
     assert abs(p2_rss["MHC460_k15_pf2"]["peak_hwm_mib"] - 8551.48) < 1.0
     assert abs(p2_rss["HLA_k15_vlbt_s16"]["peak_hwm_mib"] - 10.89) < 0.2
-    print(f"[PASS] 4. All 6 panels x 7-arm 64-bit Locate parity (chr21 {sp_mv_s:.2f}x/{sp_mv_u:.2f}x Move-r, {sp_vl_s:.2f}x/{sp_vl_u:.2f}x VLBT) & standalone 50k VmHWM RSS verified.")
+    print(f"[PASS] 4. All 6 panels, participating arms, 64-bit Locate parity (chr21 {sp_mv_s:.2f}x/{sp_mv_u:.2f}x Move-r, {sp_vl_s:.2f}x/{sp_vl_u:.2f}x VLBT) & standalone 50k VmHWM RSS verified.")
 
     # 5. 2x2 isolation & Layer-3 internal ablations (Fig 3B, Table S2B, Table S5)
     ab = post["cdbg_claderuns_ablation"]
@@ -215,6 +214,13 @@ def main():
     # 7. Pigeonhole, k_decomp, 24/24 orientation, T1K 36-run audit, & 15-donor randomized HLA genotyping
     assert pg["HLA_3.66"]["CLMT_r23"]["t21_fn"] == 0 and abs(pg["HLA_3.66"]["CLMT_r23"]["t21_drop"] * 100 - 23.56) < 0.05
     assert pg["MHC_N50"]["CLMT_r23"]["t28_fn"] == 0 and abs(pg["MHC_N50"]["CLMT_r23"]["t28_drop"] * 100 - 51.18) < 0.05
+    for panel, timed, reads in [("HLA_3.66", "HLA_bal2k", 1000), ("MHC_N50", "MHC_N50", 500)]:
+        audit = pg[panel]["CLMT_r23"]
+        assert audit["reads"] == reads
+        for theta in (21, 28):
+            assert audit[f"t{theta}_fn"] == 0
+            run = p1["pigeonhole_timed"][timed][f"theta_{theta}"]
+            assert int(run["verified"]["reads"]) == 2000
     assert abs(p1["pigeonhole_timed"]["HLA_bal2k"]["theta_21"]["speedup_pf2_over_clmt"] - 5.75) < 0.05
     for grp in ("hla", "mhc", "chr19_pooled"):
         for r in kd[grp]:
@@ -247,73 +253,113 @@ def main():
     print(f"[PASS] 7. Pigeonhole, k_decomp, 24/24 orientation, T1K 36-run audit, & 15-donor HLA genotyping ({sp_w15:.2f}x k=15, {sp_w31:.2f}x k=31, 83/90) verified.")
 
     # 8. Manuscript, Supplement, Bibliography (Main + Supp) & Pure OUP PDF compliance
-    ms_text = (PAPER / "MANUSCRIPT.md").read_text(encoding="utf8")
-    sp_text = (PAPER / "SUPPLEMENT.md").read_text(encoding="utf8")
+    def plain(tex: str) -> str:
+        """Undo the LaTeX markup that numeric spot checks would otherwise trip on."""
+        for a, b in ((r"\(\times\)", "\u00d7"), (r"$\times$", "\u00d7"), (r"\times", "\u00d7"),
+                     (r"\allowbreak{}", ""), (r"\%", "%"), (r"\_", "_"), ("{,}", ","), ("--", "\u2013")):
+            tex = tex.replace(a, b)
+        return tex
+
+    ms_raw = (PAPER / "oup" / "CompacTile.tex").read_text(encoding="utf8")
+    sp_raw = (PAPER / "oup" / "Supplement.tex").read_text(encoding="utf8")
+    ms_text, sp_text = plain(ms_raw), plain(sp_raw)
+    # The encoder comparison and directed graph decomposition used different panels.
+    assert post["cdbg_claderuns_ablation"]["MHC_N460_k15"]["occs"] == 522508131
+    assert ff["part0_builds"]["MHC_N460_k15"]["origins"] == 47318916
+    u = post["cdbg_claderuns_ablation"]["MHC_N460_k15"]
+    t = b0["MHC_N460_k15"]
+    assert (u["N"], u["k"], u["W_anc"]) == (t["N"], t["k"], t["W_anc"]) == (460, 15, 4096)
+    for size, count in [(u["l3_total_bytes"], u["occs"]), (t["bytes"], t["origins"])]:
+        assert f"{size:,} bytes for {count:,} origins" in sp_text
+        assert f"{size/count:.3f} bytes per origin" in sp_text
+    assert {r["seqs"] for r in kd["mhc"]} == {10, 50, 100}
+    row, = [r for r in kd["mhc"] if r["seqs"] == 100 and r["k"] == 15]
+    share = row["solo_u_occs_est"] / row["pooled_u_occs"]
+    assert f"{share:.1%} on MHC $N=100$" in sp_text
+    assert "85.8%" not in ms_text and "unprojected" not in ms_text
+    assert "We did not measure this ratio on MHC $N=460$" in sp_text
+    with (REPO / "data/chr21_panel.csv").open(newline="") as stream:
+        *panel, holdout = list(csv.DictReader(stream))
+    assert holdout["source"] == "NA18906.1#JAHEOO020000080.1"
+    assert len(panel) == 100 and all(int(r["gap_joins"]) > 0 for r in panel)
+    assert all(int(r["native_end_exclusive"]) - int(r["native_start"]) ==
+               sum(int(r[k]) for k in ("retained_bp", "removed_non_acgt", "skipped_bp"))
+               for r in panel + [holdout])
+    for key, expected in (("retained_bp", 3442309338), ("gap_joins", 458187),
+                          ("skipped_bp", 338384961), ("removed_non_acgt", 1),
+                          ("windows_crossing_gaps", 13604867)):
+        assert sum(int(r[key]) for r in panel) == expected, key
+    with (REPO / "data/chr21_crossings.csv").open(newline="") as stream:
+        crossings = list(csv.DictReader(stream))
+    assert len(crossings) == 258
+    for width, expected, total in ((31, 225, 50000), (150, 33, 2000)):
+        rows = [r for r in crossings if int(r["width"]) == width]
+        assert len(rows) == len({r["sample_index"] for r in rows}) == expected
+        assert all(0 <= int(r["sample_index"]) < total and
+                   0 < int(r["first_join"]) - int(r["start_in_concatenation"]) < width
+                   for r in rows)
+        assert f"{expected} of {total:,}" in sp_text
+    assert "0.395%" in sp_text and "458,187" in ms_text
+    print("[PASS] MHC panel attribution, origin counts and chr21 gap/window totals.")
     forbidden = (
         "__", "Sequential-Branch-Study", "/mnt/c/", "TODO", "TBD", "Postman", "Claude Opus",
         "LOCATE_VERIFY=PASS", "ELEMENTWISE_VERIFY=PASS", "CDBG_CLADERUNS_VERIFY=PASS",
         "clade_production_postman.json", "post_chr21_ablations.json", "inline_flanks_w4",
-        "ASCII FFI", "ASCII-FFI", "VLB/`sr-index`",
+        "ASCII FFI", "ASCII-FFI", "\u2014",
     )
-    for label, txt in (("MANUSCRIPT.md", ms_text), ("SUPPLEMENT.md", sp_text)):
+    for label, txt in (("CompacTile.tex", ms_raw), ("Supplement.tex", sp_raw)):
         for bad in forbidden:
             assert bad not in txt, f"Forbidden/stale token {bad!r} in {label}"
-        bare_tildes = re.findall(r"(?<![~\\$`])~(?![~$`])", txt)
-        assert not bare_tildes, f"Bare tilde in {label}"
-        backtick_nums = re.findall(r"`\d+(?:\.\d+)?\s*(?:MiB|GiB|KiB|s|ms|ns|Gbp|Mbp)`", txt)
-        assert not backtick_nums, f"Backticked plain measurement {backtick_nums[:3]} in {label}"
-
-    prose_em = sum(ln.count("—") for ln in ms_text.splitlines() if not ln.startswith("|"))
-    assert prose_em <= 6, f"Too many prose em-dashes in MANUSCRIPT.md: {prose_em}"
+        prose_em = [ln for ln in txt.splitlines() if "---" in ln and "&" not in ln]
+        assert not prose_em, f"Em-dash (---) in {label} prose: {prose_em[0][:60]!r}"
 
     for tok in (
         "39.96 MiB", "44.59 MiB", "177.62 MiB", "184.01 MiB", "112.10 MiB", "417.70 MiB",
-        "808.64 MiB", "815.71 MiB", "4.08×", "9.88×", "0.264", "0.285", "1,323.8 MiB",
-        "241.24 MiB", "63.12 MiB", "15.68 MiB", "24.50 MiB", "4.50×", "0.70×", "1.19×",
-        "2.39×", "1.66×", "3.42×", "83/90", "97.90%", "16.2%", "65.0×", "695*", "477*",
-        "6,970", "60–99.5%", "Availability and Implementation.", "2.78", "626 / 607",
+        "808.64 MiB", "815.71 MiB", "4.08\u00d7", "9.88\u00d7", "0.264", "0.285", "1,323.8 MiB",
+        "241.24 MiB", "63.12 MiB", "15.68 MiB", "24.50 MiB", "4.50\u00d7", "0.70\u00d7", "1.19\u00d7",
+        "2.39\u00d7", "1.66\u00d7", "3.42\u00d7", "83 of 90", "97.90%", "16.2%", "65.0\u00d7", r"\textbf{695}*", "477*", r"\textbf{476}*",
+        "60\u201399.5%", "Availability and Implementation.", "2.78", "626 / 607", "89.46",
     ):
-        assert tok in ms_text, f"Missing {tok!r} in MANUSCRIPT.md"
-    for stok in ("chr15q13.3", "0.37×", "0.55×", "375.1", "895.1", "vlbt_sri_va", "11.546", "89.46", "553 / 555", "401 / 403", "417.9", "3,255,951"):
-        if stok == "89.46":
-            assert stok in ms_text, f"Missing {stok!r} in MANUSCRIPT.md"
-        else:
-            assert stok in sp_text, f"Missing {stok!r} in SUPPLEMENT.md"
+        assert tok in ms_text, f"Missing {tok!r} in CompacTile.tex"
+    for stok in ("chr15q13.3", "0.37\u00d7", "0.55\u00d7", "vlbt_sri_va", "11.546", "553 / 555",
+                 "401 / 403", "417.9", "3,255,951", "6,970"):
+        assert stok in sp_text, f"Missing {stok!r} in Supplement.tex"
     assert "7,212" not in ms_text
 
     # Abstract word count <= 250 (both body and full block)
-    m_ab_body = re.search(r"\*\*Abstract\*\*\s*(.*?)\*\*Availability", ms_text, re.S)
-    m_ab_full = re.search(r"\*\*Abstract\*\*\s*(.*?)\n## 1\.", ms_text, re.S)
-    ab_body_words = len(re.findall(r"\S+", m_ab_body.group(1)))
-    ab_full_words = len(re.findall(r"\S+", m_ab_full.group(1)))
+    m_ab_body = re.search(r"\\abstract\{(.*?)\\textbf\{Availability", ms_raw, re.S)
+    m_ab_full = re.search(r"\\abstract\{(.*?)\\keywords", ms_raw, re.S)
+    words = lambda s: len(re.findall(r"\S+", re.sub(r"\\[A-Za-z]+\*?|[{}]|\\\\", " ", plain(s))))
+    ab_body_words = words(m_ab_body.group(1))
+    ab_full_words = words(m_ab_full.group(1))
     assert ab_body_words <= 250 and ab_full_words <= 250, f"Abstract exceeds 250 words: body={ab_body_words}, full={ab_full_words}"
 
-    # 100% refs.bib coverage for CompacTile.tex AND valid subset for Supplement.tex
+    # Every citation resolves; entries cited by neither file are reported (BibTeX skips them)
     bib_keys = set(re.findall(r"@\w+\{(ref\d+),", (PAPER / "oup" / "refs.bib").read_text(encoding="utf8")))
-    tex_text = (PAPER / "oup" / "CompacTile.tex").read_text(encoding="utf8")
-    supp_tex = (PAPER / "oup" / "Supplement.tex").read_text(encoding="utf8")
-    cited_main = {k.strip() for grp in re.findall(r"\\cite(?:p|alt)\{([^}]+)\}", tex_text) for k in grp.split(",")}
-    cited_supp = {k.strip() for grp in re.findall(r"\\cite(?:p|alt)\{([^}]+)\}", supp_tex) for k in grp.split(",")}
-    assert bib_keys == cited_main, f"Uncited/missing main bib keys: {bib_keys ^ cited_main}"
+    tex_text, supp_tex = ms_raw, sp_raw
+    cite_re = r"\\cite(?:p|t|alp|alt)\{([^}]+)\}"
+    cited_main = {k.strip() for grp in re.findall(cite_re, tex_text) for k in grp.split(",")}
+    cited_supp = {k.strip() for grp in re.findall(cite_re, supp_tex) for k in grp.split(",")}
+    assert cited_main <= bib_keys, f"Unknown main bib keys: {cited_main - bib_keys}"
     assert cited_supp <= bib_keys, f"Unknown supplement bib keys: {cited_supp - bib_keys}"
+    uncited = sorted(bib_keys - cited_main - cited_supp, key=lambda k: int(k[3:]))
+    if uncited:
+        print(f"[NOTE] refs.bib entries cited nowhere (not printed): {', '.join(uncited)}")
 
     # Pure OUP defaults & zero \resizebox on main-paper tables
-    rs_text = (PAPER / "oup" / "render_source.py").read_text(encoding="utf8")
-    assert "bibsep" not in rs_text and "bibfont" not in rs_text and "AtBeginEnvironment{thebibliography}" not in rs_text
+    assert "bibsep" not in tex_text and "bibfont" not in tex_text and "AtBeginEnvironment{thebibliography}" not in tex_text
     assert "\\resizebox" not in tex_text, "Main CompacTile.tex must not use \\resizebox on tables"
 
     # PDF compliance on BOTH CompacTile.pdf and Supplement.pdf
-    try:
-        import pymupdf
-    except ImportError:
-        print(
-            f"[PASS] 8. Manuscript/Supplement/BibTeX compliance verified: abstract={ab_body_words}/{ab_full_words} words (<=250), "
-            f"citations={len(cited_main)}/{len(bib_keys)}, pure OUP defaults (install pymupdf for PDF geometry audit)."
-        )
-        print("\nALL 8 VERIFICATION SUITES PASSED 100%.")
-        return
+    import pymupdf
     d_main = pymupdf.open(PAPER / "oup" / "CompacTile.pdf")
     d_supp = pymupdf.open(PAPER / "oup" / "Supplement.pdf")
+    abstract_pdf = d_main[0].get_text()
+    supplement_pdf = " ".join(pg.get_text() for pg in d_supp)
+    for token in ("44.6", "1,323.8", "concatenations", "4.1", "9.9"):
+        assert token in abstract_pdf, f"Stale main PDF, missing {token}"
+    for token in ("458,187", "13,604,867", "3,442,306,338", "85.8%", "28,533", "1,323.84"):
+        assert token in supplement_pdf, f"Stale supplement PDF, missing {token}"
     assert len(d_main) <= 9, f"Main PDF exceeds 9 pages: {len(d_main)}"
     min_word_pt = 999.0
     max_x1_main = 0.0
@@ -343,11 +389,11 @@ def main():
         assert not re.findall(r"\(\?\)|\[\?\]|\?\?", txt), f"Undefined citation in {lbl}"
 
     print(
-        f"[PASS] 8. Submission compliance verified: main={len(d_main)} pp (<=9), supp={len(d_supp)} pp, "
+        f"[PASS] 8. Submission checks passed: main={len(d_main)} pp (<=9), supp={len(d_supp)} pp, "
         f"abstract={ab_body_words}/{ab_full_words} words (<=250), min_font={min_word_pt:.2f}pt (>=7.0), "
         f"max_x1_main={max_x1_main:.1f}pt, max_x1_supp={max_x1_supp:.1f}pt, citations={len(cited_main)}/{len(bib_keys)}, pure OUP defaults."
     )
-    print("\nALL 8 VERIFICATION SUITES PASSED 100%.")
+    print("\nALL 8 VERIFICATION SUITES PASSED.")
 
 
 if __name__ == "__main__":

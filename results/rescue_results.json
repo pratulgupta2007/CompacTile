@@ -1,0 +1,2929 @@
+{
+  "stage1": {
+    "bugfix_test_out": "TEST1_SAT_INS l3_stream_bytes=296 total_bytes=15192\nTEST1_PASS hits=800\nTEST2A_BADM_PASS drss_mib=0\nTEST2B_BADCSG_PASS real_ncsg=2 tested_offsets=1 drss_mib=0\nTEST3_ORACLE_DET_PASS\nALL_BUGFIX_TESTS_PASSED",
+    "chr19_patched_build": "{\"k_min\":31,\"window\":13,\"slt_r\":23,\"W_anc\":4096,\"n_runs\":442,\"n_tiles\":3632953,\"M\":43648,\"anc_tab_entries\":12833073,\"light_slots\":16399276,\"csg_groups\":398850,\"csg_members\":2654046,\"heavy_keys\":5839345,\"build_ms\":421800.937,\"load_ms\":0.000,\"disk_bytes\":578913777,\"payload_bytes\":682704876,\"l1_bytes\":93882272,\"l2_light_bytes\":121300264,\"l2_heavy_bytes\":260018692,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":149405608,\"l3_bpo\":2.7529,\"cov_pct\":99.471,\"total_occ\":603012888,\"m0_occ\":1249318,\"m1_run_occ\":586434179,\"m1_fb_occ\":1941774,\"m2_occ\":13387617,\"m2_slices\":18279}",
+    "chr19_patched_bld_rss_mib": 7879.03,
+    "chr19_patched_disk_bytes": 578913777,
+    "chr19_patched_disk_mib": 552.095,
+    "chr19_patched_query": "{\"load_ms\":3402.813,\"disk_bytes\":578913777,\"payload_bytes\":682704876,\"l1_bytes\":93882272,\"l2_light_bytes\":121300264,\"l2_heavy_bytes\":260018692,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":149405608,\"total_occ\":603012888,\"n_pos\":1000000,\"pos_sum\":113501581056,\"count_ns\":835.727,\"n_abs\":1000000,\"abs_sum\":0,\"abs_ns\":153.961,\"n_loc\":50000,\"loc_hits\":5632951267,\"locu_us_q\":1236.8670,\"locs_us_q\":3911.0774,\"locu_ns_occ\":10.9789,\"locs_ns_occ\":34.7161}",
+    "chr19_patched_qry_rss_mib": 839.36,
+    "hla_k31_disk_bytes": 4275410,
+    "hla_k15_disk_bytes": 5085315,
+    "chr19_patched_standalone_rss_mib": 839.41
+  },
+  "stage1_done": true,
+  "stage2_mover_fast": {
+    "HLA_mm": {
+      "tasks": {
+        "locate_raw": {
+          "task": "locate_raw",
+          "median_s": 12.274016,
+          "ns_per_q": 122740.16,
+          "ns_per_occ": 49.085,
+          "hits": 250056192
+        },
+        "locate_unsorted": {
+          "task": "locate_unsorted",
+          "median_s": 16.133376,
+          "ns_per_q": 161333.76,
+          "ns_per_occ": 64.519,
+          "hits": 250056192
+        },
+        "locate_sorted": {
+          "task": "locate_sorted",
+          "median_s": 21.144107,
+          "ns_per_q": 211441.07,
+          "ns_per_occ": 84.5574,
+          "hits": 250056192
+        },
+        "count": {
+          "task": "count",
+          "median_s": 3.221204,
+          "ns_per_q": 3221.2,
+          "ns_per_occ": 1.2898,
+          "hits": 2497405933
+        },
+        "absent": {
+          "task": "absent",
+          "median_s": 1.768129,
+          "ns_per_q": 1768.13,
+          "ns_per_occ": 0.0,
+          "hits": 0
+        }
+      },
+      "load_s": 0.003101,
+      "load_rss_mib": 242.16,
+      "page_shift": 12,
+      "page_kib": 132.8,
+      "queries": 100000,
+      "total_hits": 250056192,
+      "hit_digest": "4c6163d71338e0f3",
+      "qry_rss_mib": 468.1
+    },
+    "HLA_mr": {
+      "tasks": {
+        "locate_raw": {
+          "task": "locate_raw",
+          "median_s": 1.171069,
+          "ns_per_q": 11710.69,
+          "ns_per_occ": 4.6832,
+          "hits": 250056192
+        },
+        "locate_unsorted": {
+          "task": "locate_unsorted",
+          "median_s": 3.811448,
+          "ns_per_q": 38114.48,
+          "ns_per_occ": 15.2424,
+          "hits": 250056192
+        },
+        "locate_sorted": {
+          "task": "locate_sorted",
+          "median_s": 8.70592,
+          "ns_per_q": 87059.2,
+          "ns_per_occ": 34.8159,
+          "hits": 250056192
+        },
+        "count": {
+          "task": "count",
+          "median_s": 2.76872,
+          "ns_per_q": 2768.72,
+          "ns_per_occ": 1.1086,
+          "hits": 2497405933
+        },
+        "absent": {
+          "task": "absent",
+          "median_s": 1.469649,
+          "ns_per_q": 1469.65,
+          "ns_per_occ": 0.0,
+          "hits": 0
+        }
+      },
+      "load_s": 0.037174,
+      "load_rss_mib": 256.355,
+      "page_shift": 12,
+      "page_kib": 132.8,
+      "queries": 100000,
+      "total_hits": 250056192,
+      "hit_digest": "4c6163d71338e0f3",
+      "qry_rss_mib": 482.22
+    },
+    "chr21_mm": {
+      "tasks": {
+        "locate_raw": {
+          "task": "locate_raw",
+          "median_s": 8.211374,
+          "ns_per_q": 821137.41,
+          "ns_per_occ": 62.0788,
+          "hits": 132273498
+        },
+        "locate_unsorted": {
+          "task": "locate_unsorted",
+          "median_s": 8.503133,
+          "ns_per_q": 850313.27,
+          "ns_per_occ": 64.2845,
+          "hits": 132273498
+        },
+        "locate_sorted": {
+          "task": "locate_sorted",
+          "median_s": 11.862514,
+          "ns_per_q": 1186251.36,
+          "ns_per_occ": 89.6817,
+          "hits": 132273498
+        }
+      },
+      "load_s": 6.160876,
+      "load_rss_mib": 753.828,
+      "page_shift": 19,
+      "page_kib": 136.9,
+      "queries": 10000,
+      "total_hits": 132273498,
+      "hit_digest": "9ebae8df72e47dc",
+      "qry_rss_mib": 840.29
+    },
+    "chr21_mr": {
+      "tasks": {
+        "locate_raw": {
+          "task": "locate_raw",
+          "median_s": 0.55835,
+          "ns_per_q": 55835.01,
+          "ns_per_occ": 4.2212,
+          "hits": 132273498
+        },
+        "locate_unsorted": {
+          "task": "locate_unsorted",
+          "median_s": 0.804158,
+          "ns_per_q": 80415.77,
+          "ns_per_occ": 6.0795,
+          "hits": 132273498
+        },
+        "locate_sorted": {
+          "task": "locate_sorted",
+          "median_s": 3.934036,
+          "ns_per_q": 393403.61,
+          "ns_per_occ": 29.7417,
+          "hits": 132273498
+        }
+      },
+      "load_s": 17.205131,
+      "load_rss_mib": 2253.371,
+      "page_shift": 19,
+      "page_kib": 136.9,
+      "queries": 10000,
+      "total_hits": 132273498,
+      "hit_digest": "9ebae8df72e47dc",
+      "qry_rss_mib": 2338.38
+    },
+    "wg10_mm": {
+      "tasks": {
+        "locate_raw": {
+          "task": "locate_raw",
+          "median_s": 6.188836,
+          "ns_per_q": 618883.57,
+          "ns_per_occ": 114.7038,
+          "hits": 53954942
+        },
+        "locate_unsorted": {
+          "task": "locate_unsorted",
+          "median_s": 6.331912,
+          "ns_per_q": 633191.22,
+          "ns_per_occ": 117.3556,
+          "hits": 53954942
+        },
+        "locate_sorted": {
+          "task": "locate_sorted",
+          "median_s": 7.656951,
+          "ns_per_q": 765695.09,
+          "ns_per_occ": 141.9138,
+          "hits": 53954942
+        }
+      },
+      "load_s": 191.331651,
+      "load_rss_mib": 30520.836,
+      "page_shift": 19,
+      "page_kib": 224.1,
+      "queries": 10000,
+      "total_hits": 53954942,
+      "hit_digest": "9418aeb63021eabe",
+      "qry_rss_mib": 30624.23
+    },
+    "chr19_mr": {
+      "tasks": {
+        "locate_raw": {
+          "task": "locate_raw",
+          "median_s": 21.612178,
+          "ns_per_q": 432243.56,
+          "ns_per_occ": 3.8367,
+          "hits": 5632951267
+        },
+        "locate_unsorted": {
+          "task": "locate_unsorted",
+          "median_s": 30.133328,
+          "ns_per_q": 602666.56,
+          "ns_per_occ": 5.3495,
+          "hits": 5632951267
+        },
+        "locate_sorted": {
+          "task": "locate_sorted",
+          "median_s": 162.92491,
+          "ns_per_q": 3258498.2,
+          "ns_per_occ": 28.9235,
+          "hits": 5632951267
+        }
+      },
+      "load_s": 3.933813,
+      "load_rss_mib": 3119.504,
+      "page_shift": 19,
+      "page_kib": 201.8,
+      "queries": 50000,
+      "total_hits": 0,
+      "hit_digest": "cbf29ce484222325",
+      "qry_rss_mib": 3341.34
+    },
+    "chr19_mm": {
+      "tasks": {
+        "locate_raw": {
+          "task": "locate_raw",
+          "median_s": 427.366888,
+          "ns_per_q": 8547337.77,
+          "ns_per_occ": 75.8691,
+          "hits": 5632951267
+        },
+        "locate_unsorted": {
+          "task": "locate_unsorted",
+          "median_s": 438.383236,
+          "ns_per_q": 8767664.72,
+          "ns_per_occ": 77.8248,
+          "hits": 5632951267
+        },
+        "locate_sorted": {
+          "task": "locate_sorted",
+          "median_s": 573.336944,
+          "ns_per_q": 11466738.89,
+          "ns_per_occ": 101.7827,
+          "hits": 5632951267
+        }
+      },
+      "load_s": 0.179341,
+      "load_rss_mib": 939.848,
+      "page_shift": 19,
+      "page_kib": 201.8,
+      "queries": 50000,
+      "total_hits": 0,
+      "hit_digest": "cbf29ce484222325",
+      "qry_rss_mib": 1162.91
+    }
+  },
+  "stage2_done": true,
+  "stage3_stratified_chr19": {
+    "s1_rare_1_50": {
+      "ct_raw": "{\"load_ms\":3410.535,\"disk_bytes\":578913777,\"payload_bytes\":682704876,\"l1_bytes\":93882272,\"l2_light_bytes\":121300264,\"l2_heavy_bytes\":260018692,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":149405608,\"total_occ\":603012888,\"n_pos\":3451,\"pos_sum\":74825,\"count_ns\":455.917,\"n_abs\":0,\"abs_sum\":0,\"abs_ns\":0.000,\"n_loc\":3451,\"loc_hits\":74825,\"locu_us_q\":1.0461,\"locs_us_q\":1.5814,\"locu_ns_occ\":48.2467,\"locs_ns_occ\":72.9335}",
+      "mm": {
+        "tasks": {
+          "locate_raw": {
+            "task": "locate_raw",
+            "median_s": 0.033122,
+            "ns_per_q": 9597.86,
+            "ns_per_occ": 442.6624,
+            "hits": 74825
+          },
+          "locate_unsorted": {
+            "task": "locate_unsorted",
+            "median_s": 0.033299,
+            "ns_per_q": 9649.01,
+            "ns_per_occ": 445.0213,
+            "hits": 74825
+          },
+          "locate_sorted": {
+            "task": "locate_sorted",
+            "median_s": 0.035556,
+            "ns_per_q": 10303.18,
+            "ns_per_occ": 475.1923,
+            "hits": 74825
+          },
+          "count": {
+            "task": "count",
+            "median_s": 0.022496,
+            "ns_per_q": 6518.8,
+            "ns_per_occ": 300.6531,
+            "hits": 74825
+          }
+        },
+        "load_s": 0.179689,
+        "load_rss_mib": 935.16,
+        "page_shift": 19,
+        "page_kib": 201.8,
+        "queries": 3451,
+        "total_hits": 74825,
+        "hit_digest": "f5a49e389c79db54"
+      },
+      "mr": {
+        "tasks": {
+          "locate_raw": {
+            "task": "locate_raw",
+            "median_s": 0.025077,
+            "ns_per_q": 7266.61,
+            "ns_per_occ": 335.1428,
+            "hits": 74825
+          },
+          "locate_unsorted": {
+            "task": "locate_unsorted",
+            "median_s": 0.025402,
+            "ns_per_q": 7360.79,
+            "ns_per_occ": 339.4865,
+            "hits": 74825
+          },
+          "locate_sorted": {
+            "task": "locate_sorted",
+            "median_s": 0.027534,
+            "ns_per_q": 7978.45,
+            "ns_per_occ": 367.9736,
+            "hits": 74825
+          },
+          "count": {
+            "task": "count",
+            "median_s": 0.020571,
+            "ns_per_q": 5960.95,
+            "ns_per_occ": 274.9245,
+            "hits": 74825
+          }
+        },
+        "load_s": 3.930132,
+        "load_rss_mib": 3114.152,
+        "page_shift": 19,
+        "page_kib": 201.8,
+        "queries": 3451,
+        "total_hits": 74825,
+        "hit_digest": "f5a49e389c79db54"
+      }
+    },
+    "s2_singlecopy_51_600": {
+      "ct_raw": "{\"load_ms\":3396.684,\"disk_bytes\":578913777,\"payload_bytes\":682704876,\"l1_bytes\":93882272,\"l2_light_bytes\":121300264,\"l2_heavy_bytes\":260018692,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":149405608,\"total_occ\":603012888,\"n_pos\":5000,\"pos_sum\":2121691,\"count_ns\":348.909,\"n_abs\":0,\"abs_sum\":0,\"abs_ns\":0.000,\"n_loc\":5000,\"loc_hits\":2121691,\"locu_us_q\":2.9344,\"locs_us_q\":21.8120,\"locu_ns_occ\":6.9152,\"locs_ns_occ\":51.4023}",
+      "mm": {
+        "tasks": {
+          "locate_raw": {
+            "task": "locate_raw",
+            "median_s": 0.279637,
+            "ns_per_q": 55927.37,
+            "ns_per_occ": 131.799,
+            "hits": 2121691
+          },
+          "locate_unsorted": {
+            "task": "locate_unsorted",
+            "median_s": 0.283816,
+            "ns_per_q": 56763.26,
+            "ns_per_occ": 133.7689,
+            "hits": 2121691
+          },
+          "locate_sorted": {
+            "task": "locate_sorted",
+            "median_s": 0.388338,
+            "ns_per_q": 77667.63,
+            "ns_per_occ": 183.0324,
+            "hits": 2121691
+          },
+          "count": {
+            "task": "count",
+            "median_s": 0.031896,
+            "ns_per_q": 6379.22,
+            "ns_per_occ": 15.0333,
+            "hits": 2121691
+          }
+        },
+        "load_s": 0.1803,
+        "load_rss_mib": 935.539,
+        "page_shift": 19,
+        "page_kib": 201.8,
+        "queries": 5000,
+        "total_hits": 2121691,
+        "hit_digest": "9317e0e170824cef"
+      },
+      "mr": {
+        "tasks": {
+          "locate_raw": {
+            "task": "locate_raw",
+            "median_s": 0.042399,
+            "ns_per_q": 8479.84,
+            "ns_per_occ": 19.9837,
+            "hits": 2121691
+          },
+          "locate_unsorted": {
+            "task": "locate_unsorted",
+            "median_s": 0.047876,
+            "ns_per_q": 9575.27,
+            "ns_per_occ": 22.5652,
+            "hits": 2121691
+          },
+          "locate_sorted": {
+            "task": "locate_sorted",
+            "median_s": 0.154354,
+            "ns_per_q": 30870.78,
+            "ns_per_occ": 72.7504,
+            "hits": 2121691
+          },
+          "count": {
+            "task": "count",
+            "median_s": 0.029116,
+            "ns_per_q": 5823.16,
+            "ns_per_occ": 13.7229,
+            "hits": 2121691
+          }
+        },
+        "load_s": 3.931414,
+        "load_rss_mib": 3114.465,
+        "page_shift": 19,
+        "page_kib": 201.8,
+        "queries": 5000,
+        "total_hits": 2121691,
+        "hit_digest": "9317e0e170824cef"
+      }
+    },
+    "s3_mod_601_10k": {
+      "ct_raw": "{\"load_ms\":3406.753,\"disk_bytes\":578913777,\"payload_bytes\":682704876,\"l1_bytes\":93882272,\"l2_light_bytes\":121300264,\"l2_heavy_bytes\":260018692,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":149405608,\"total_occ\":603012888,\"n_pos\":5000,\"pos_sum\":13173622,\"count_ns\":1361.177,\"n_abs\":0,\"abs_sum\":0,\"abs_ns\":0.000,\"n_loc\":5000,\"loc_hits\":13173622,\"locu_us_q\":22.5445,\"locs_us_q\":79.0716,\"locu_ns_occ\":8.5567,\"locs_ns_occ\":30.0113}",
+      "mm": {
+        "tasks": {
+          "locate_raw": {
+            "task": "locate_raw",
+            "median_s": 1.428902,
+            "ns_per_q": 285780.37,
+            "ns_per_occ": 108.4669,
+            "hits": 13173622
+          },
+          "locate_unsorted": {
+            "task": "locate_unsorted",
+            "median_s": 1.442112,
+            "ns_per_q": 288422.4,
+            "ns_per_occ": 109.4697,
+            "hits": 13173622
+          },
+          "locate_sorted": {
+            "task": "locate_sorted",
+            "median_s": 1.737603,
+            "ns_per_q": 347520.52,
+            "ns_per_occ": 131.9001,
+            "hits": 13173622
+          },
+          "count": {
+            "task": "count",
+            "median_s": 0.041714,
+            "ns_per_q": 8342.74,
+            "ns_per_occ": 3.1665,
+            "hits": 13173622
+          }
+        },
+        "load_s": 0.180333,
+        "load_rss_mib": 935.57,
+        "page_shift": 19,
+        "page_kib": 201.8,
+        "queries": 5000,
+        "total_hits": 13173622,
+        "hit_digest": "7e08d96db710bc26"
+      },
+      "mr": {
+        "tasks": {
+          "locate_raw": {
+            "task": "locate_raw",
+            "median_s": 0.096502,
+            "ns_per_q": 19300.49,
+            "ns_per_occ": 7.3254,
+            "hits": 13173622
+          },
+          "locate_unsorted": {
+            "task": "locate_unsorted",
+            "median_s": 0.124211,
+            "ns_per_q": 24842.19,
+            "ns_per_occ": 9.4288,
+            "hits": 13173622
+          },
+          "locate_sorted": {
+            "task": "locate_sorted",
+            "median_s": 0.395497,
+            "ns_per_q": 79099.43,
+            "ns_per_occ": 30.0219,
+            "hits": 13173622
+          },
+          "count": {
+            "task": "count",
+            "median_s": 0.037299,
+            "ns_per_q": 7459.72,
+            "ns_per_occ": 2.8313,
+            "hits": 13173622
+          }
+        },
+        "load_s": 3.934592,
+        "load_rss_mib": 3114.43,
+        "page_shift": 19,
+        "page_kib": 201.8,
+        "queries": 5000,
+        "total_hits": 13173622,
+        "hit_digest": "7e08d96db710bc26"
+      }
+    },
+    "s4_sat_gt10k": {
+      "ct_raw": "{\"load_ms\":3435.961,\"disk_bytes\":578913777,\"payload_bytes\":682704876,\"l1_bytes\":93882272,\"l2_light_bytes\":121300264,\"l2_heavy_bytes\":260018692,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":149405608,\"total_occ\":603012888,\"n_pos\":1000,\"pos_sum\":875956013,\"count_ns\":365.712,\"n_abs\":0,\"abs_sum\":0,\"abs_ns\":0.000,\"n_loc\":1000,\"loc_hits\":875956013,\"locu_us_q\":9546.5986,\"locs_us_q\":30230.5376,\"locu_ns_occ\":10.8985,\"locs_ns_occ\":34.5115}",
+      "mm": {
+        "tasks": {
+          "locate_raw": {
+            "task": "locate_raw",
+            "median_s": 66.378286,
+            "ns_per_q": 66378286.09,
+            "ns_per_occ": 75.7781,
+            "hits": 875956013
+          },
+          "locate_unsorted": {
+            "task": "locate_unsorted",
+            "median_s": 68.225368,
+            "ns_per_q": 68225367.53,
+            "ns_per_occ": 77.8868,
+            "hits": 875956013
+          },
+          "locate_sorted": {
+            "task": "locate_sorted",
+            "median_s": 89.074947,
+            "ns_per_q": 89074946.52,
+            "ns_per_occ": 101.6888,
+            "hits": 875956013
+          },
+          "count": {
+            "task": "count",
+            "median_s": 0.006957,
+            "ns_per_q": 6957.17,
+            "ns_per_occ": 0.0079,
+            "hits": 875956013
+          }
+        },
+        "load_s": 0.180055,
+        "load_rss_mib": 934.625,
+        "page_shift": 19,
+        "page_kib": 201.8,
+        "queries": 1000,
+        "total_hits": 875956013,
+        "hit_digest": "411c2840c578a6c9"
+      },
+      "mr": {
+        "tasks": {
+          "locate_raw": {
+            "task": "locate_raw",
+            "median_s": 3.293906,
+            "ns_per_q": 3293906.41,
+            "ns_per_occ": 3.7604,
+            "hits": 875956013
+          },
+          "locate_unsorted": {
+            "task": "locate_unsorted",
+            "median_s": 4.631256,
+            "ns_per_q": 4631255.9,
+            "ns_per_occ": 5.2871,
+            "hits": 875956013
+          },
+          "locate_sorted": {
+            "task": "locate_sorted",
+            "median_s": 25.101659,
+            "ns_per_q": 25101659.03,
+            "ns_per_occ": 28.6563,
+            "hits": 875956013
+          },
+          "count": {
+            "task": "count",
+            "median_s": 0.006225,
+            "ns_per_q": 6224.59,
+            "ns_per_occ": 0.0071,
+            "hits": 875956013
+          }
+        },
+        "load_s": 3.927661,
+        "load_rss_mib": 3113.516,
+        "page_shift": 19,
+        "page_kib": 201.8,
+        "queries": 1000,
+        "total_hits": 875956013,
+        "hit_digest": "411c2840c578a6c9"
+      }
+    }
+  },
+  "stage3_done": true,
+  "stage5_hla_15donors": {
+    "NA12812": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*02:01",
+          "HLA-A*02:01"
+        ],
+        "HLA-B": [
+          "HLA-B*44:02",
+          "HLA-B*44:02"
+        ],
+        "HLA-C": [
+          "HLA-C*05:01",
+          "HLA-C*05:01"
+        ]
+      },
+      "region": "EUR",
+      "pop": "CEU",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 2163,
+          "assigned": 2130,
+          "avg_alleles": 1566.2948,
+          "em_iters": 1000,
+          "load_s": 0.1194,
+          "vote_s": 3.0561,
+          "verify_s": 7.0189,
+          "em_s": 6.073,
+          "total_s": 16.2691,
+          "rss_mib": 175.957,
+          "proj_ops": 80043437,
+          "digest": "8a94798834f9bde8",
+          "outer_wall_s": 17.1441,
+          "proc_rss_mib": 175.96,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*02:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*05:01",
+              "HLA-C*05:01"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 2163,
+          "assigned": 2130,
+          "avg_alleles": 1564.7995,
+          "em_iters": 1000,
+          "load_s": 0.267,
+          "vote_s": 6.3218,
+          "verify_s": 5.9038,
+          "em_s": 5.9808,
+          "total_s": 18.4753,
+          "rss_mib": 179.2461,
+          "proj_ops": 168560464,
+          "digest": "d47d5eb0bff8677e",
+          "outer_wall_s": 18.5952,
+          "proc_rss_mib": 179.25,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*02:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*05:01",
+              "HLA-C*05:01"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2163,
+          "assigned": 2130,
+          "avg_alleles": 1566.2948,
+          "em_iters": 1000,
+          "io_s": 0.1029,
+          "load_s": 2.5438,
+          "vote_s": 13.7479,
+          "verify_s": 7.5761,
+          "em_s": 6.0865,
+          "total_s": 29.9561,
+          "wall_s": 30.059,
+          "rss_mib": 984.3984,
+          "proj_ops": 1116737001,
+          "pruned_pct": 0.0,
+          "digest": "8a94798834f9bde8",
+          "outer_wall_s": 30.1563,
+          "proc_rss_mib": 984.4,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*02:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*05:01",
+              "HLA-C*05:01"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 319.199,
+          "proc_rss_mib": 4564.48,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*02:1061N"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*44:248"
+            ],
+            "HLA-C": [
+              "HLA-C*05:01",
+              "HLA-C*05:01"
+            ]
+          },
+          "correct": 3,
+          "total": 6
+        }
+      }
+    },
+    "HG00096": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*01:01",
+          "HLA-A*29:02"
+        ],
+        "HLA-B": [
+          "HLA-B*08:01",
+          "HLA-B*44:03"
+        ],
+        "HLA-C": [
+          "HLA-C*07:01",
+          "HLA-C*16:01"
+        ]
+      },
+      "region": "EUR",
+      "pop": "GBR",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 2711,
+          "assigned": 2548,
+          "avg_alleles": 1015.9631,
+          "em_iters": 1000,
+          "load_s": 0.0239,
+          "vote_s": 3.3968,
+          "verify_s": 7.9631,
+          "em_s": 4.9602,
+          "total_s": 16.3459,
+          "rss_mib": 171.8281,
+          "proj_ops": 91764812,
+          "digest": "ca97afd9403209c9",
+          "outer_wall_s": 16.7114,
+          "proc_rss_mib": 171.83,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*07:01"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 2711,
+          "assigned": 2548,
+          "avg_alleles": 1013.0781,
+          "em_iters": 1000,
+          "load_s": 0.0313,
+          "vote_s": 7.4014,
+          "verify_s": 6.6401,
+          "em_s": 4.9425,
+          "total_s": 19.0173,
+          "rss_mib": 175.0586,
+          "proj_ops": 204779206,
+          "digest": "f8736e4029abdc16",
+          "outer_wall_s": 19.2022,
+          "proc_rss_mib": 175.06,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*07:01"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2711,
+          "assigned": 2548,
+          "avg_alleles": 1015.9631,
+          "em_iters": 1000,
+          "io_s": 0.105,
+          "load_s": 0.2295,
+          "vote_s": 14.7531,
+          "verify_s": 8.5566,
+          "em_s": 4.9634,
+          "total_s": 28.5049,
+          "wall_s": 28.6098,
+          "rss_mib": 984.0508,
+          "proj_ops": 1180716498,
+          "pruned_pct": 0.0,
+          "digest": "ca97afd9403209c9",
+          "outer_wall_s": 28.6313,
+          "proc_rss_mib": 984.05,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*07:01"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 409.5429,
+          "proc_rss_mib": 5306.32,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*07:01",
+              "HLA-C*16:01"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        }
+      }
+    },
+    "NA06984": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*01:01",
+          "HLA-A*03:01"
+        ],
+        "HLA-B": [
+          "HLA-B*35:03",
+          "HLA-B*57:01"
+        ],
+        "HLA-C": [
+          "HLA-C*04:01",
+          "HLA-C*06:02"
+        ]
+      },
+      "region": "EUR",
+      "pop": "CEU",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 2680,
+          "assigned": 2469,
+          "avg_alleles": 1648.5047,
+          "em_iters": 1000,
+          "load_s": 0.0237,
+          "vote_s": 2.3663,
+          "verify_s": 6.621,
+          "em_s": 7.5687,
+          "total_s": 16.5819,
+          "rss_mib": 180.832,
+          "proj_ops": 62829131,
+          "digest": "ff49cce53e6b156b",
+          "outer_wall_s": 16.7387,
+          "proc_rss_mib": 180.83,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*35:03",
+              "HLA-B*57:01"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 2680,
+          "assigned": 2494,
+          "avg_alleles": 1624.5052,
+          "em_iters": 1000,
+          "load_s": 0.0313,
+          "vote_s": 5.7667,
+          "verify_s": 8.1969,
+          "em_s": 7.5763,
+          "total_s": 21.5732,
+          "rss_mib": 183.5977,
+          "proj_ops": 146492987,
+          "digest": "9d494d371e9d7153",
+          "outer_wall_s": 21.6964,
+          "proc_rss_mib": 183.6,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*35:03",
+              "HLA-B*57:01"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2680,
+          "assigned": 2469,
+          "avg_alleles": 1648.5047,
+          "em_iters": 1000,
+          "io_s": 0.1043,
+          "load_s": 0.2287,
+          "vote_s": 9.0894,
+          "verify_s": 7.2331,
+          "em_s": 7.6054,
+          "total_s": 24.1586,
+          "wall_s": 24.2629,
+          "rss_mib": 983.6367,
+          "proj_ops": 722562443,
+          "pruned_pct": 0.0,
+          "digest": "ff49cce53e6b156b",
+          "outer_wall_s": 24.2859,
+          "proc_rss_mib": 983.64,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*35:03",
+              "HLA-B*57:01"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 282.2075,
+          "proc_rss_mib": 5039.96,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*01:218"
+            ],
+            "HLA-B": [
+              "HLA-B*35:03",
+              "HLA-B*35:208"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct": 4,
+          "total": 6
+        }
+      }
+    },
+    "HG00097": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*03:01",
+          "HLA-A*24:02"
+        ],
+        "HLA-B": [
+          "HLA-B*07:02",
+          "HLA-B*07:02"
+        ],
+        "HLA-C": [
+          "HLA-C*07:02",
+          "HLA-C*07:02"
+        ]
+      },
+      "region": "EUR",
+      "pop": "GBR",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 3034,
+          "assigned": 2995,
+          "avg_alleles": 1087.174,
+          "em_iters": 1000,
+          "load_s": 0.0238,
+          "vote_s": 4.2939,
+          "verify_s": 8.7674,
+          "em_s": 5.838,
+          "total_s": 18.9252,
+          "rss_mib": 175.707,
+          "proj_ops": 102077450,
+          "digest": "ac1ac20ac83dca3",
+          "outer_wall_s": 19.3805,
+          "proc_rss_mib": 175.71,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 3034,
+          "assigned": 2995,
+          "avg_alleles": 1086.3683,
+          "em_iters": 1000,
+          "load_s": 0.0313,
+          "vote_s": 9.8224,
+          "verify_s": 6.6083,
+          "em_s": 5.8332,
+          "total_s": 22.2978,
+          "rss_mib": 178.8008,
+          "proj_ops": 236118554,
+          "digest": "f44d89cdaef89b36",
+          "outer_wall_s": 22.4255,
+          "proc_rss_mib": 178.8,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 3034,
+          "assigned": 2995,
+          "avg_alleles": 1087.174,
+          "em_iters": 1000,
+          "io_s": 0.1046,
+          "load_s": 0.229,
+          "vote_s": 15.6616,
+          "verify_s": 9.2459,
+          "em_s": 5.8377,
+          "total_s": 30.9764,
+          "wall_s": 31.081,
+          "rss_mib": 984.8008,
+          "proj_ops": 1253552016,
+          "pruned_pct": 0.0,
+          "digest": "ac1ac20ac83dca3",
+          "outer_wall_s": 31.1057,
+          "proc_rss_mib": 984.8,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 503.8796,
+          "proc_rss_mib": 5555.33,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*03:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        }
+      }
+    },
+    "HG00099": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*01:01",
+          "HLA-A*68:01"
+        ],
+        "HLA-B": [
+          "HLA-B*08:01",
+          "HLA-B*44:02"
+        ],
+        "HLA-C": [
+          "HLA-C*07:01",
+          "HLA-C*07:04"
+        ]
+      },
+      "region": "EUR",
+      "pop": "GBR",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 3471,
+          "assigned": 3436,
+          "avg_alleles": 1232.1016,
+          "em_iters": 1000,
+          "load_s": 0.0238,
+          "vote_s": 4.3237,
+          "verify_s": 10.02,
+          "em_s": 7.3285,
+          "total_s": 21.6982,
+          "rss_mib": 181.832,
+          "proj_ops": 116229960,
+          "digest": "9abf7e87ac1e4f3e",
+          "outer_wall_s": 22.1384,
+          "proc_rss_mib": 181.83,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*68:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:01",
+              "HLA-C*07:04"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 3471,
+          "assigned": 3437,
+          "avg_alleles": 1230.7,
+          "em_iters": 1000,
+          "load_s": 0.0311,
+          "vote_s": 9.4434,
+          "verify_s": 7.9645,
+          "em_s": 7.3137,
+          "total_s": 24.7554,
+          "rss_mib": 185.1367,
+          "proj_ops": 266181314,
+          "digest": "b938b3a8bcfb8d46",
+          "outer_wall_s": 24.8823,
+          "proc_rss_mib": 185.14,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*68:01"
+            ],
+            "HLA-B": [
+              "HLA-B*44:02",
+              "HLA-B*08:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:01",
+              "HLA-C*07:04"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 3471,
+          "assigned": 3436,
+          "avg_alleles": 1232.1016,
+          "em_iters": 1000,
+          "io_s": 0.1045,
+          "load_s": 0.2294,
+          "vote_s": 18.3401,
+          "verify_s": 10.6619,
+          "em_s": 7.3266,
+          "total_s": 36.5605,
+          "wall_s": 36.665,
+          "rss_mib": 984.7734,
+          "proj_ops": 1468315377,
+          "pruned_pct": 0.0,
+          "digest": "9abf7e87ac1e4f3e",
+          "outer_wall_s": 36.6903,
+          "proc_rss_mib": 984.77,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*68:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:01",
+              "HLA-C*07:04"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 499.7312,
+          "proc_rss_mib": 5581.52,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:01",
+              "HLA-B*44:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:04",
+              "HLA-C*07:01"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        }
+      }
+    },
+    "HG00403": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*02:01",
+          "HLA-A*31:01"
+        ],
+        "HLA-B": [
+          "HLA-B*13:01",
+          "HLA-B*35:01"
+        ],
+        "HLA-C": [
+          "HLA-C*03:03",
+          "HLA-C*03:04"
+        ]
+      },
+      "region": "EAS",
+      "pop": "CHS",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 2133,
+          "assigned": 2070,
+          "avg_alleles": 1367.7614,
+          "em_iters": 1000,
+          "load_s": 0.0238,
+          "vote_s": 2.0364,
+          "verify_s": 5.7816,
+          "em_s": 5.5119,
+          "total_s": 13.3555,
+          "rss_mib": 173.0781,
+          "proj_ops": 54831751,
+          "digest": "4c3fdce74b9be043",
+          "outer_wall_s": 13.6928,
+          "proc_rss_mib": 173.08,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*33:03",
+              "HLA-A*02:1061N"
+            ],
+            "HLA-B": [
+              "HLA-B*13:01",
+              "HLA-B*35:01"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:04"
+            ]
+          },
+          "correct": 4,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 2133,
+          "assigned": 2085,
+          "avg_alleles": 1348.2388,
+          "em_iters": 1000,
+          "load_s": 0.0311,
+          "vote_s": 4.9041,
+          "verify_s": 6.4349,
+          "em_s": 5.4678,
+          "total_s": 16.8398,
+          "rss_mib": 176.0938,
+          "proj_ops": 130590883,
+          "digest": "69292dacc4d6fa21",
+          "outer_wall_s": 16.9652,
+          "proc_rss_mib": 176.09,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*33:03",
+              "HLA-A*02:1061N"
+            ],
+            "HLA-B": [
+              "HLA-B*13:01",
+              "HLA-B*35:01"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:04"
+            ]
+          },
+          "correct": 4,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2133,
+          "assigned": 2070,
+          "avg_alleles": 1367.7614,
+          "em_iters": 1000,
+          "io_s": 0.1043,
+          "load_s": 0.2278,
+          "vote_s": 8.3297,
+          "verify_s": 6.2984,
+          "em_s": 5.5903,
+          "total_s": 20.448,
+          "wall_s": 20.5523,
+          "rss_mib": 983.1719,
+          "proj_ops": 668163610,
+          "pruned_pct": 0.0,
+          "digest": "4c3fdce74b9be043",
+          "outer_wall_s": 20.5769,
+          "proc_rss_mib": 983.17,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*33:03",
+              "HLA-A*02:1061N"
+            ],
+            "HLA-B": [
+              "HLA-B*13:01",
+              "HLA-B*35:01"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:04"
+            ]
+          },
+          "correct": 4,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 278.7272,
+          "proc_rss_mib": 4678.35,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:1061N",
+              "HLA-A*31:01"
+            ],
+            "HLA-B": [
+              "HLA-B*13:01",
+              "HLA-B*35:01"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:565"
+            ]
+          },
+          "correct": 4,
+          "total": 6
+        }
+      }
+    },
+    "HG00404": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*11:01",
+          "HLA-A*24:02"
+        ],
+        "HLA-B": [
+          "HLA-B*15:12",
+          "HLA-B*27:04"
+        ],
+        "HLA-C": [
+          "HLA-C*03:03",
+          "HLA-C*03:03"
+        ]
+      },
+      "region": "EAS",
+      "pop": "CHS",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 2941,
+          "assigned": 2871,
+          "avg_alleles": 1272.0857,
+          "em_iters": 1000,
+          "load_s": 0.0237,
+          "vote_s": 2.8916,
+          "verify_s": 7.8796,
+          "em_s": 7.0536,
+          "total_s": 17.8506,
+          "rss_mib": 178.1992,
+          "proj_ops": 78781562,
+          "digest": "5afe98720c3df902",
+          "outer_wall_s": 19.6019,
+          "proc_rss_mib": 178.2,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*27:04",
+              "HLA-B*15:12"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:03"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 2941,
+          "assigned": 2885,
+          "avg_alleles": 1254.1913,
+          "em_iters": 1000,
+          "load_s": 0.0317,
+          "vote_s": 7.0291,
+          "verify_s": 8.9609,
+          "em_s": 6.9586,
+          "total_s": 22.9825,
+          "rss_mib": 181.1445,
+          "proj_ops": 183969454,
+          "digest": "bc9e32f290cae9a6",
+          "outer_wall_s": 23.1088,
+          "proc_rss_mib": 181.14,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*27:04",
+              "HLA-B*15:12"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:03"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2941,
+          "assigned": 2871,
+          "avg_alleles": 1272.0857,
+          "em_iters": 1000,
+          "io_s": 0.1044,
+          "load_s": 0.229,
+          "vote_s": 11.6074,
+          "verify_s": 8.6666,
+          "em_s": 7.0462,
+          "total_s": 27.5514,
+          "wall_s": 27.6558,
+          "rss_mib": 984.7773,
+          "proj_ops": 928202820,
+          "pruned_pct": 0.0,
+          "digest": "5afe98720c3df902",
+          "outer_wall_s": 27.6812,
+          "proc_rss_mib": 984.78,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*24:02"
+            ],
+            "HLA-B": [
+              "HLA-B*27:04",
+              "HLA-B*15:12"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:03"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 374.6097,
+          "proc_rss_mib": 5448.71,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*24:516"
+            ],
+            "HLA-B": [
+              "HLA-B*27:04",
+              "HLA-B*15:12"
+            ],
+            "HLA-C": [
+              "HLA-C*03:03",
+              "HLA-C*03:433"
+            ]
+          },
+          "correct": 4,
+          "total": 6
+        }
+      }
+    },
+    "HG00406": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*11:01",
+          "HLA-A*11:01"
+        ],
+        "HLA-B": [
+          "HLA-B*07:02",
+          "HLA-B*15:02"
+        ],
+        "HLA-C": [
+          "HLA-C*07:02",
+          "HLA-C*08:01"
+        ]
+      },
+      "region": "EAS",
+      "pop": "CHS",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 5501,
+          "assigned": 5403,
+          "avg_alleles": 1219.6348,
+          "em_iters": 1000,
+          "load_s": 0.0238,
+          "vote_s": 6.3872,
+          "verify_s": 16.314,
+          "em_s": 12.2686,
+          "total_s": 34.9968,
+          "rss_mib": 196.832,
+          "proj_ops": 170913240,
+          "digest": "220f8c45cfdfb001",
+          "outer_wall_s": 35.4873,
+          "proc_rss_mib": 196.83,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*11:01"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*15:02"
+            ],
+            "HLA-C": [
+              "HLA-C*08:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 5501,
+          "assigned": 5411,
+          "avg_alleles": 1212.4689,
+          "em_iters": 1000,
+          "load_s": 0.0312,
+          "vote_s": 14.2485,
+          "verify_s": 15.3766,
+          "em_s": 12.1759,
+          "total_s": 41.8359,
+          "rss_mib": 199.7695,
+          "proj_ops": 391859678,
+          "digest": "6a0d7fc67c1e9127",
+          "outer_wall_s": 41.965,
+          "proc_rss_mib": 199.77,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*11:01"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*15:02"
+            ],
+            "HLA-C": [
+              "HLA-C*08:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 5501,
+          "assigned": 5403,
+          "avg_alleles": 1219.6348,
+          "em_iters": 1000,
+          "io_s": 0.1054,
+          "load_s": 0.2288,
+          "vote_s": 27.7557,
+          "verify_s": 17.7332,
+          "em_s": 12.2823,
+          "total_s": 58.0036,
+          "wall_s": 58.1091,
+          "rss_mib": 984.7148,
+          "proj_ops": 2205777008,
+          "pruned_pct": 0.0,
+          "digest": "220f8c45cfdfb001",
+          "outer_wall_s": 58.1359,
+          "proc_rss_mib": 984.71,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*11:01"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*15:02"
+            ],
+            "HLA-C": [
+              "HLA-C*08:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 732.7151,
+          "proc_rss_mib": 7741.05,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*11:01",
+              "HLA-A*11:488"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*15:02"
+            ],
+            "HLA-C": [
+              "HLA-C*08:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        }
+      }
+    },
+    "HG00551": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*02:05",
+          "HLA-A*29:02"
+        ],
+        "HLA-B": [
+          "HLA-B*44:03",
+          "HLA-B*50:01"
+        ],
+        "HLA-C": [
+          "HLA-C*06:02",
+          "HLA-C*16:01"
+        ]
+      },
+      "region": "AMR",
+      "pop": "PUR",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 4021,
+          "assigned": 3896,
+          "avg_alleles": 1338.0529,
+          "em_iters": 1000,
+          "load_s": 0.0238,
+          "vote_s": 4.5734,
+          "verify_s": 11.9283,
+          "em_s": 10.2149,
+          "total_s": 26.7431,
+          "rss_mib": 187.957,
+          "proj_ops": 115735319,
+          "digest": "110385e91d232f33",
+          "outer_wall_s": 28.1194,
+          "proc_rss_mib": 187.96,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*29:02",
+              "HLA-A*02:05"
+            ],
+            "HLA-B": [
+              "HLA-B*50:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 4021,
+          "assigned": 3915,
+          "avg_alleles": 1313.9594,
+          "em_iters": 1000,
+          "load_s": 0.0314,
+          "vote_s": 10.6405,
+          "verify_s": 13.1955,
+          "em_s": 9.9099,
+          "total_s": 33.7802,
+          "rss_mib": 190.6133,
+          "proj_ops": 257644371,
+          "digest": "b2a1ee5e0c8527dd",
+          "outer_wall_s": 33.9083,
+          "proc_rss_mib": 190.61,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*29:02",
+              "HLA-A*02:05"
+            ],
+            "HLA-B": [
+              "HLA-B*50:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 4021,
+          "assigned": 3896,
+          "avg_alleles": 1338.0529,
+          "em_iters": 1000,
+          "io_s": 0.1046,
+          "load_s": 0.2287,
+          "vote_s": 18.0034,
+          "verify_s": 13.1446,
+          "em_s": 10.0848,
+          "total_s": 41.4643,
+          "wall_s": 41.569,
+          "rss_mib": 985.0781,
+          "proj_ops": 1419151373,
+          "pruned_pct": 0.0,
+          "digest": "110385e91d232f33",
+          "outer_wall_s": 41.5948,
+          "proc_rss_mib": 985.08,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*29:02",
+              "HLA-A*02:05"
+            ],
+            "HLA-B": [
+              "HLA-B*50:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 520.6017,
+          "proc_rss_mib": 6636.51,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:05",
+              "HLA-A*29:02"
+            ],
+            "HLA-B": [
+              "HLA-B*50:01",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*16:01",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        }
+      }
+    },
+    "HG00553": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*02:01",
+          "HLA-A*30:04"
+        ],
+        "HLA-B": [
+          "HLA-B*58:01",
+          "HLA-B*44:03"
+        ],
+        "HLA-C": [
+          "HLA-C*07:06",
+          "HLA-C*07:18"
+        ]
+      },
+      "region": "AMR",
+      "pop": "PUR",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 2851,
+          "assigned": 2425,
+          "avg_alleles": 1199.226,
+          "em_iters": 1000,
+          "load_s": 0.0237,
+          "vote_s": 2.9823,
+          "verify_s": 7.2296,
+          "em_s": 5.6063,
+          "total_s": 15.844,
+          "rss_mib": 173.707,
+          "proj_ops": 81759659,
+          "digest": "5a20d692c480ef17",
+          "outer_wall_s": 16.1354,
+          "proc_rss_mib": 173.71,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*30:04",
+              "HLA-A*30:02"
+            ],
+            "HLA-B": [
+              "HLA-B*44:03",
+              "HLA-B*58:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:06",
+              "HLA-C*07:1138N"
+            ]
+          },
+          "correct": 4,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 2851,
+          "assigned": 2428,
+          "avg_alleles": 1199.6355,
+          "em_iters": 1000,
+          "load_s": 0.0314,
+          "vote_s": 6.8237,
+          "verify_s": 6.6277,
+          "em_s": 5.59,
+          "total_s": 19.0748,
+          "rss_mib": 176.8711,
+          "proj_ops": 194332053,
+          "digest": "9f13fea454b190a",
+          "outer_wall_s": 19.202,
+          "proc_rss_mib": 176.87,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*30:04",
+              "HLA-A*30:02"
+            ],
+            "HLA-B": [
+              "HLA-B*44:03",
+              "HLA-B*58:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:06",
+              "HLA-C*07:1138N"
+            ]
+          },
+          "correct": 4,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2851,
+          "assigned": 2425,
+          "avg_alleles": 1199.226,
+          "em_iters": 1000,
+          "io_s": 0.1051,
+          "load_s": 0.2296,
+          "vote_s": 12.7636,
+          "verify_s": 7.9727,
+          "em_s": 5.5652,
+          "total_s": 26.5333,
+          "wall_s": 26.6384,
+          "rss_mib": 984.5781,
+          "proj_ops": 1027110180,
+          "pruned_pct": 0.0,
+          "digest": "5a20d692c480ef17",
+          "outer_wall_s": 26.6632,
+          "proc_rss_mib": 984.58,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*30:04",
+              "HLA-A*30:02"
+            ],
+            "HLA-B": [
+              "HLA-B*44:03",
+              "HLA-B*58:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:06",
+              "HLA-C*07:1138N"
+            ]
+          },
+          "correct": 4,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 431.6831,
+          "proc_rss_mib": 5231.46,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*02:01",
+              "HLA-A*30:04"
+            ],
+            "HLA-B": [
+              "HLA-B*44:519",
+              "HLA-B*58:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:01",
+              "HLA-C*07:1214"
+            ]
+          },
+          "correct": 3,
+          "total": 6
+        }
+      }
+    },
+    "HG01583": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*01:01",
+          "HLA-A*33:03"
+        ],
+        "HLA-B": [
+          "HLA-B*37:01",
+          "HLA-B*40:06"
+        ],
+        "HLA-C": [
+          "HLA-C*06:02",
+          "HLA-C*15:02"
+        ]
+      },
+      "region": "SAS",
+      "pop": "PJL",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 2670,
+          "assigned": 2604,
+          "avg_alleles": 1070.8418,
+          "em_iters": 1000,
+          "load_s": 0.0239,
+          "vote_s": 3.9332,
+          "verify_s": 8.369,
+          "em_s": 5.2955,
+          "total_s": 17.6236,
+          "rss_mib": 173.0781,
+          "proj_ops": 96892182,
+          "digest": "4945d73fb388884f",
+          "outer_wall_s": 18.8136,
+          "proc_rss_mib": 173.08,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*37:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*06:02",
+              "HLA-C*15:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 2670,
+          "assigned": 2605,
+          "avg_alleles": 1067.5804,
+          "em_iters": 1000,
+          "load_s": 0.0315,
+          "vote_s": 8.4991,
+          "verify_s": 6.6103,
+          "em_s": 5.2855,
+          "total_s": 20.4285,
+          "rss_mib": 176.2812,
+          "proj_ops": 212252439,
+          "digest": "753b49abe9c3e7d",
+          "outer_wall_s": 20.5528,
+          "proc_rss_mib": 176.28,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*37:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*06:02",
+              "HLA-C*15:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2670,
+          "assigned": 2604,
+          "avg_alleles": 1070.8418,
+          "em_iters": 1000,
+          "io_s": 0.104,
+          "load_s": 0.2292,
+          "vote_s": 16.6112,
+          "verify_s": 9.139,
+          "em_s": 5.2979,
+          "total_s": 31.2794,
+          "wall_s": 31.3834,
+          "rss_mib": 984.7227,
+          "proj_ops": 1322825979,
+          "pruned_pct": 0.0,
+          "digest": "4945d73fb388884f",
+          "outer_wall_s": 31.4052,
+          "proc_rss_mib": 984.72,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*37:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*06:02",
+              "HLA-C*15:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 429.9301,
+          "proc_rss_mib": 5329.82,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*33:03",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*40:06",
+              "HLA-B*37:01"
+            ],
+            "HLA-C": [
+              "HLA-C*15:02",
+              "HLA-C*06:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        }
+      }
+    },
+    "HG01586": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*01:01",
+          "HLA-A*01:01"
+        ],
+        "HLA-B": [
+          "HLA-B*07:02",
+          "HLA-B*08:01"
+        ],
+        "HLA-C": [
+          "HLA-C*07:02",
+          "HLA-C*07:02"
+        ]
+      },
+      "region": "SAS",
+      "pop": "PJL",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 2379,
+          "assigned": 2343,
+          "avg_alleles": 1080.9513,
+          "em_iters": 1000,
+          "load_s": 0.0238,
+          "vote_s": 3.4331,
+          "verify_s": 7.1113,
+          "em_s": 4.4957,
+          "total_s": 15.0659,
+          "rss_mib": 171.332,
+          "proj_ops": 83841389,
+          "digest": "efced55c10cdeb8a",
+          "outer_wall_s": 15.3204,
+          "proc_rss_mib": 171.33,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:79",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 2379,
+          "assigned": 2343,
+          "avg_alleles": 1080.6859,
+          "em_iters": 1000,
+          "load_s": 0.0314,
+          "vote_s": 7.522,
+          "verify_s": 5.2881,
+          "em_s": 4.4917,
+          "total_s": 17.3353,
+          "rss_mib": 174.5859,
+          "proj_ops": 189376867,
+          "digest": "57af6dad0342b51e",
+          "outer_wall_s": 17.4619,
+          "proc_rss_mib": 174.59,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:79",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 2379,
+          "assigned": 2343,
+          "avg_alleles": 1080.9513,
+          "em_iters": 1000,
+          "io_s": 0.1044,
+          "load_s": 0.2277,
+          "vote_s": 13.5112,
+          "verify_s": 7.5604,
+          "em_s": 4.4926,
+          "total_s": 25.7939,
+          "wall_s": 25.8983,
+          "rss_mib": 983.4805,
+          "proj_ops": 1077877339,
+          "pruned_pct": 0.0,
+          "digest": "efced55c10cdeb8a",
+          "outer_wall_s": 25.9227,
+          "proc_rss_mib": 983.48,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*01:01"
+            ],
+            "HLA-B": [
+              "HLA-B*08:79",
+              "HLA-B*07:02"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 371.5599,
+          "proc_rss_mib": 4922.34,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*01:01",
+              "HLA-A*01:420N"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*08:01"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        }
+      }
+    },
+    "HG01879": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*23:01",
+          "HLA-A*68:02"
+        ],
+        "HLA-B": [
+          "HLA-B*13:02",
+          "HLA-B*42:01"
+        ],
+        "HLA-C": [
+          "HLA-C*08:04",
+          "HLA-C*17:01"
+        ]
+      },
+      "region": "AFR",
+      "pop": "ACB",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 5655,
+          "assigned": 5554,
+          "avg_alleles": 958.9219,
+          "em_iters": 1000,
+          "load_s": 0.0238,
+          "vote_s": 6.7756,
+          "verify_s": 17.1822,
+          "em_s": 10.1409,
+          "total_s": 34.1258,
+          "rss_mib": 189.1953,
+          "proj_ops": 179849657,
+          "digest": "d600a7f0f9c5be76",
+          "outer_wall_s": 34.8802,
+          "proc_rss_mib": 189.32,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*68:02"
+            ],
+            "HLA-B": [
+              "HLA-B*13:02",
+              "HLA-B*42:01"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*08:04"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 5655,
+          "assigned": 5565,
+          "avg_alleles": 954.6483,
+          "em_iters": 1000,
+          "load_s": 0.0315,
+          "vote_s": 15.3783,
+          "verify_s": 15.8856,
+          "em_s": 10.0585,
+          "total_s": 41.3575,
+          "rss_mib": 192.3281,
+          "proj_ops": 408443745,
+          "digest": "465b6ac206c66cf5",
+          "outer_wall_s": 41.4864,
+          "proc_rss_mib": 192.33,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*68:02"
+            ],
+            "HLA-B": [
+              "HLA-B*13:02",
+              "HLA-B*42:01"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*08:04"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 5655,
+          "assigned": 5554,
+          "avg_alleles": 958.9219,
+          "em_iters": 1000,
+          "io_s": 0.106,
+          "load_s": 0.2289,
+          "vote_s": 28.8262,
+          "verify_s": 18.8119,
+          "em_s": 10.1142,
+          "total_s": 57.9849,
+          "wall_s": 58.0908,
+          "rss_mib": 984.8984,
+          "proj_ops": 2304678163,
+          "pruned_pct": 0.0,
+          "digest": "d600a7f0f9c5be76",
+          "outer_wall_s": 58.1172,
+          "proc_rss_mib": 984.9,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*68:02"
+            ],
+            "HLA-B": [
+              "HLA-B*13:02",
+              "HLA-B*42:01"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*08:04"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 792.7634,
+          "proc_rss_mib": 8275.42,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*68:02"
+            ],
+            "HLA-B": [
+              "HLA-B*42:01",
+              "HLA-B*13:02"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*08:04"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        }
+      }
+    },
+    "HG01880": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*33:03",
+          "HLA-A*68:02"
+        ],
+        "HLA-B": [
+          "HLA-B*40:06",
+          "HLA-B*42:01"
+        ],
+        "HLA-C": [
+          "HLA-C*12:02",
+          "HLA-C*17:01"
+        ]
+      },
+      "region": "AFR",
+      "pop": "ACB",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 5832,
+          "assigned": 5703,
+          "avg_alleles": 920.772,
+          "em_iters": 1000,
+          "load_s": 0.0237,
+          "vote_s": 6.989,
+          "verify_s": 17.6156,
+          "em_s": 9.9664,
+          "total_s": 34.5982,
+          "rss_mib": 188.9531,
+          "proj_ops": 182470743,
+          "digest": "5f838c27b85828f7",
+          "outer_wall_s": 37.1923,
+          "proc_rss_mib": 188.95,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*68:02",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*42:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*12:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 5832,
+          "assigned": 5710,
+          "avg_alleles": 918.7905,
+          "em_iters": 1000,
+          "load_s": 0.0313,
+          "vote_s": 15.7261,
+          "verify_s": 16.2313,
+          "em_s": 9.9787,
+          "total_s": 41.971,
+          "rss_mib": 192.0781,
+          "proj_ops": 417982412,
+          "digest": "2189cb8d70bad55a",
+          "outer_wall_s": 42.1001,
+          "proc_rss_mib": 192.08,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*68:02",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*42:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*12:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 5832,
+          "assigned": 5703,
+          "avg_alleles": 920.772,
+          "em_iters": 1000,
+          "io_s": 0.1057,
+          "load_s": 0.2284,
+          "vote_s": 29.6463,
+          "verify_s": 19.3533,
+          "em_s": 9.967,
+          "total_s": 59.1986,
+          "wall_s": 59.3043,
+          "rss_mib": 984.2852,
+          "proj_ops": 2356903523,
+          "pruned_pct": 0.0,
+          "digest": "5f838c27b85828f7",
+          "outer_wall_s": 59.3305,
+          "proc_rss_mib": 984.29,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*68:02",
+              "HLA-A*33:03"
+            ],
+            "HLA-B": [
+              "HLA-B*42:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*12:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 811.7184,
+          "proc_rss_mib": 8343.14,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*33:03",
+              "HLA-A*68:02"
+            ],
+            "HLA-B": [
+              "HLA-B*42:01",
+              "HLA-B*40:06"
+            ],
+            "HLA-C": [
+              "HLA-C*17:01",
+              "HLA-C*12:02"
+            ]
+          },
+          "correct": 6,
+          "total": 6
+        }
+      }
+    },
+    "HG01882": {
+      "truth": {
+        "HLA-A": [
+          "HLA-A*23:01",
+          "HLA-A*34:02"
+        ],
+        "HLA-B": [
+          "HLA-B*07:02",
+          "HLA-B*44:50"
+        ],
+        "HLA-C": [
+          "HLA-C*04:01",
+          "HLA-C*07:02"
+        ]
+      },
+      "region": "AFR",
+      "pop": "ACB",
+      "arms": {
+        "tlv8_k31": {
+          "mode": "tlv8",
+          "k": 31,
+          "step": 1,
+          "npairs": 4634,
+          "assigned": 4572,
+          "avg_alleles": 1082.1107,
+          "em_iters": 1000,
+          "load_s": 0.0238,
+          "vote_s": 5.6294,
+          "verify_s": 14.1664,
+          "em_s": 8.8764,
+          "total_s": 28.6988,
+          "rss_mib": 186.332,
+          "proj_ops": 145947970,
+          "digest": "fc57a3a72976334e",
+          "outer_wall_s": 28.9858,
+          "proc_rss_mib": 186.33,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*34:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        },
+        "tlv8_k15": {
+          "mode": "tlv8",
+          "k": 15,
+          "step": 1,
+          "npairs": 4634,
+          "assigned": 4576,
+          "avg_alleles": 1077.2268,
+          "em_iters": 1000,
+          "load_s": 0.0314,
+          "vote_s": 12.6769,
+          "verify_s": 12.591,
+          "em_s": 8.8146,
+          "total_s": 34.1167,
+          "rss_mib": 189.3945,
+          "proj_ops": 335869733,
+          "digest": "95bb4824a3a78a7a",
+          "outer_wall_s": 34.2444,
+          "proc_rss_mib": 189.39,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*34:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        },
+        "pf2_k31": {
+          "mode": "pf2",
+          "k": 31,
+          "theta": 0,
+          "npairs": 4634,
+          "assigned": 4572,
+          "avg_alleles": 1082.1107,
+          "em_iters": 1000,
+          "io_s": 0.1049,
+          "load_s": 0.2288,
+          "vote_s": 23.1866,
+          "verify_s": 15.1806,
+          "em_s": 9.0693,
+          "total_s": 47.6683,
+          "wall_s": 47.7732,
+          "rss_mib": 985.418,
+          "proj_ops": 1863372350,
+          "pruned_pct": 0.0,
+          "digest": "fc57a3a72976334e",
+          "outer_wall_s": 47.7993,
+          "proc_rss_mib": 985.42,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*23:01",
+              "HLA-A*34:02"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*04:01",
+              "HLA-C*07:02"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        },
+        "t1k": {
+          "outer_wall_s": 686.4087,
+          "proc_rss_mib": 7520.64,
+          "calls": {
+            "HLA-A": [
+              "HLA-A*34:02",
+              "HLA-A*23:01"
+            ],
+            "HLA-B": [
+              "HLA-B*07:02",
+              "HLA-B*44:03"
+            ],
+            "HLA-C": [
+              "HLA-C*07:02",
+              "HLA-C*04:01"
+            ]
+          },
+          "correct": 5,
+          "total": 6
+        }
+      }
+    }
+  },
+  "stage5_summary": {
+    "tlv8_k31": {
+      "n_donors": 15,
+      "correct": 83,
+      "total": 90,
+      "accuracy_pct": 92.22,
+      "sum_total_s": 328.723,
+      "sum_outer_wall_s": 340.342,
+      "max_rss_mib": 196.8
+    },
+    "tlv8_k15": {
+      "n_donors": 15,
+      "correct": 83,
+      "total": 90,
+      "accuracy_pct": 92.22,
+      "sum_total_s": 395.841,
+      "sum_outer_wall_s": 397.796,
+      "max_rss_mib": 199.8
+    },
+    "pf2_k31": {
+      "n_donors": 15,
+      "correct": 83,
+      "total": 90,
+      "accuracy_pct": 92.22,
+      "sum_total_s": 546.082,
+      "sum_outer_wall_s": 548.096,
+      "max_rss_mib": 985.4
+    },
+    "t1k": {
+      "n_donors": 15,
+      "correct": 74,
+      "total": 90,
+      "accuracy_pct": 82.22,
+      "sum_total_s": 7445.278,
+      "sum_outer_wall_s": 7445.278,
+      "max_rss_mib": 8343.1
+    }
+  },
+  "stage5_done": true,
+  "stage4_ablation_chr19": {
+    "A0_base": {
+      "disk_bytes": 775809957,
+      "disk_mib": 739.87,
+      "bld_rss_mib": 7510.88,
+      "qry_rss_mib": 985.53,
+      "build_out": "{\"k_min\":31,\"window\":13,\"slt_r\":23,\"W_anc\":4096,\"n_runs\":442,\"n_tiles\":3508329,\"M\":42364,\"anc_tab_entries\":10947238,\"light_slots\":21286522,\"csg_groups\":0,\"csg_members\":0,\"heavy_keys\":6057435,\"build_ms\":376613.458,\"load_ms\":0.000,\"disk_bytes\":775809957,\"payload_bytes\":883915148,\"l1_bytes\":96289976,\"l2_light_bytes\":141350680,\"l2_heavy_bytes\":331786140,\"l3_anc_bytes\":49601512,\"l3_stream_bytes\":264886840,\"l3_bpo\":4.4275,\"cov_pct\":92.005,\"total_occ\":568243930,\"m0_occ\":1337268,\"m1_run_occ\":522812129,\"m1_fb_occ\":44094533,\"m2_occ\":0,\"m2_slices\":0}",
+      "query_out": "{\"load_ms\":3700.098,\"disk_bytes\":775809957,\"payload_bytes\":883915148,\"l1_bytes\":96289976,\"l2_light_bytes\":141350680,\"l2_heavy_bytes\":331786140,\"l3_anc_bytes\":49601512,\"l3_stream_bytes\":264886840,\"total_occ\":568243930,\"n_pos\":1000000,\"pos_sum\":113501581056,\"count_ns\":838.033,\"n_abs\":1000000,\"abs_sum\":0,\"abs_ns\":194.708,\"n_loc\":50000,\"loc_hits\":5632951267,\"locu_us_q\":687.2323,\"locs_us_q\":3351.9645,\"locu_ns_occ\":6.1001,\"locs_ns_occ\":29.7532}"
+    },
+    "A1_plus_lpslt": {
+      "disk_bytes": 776858293,
+      "disk_mib": 740.87,
+      "bld_rss_mib": 7874.47,
+      "qry_rss_mib": 986.43,
+      "build_out": "{\"k_min\":31,\"window\":13,\"slt_r\":23,\"W_anc\":4096,\"n_runs\":442,\"n_tiles\":3632953,\"M\":42406,\"anc_tab_entries\":10950829,\"light_slots\":20678110,\"csg_groups\":0,\"csg_members\":0,\"heavy_keys\":5883335,\"build_ms\":378408.303,\"load_ms\":0.000,\"disk_bytes\":776858293,\"payload_bytes\":884803652,\"l1_bytes\":93882272,\"l2_light_bytes\":135115448,\"l2_heavy_bytes\":273392476,\"l3_anc_bytes\":49618008,\"l3_stream_bytes\":332795448,\"l3_bpo\":5.0734,\"cov_pct\":90.769,\"total_occ\":603012888,\"m0_occ\":1423996,\"m1_run_occ\":547347363,\"m1_fb_occ\":54241529,\"m2_occ\":0,\"m2_slices\":0}",
+      "query_out": "{\"load_ms\":3853.914,\"disk_bytes\":776858293,\"payload_bytes\":884803652,\"l1_bytes\":93882272,\"l2_light_bytes\":135115448,\"l2_heavy_bytes\":273392476,\"l3_anc_bytes\":49618008,\"l3_stream_bytes\":332795448,\"total_occ\":603012888,\"n_pos\":1000000,\"pos_sum\":113501581056,\"count_ns\":830.261,\"n_abs\":1000000,\"abs_sum\":0,\"abs_ns\":192.789,\"n_loc\":50000,\"loc_hits\":5632951267,\"locu_us_q\":686.2034,\"locs_us_q\":3354.9914,\"locu_ns_occ\":6.0910,\"locs_ns_occ\":29.7800}"
+    },
+    "A2_plus_ril": {
+      "disk_bytes": 619878965,
+      "disk_mib": 591.163,
+      "bld_rss_mib": 7913.3,
+      "qry_rss_mib": 836.39,
+      "build_out": "{\"k_min\":31,\"window\":13,\"slt_r\":23,\"W_anc\":4096,\"n_runs\":442,\"n_tiles\":3632953,\"M\":43648,\"anc_tab_entries\":12833073,\"light_slots\":20678110,\"csg_groups\":0,\"csg_members\":0,\"heavy_keys\":5883335,\"build_ms\":417503.570,\"load_ms\":0.000,\"disk_bytes\":619878965,\"payload_bytes\":727313284,\"l1_bytes\":93882272,\"l2_light_bytes\":135115448,\"l2_heavy_bytes\":273392476,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":166825048,\"l3_bpo\":2.9840,\"cov_pct\":97.927,\"total_occ\":603012888,\"m0_occ\":1369194,\"m1_run_occ\":590510064,\"m1_fb_occ\":11133630,\"m2_occ\":0,\"m2_slices\":0}",
+      "query_out": "{\"load_ms\":3668.513,\"disk_bytes\":619878965,\"payload_bytes\":727313284,\"l1_bytes\":93882272,\"l2_light_bytes\":135115448,\"l2_heavy_bytes\":273392476,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":166825048,\"total_occ\":603012888,\"n_pos\":1000000,\"pos_sum\":113501581056,\"count_ns\":827.799,\"n_abs\":1000000,\"abs_sum\":0,\"abs_ns\":191.924,\"n_loc\":50000,\"loc_hits\":5632951267,\"locu_us_q\":1179.5272,\"locs_us_q\":3856.3333,\"locu_ns_occ\":10.4699,\"locs_ns_occ\":34.2301}"
+    },
+    "A3_plus_mode2": {
+      "disk_bytes": 602459525,
+      "disk_mib": 574.55,
+      "bld_rss_mib": 7932.71,
+      "qry_rss_mib": 819.18,
+      "build_out": "{\"k_min\":31,\"window\":13,\"slt_r\":23,\"W_anc\":4096,\"n_runs\":442,\"n_tiles\":3632953,\"M\":43648,\"anc_tab_entries\":12833073,\"light_slots\":20678110,\"csg_groups\":0,\"csg_members\":0,\"heavy_keys\":5883335,\"build_ms\":419752.426,\"load_ms\":0.000,\"disk_bytes\":602459525,\"payload_bytes\":709893844,\"l1_bytes\":93882272,\"l2_light_bytes\":135115448,\"l2_heavy_bytes\":273392476,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":149405608,\"l3_bpo\":2.7529,\"cov_pct\":99.471,\"total_occ\":603012888,\"m0_occ\":1249318,\"m1_run_occ\":586434179,\"m1_fb_occ\":1941774,\"m2_occ\":13387617,\"m2_slices\":18279}",
+      "query_out": "{\"load_ms\":3772.863,\"disk_bytes\":602459525,\"payload_bytes\":709893844,\"l1_bytes\":93882272,\"l2_light_bytes\":135115448,\"l2_heavy_bytes\":273392476,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":149405608,\"total_occ\":603012888,\"n_pos\":1000000,\"pos_sum\":113501581056,\"count_ns\":826.111,\"n_abs\":1000000,\"abs_sum\":0,\"abs_ns\":189.744,\"n_loc\":50000,\"loc_hits\":5632951267,\"locu_us_q\":1235.3046,\"locs_us_q\":3916.5120,\"locu_ns_occ\":10.9650,\"locs_ns_occ\":34.7643}"
+    },
+    "A4_plus_modmin": {
+      "disk_bytes": 601654645,
+      "disk_mib": 573.783,
+      "bld_rss_mib": 7901.04,
+      "qry_rss_mib": 839.79,
+      "build_out": "{\"k_min\":31,\"window\":13,\"slt_r\":23,\"W_anc\":4096,\"n_runs\":442,\"n_tiles\":3632953,\"M\":43648,\"anc_tab_entries\":12833073,\"light_slots\":17850903,\"csg_groups\":0,\"csg_members\":0,\"heavy_keys\":6729599,\"build_ms\":420491.108,\"load_ms\":0.000,\"disk_bytes\":601654645,\"payload_bytes\":713102316,\"l1_bytes\":93882272,\"l2_light_bytes\":118505608,\"l2_heavy_bytes\":293210788,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":149405608,\"l3_bpo\":2.7529,\"cov_pct\":99.471,\"total_occ\":603012888,\"m0_occ\":1249318,\"m1_run_occ\":586434179,\"m1_fb_occ\":1941774,\"m2_occ\":13387617,\"m2_slices\":18279}",
+      "query_out": "{\"load_ms\":3509.400,\"disk_bytes\":601654645,\"payload_bytes\":713102316,\"l1_bytes\":93882272,\"l2_light_bytes\":118505608,\"l2_heavy_bytes\":293210788,\"l3_anc_bytes\":58098040,\"l3_stream_bytes\":149405608,\"total_occ\":603012888,\"n_pos\":1000000,\"pos_sum\":113501581056,\"count_ns\":810.264,\"n_abs\":1000000,\"abs_sum\":0,\"abs_ns\":158.591,\"n_loc\":50000,\"loc_hits\":5632951267,\"locu_us_q\":1236.2392,\"locs_us_q\":3907.1069,\"locu_ns_occ\":10.9733,\"locs_ns_occ\":34.6808}"
+    }
+  },
+  "stage4_done": true,
+  "stage6_patched_builds": {
+    "chr21": {
+      "disk_bytes": 383318074,
+      "disk_mib": 365.561,
+      "bld_rss_mib": 5557.61,
+      "qry_rss_mib": 497.48,
+      "qry_multi_rss_mib": 496.98,
+      "build_out": "{\"k_min\":31,\"window\":13,\"slt_r\":23,\"W_anc\":4096,\"n_runs\":458,\"n_tiles\":3016858,\"M\":28479,\"anc_tab_entries\":8175625,\"light_slots\":14391336,\"csg_groups\":380871,\"csg_members\":2463212,\"heavy_keys\":3628353,\"build_ms\":317198.187,\"load_ms\":0.000,\"disk_bytes\":383318074,\"payload_bytes\":458434588,\"l1_bytes\":77522000,\"l2_light_bytes\":103947904,\"l2_heavy_bytes\":163099676,\"l3_anc_bytes\":37018176,\"l3_stream_bytes\":76846832,\"l3_bpo\":2.2764,\"cov_pct\":99.509,\"total_occ\":400150608,\"m0_occ\":1071460,\"m1_run_occ\":393551000,\"m1_fb_occ\":893425,\"m2_occ\":4634723,\"m2_slices\":22192}",
+      "query_out": "{\"load_ms\":2085.209,\"disk_bytes\":383318074,\"payload_bytes\":458434588,\"l1_bytes\":77522000,\"l2_light_bytes\":103947904,\"l2_heavy_bytes\":163099676,\"l3_anc_bytes\":37018176,\"l3_stream_bytes\":76846832,\"total_occ\":400150608,\"n_pos\":1000000,\"pos_sum\":13789138262,\"count_ns\":746.378,\"n_abs\":1000000,\"abs_sum\":0,\"abs_ns\":155.746,\"n_loc\":10000,\"loc_hits\":132273498,\"locu_us_q\":115.1062,\"locs_us_q\":428.9758,\"locu_ns_occ\":8.7021,\"locs_ns_occ\":32.4310}"
+    },
+    "wg10": {
+      "disk_bytes": 7823791162,
+      "disk_mib": 7461.349,
+      "bld_rss_mib": 19426.81,
+      "qry_rss_mib": 9406.16,
+      "qry_multi_rss_mib": 9406.12,
+      "build_out": "{\"k_min\":31,\"window\":13,\"slt_r\":23,\"W_anc\":4096,\"n_runs\":585,\"n_tiles\":77498042,\"M\":1150305,\"anc_tab_entries\":13795857,\"light_slots\":426855551,\"csg_groups\":1475715,\"csg_members\":9050530,\"heavy_keys\":113330535,\"build_ms\":1193809.828,\"load_ms\":0.000,\"disk_bytes\":7823791162,\"payload_bytes\":9757563508,\"l1_bytes\":2014373464,\"l2_light_bytes\":2777552040,\"l2_heavy_bytes\":3880369764,\"l3_anc_bytes\":76457272,\"l3_stream_bytes\":1008810968,\"l3_bpo\":13.2106,\"cov_pct\":98.178,\"total_occ\":657211986,\"m0_occ\":9154134,\"m1_run_occ\":625886282,\"m1_fb_occ\":2822560,\"m2_occ\":19349010,\"m2_slices\":164914}",
+      "query_out": "{\"load_ms\":51078.189,\"disk_bytes\":7823791162,\"payload_bytes\":9757563508,\"l1_bytes\":2014373464,\"l2_light_bytes\":2777552040,\"l2_heavy_bytes\":3880369764,\"l3_anc_bytes\":76457272,\"l3_stream_bytes\":1008810968,\"total_occ\":657211986,\"n_pos\":1000000,\"pos_sum\":4742122380,\"count_ns\":931.349,\"n_abs\":1000000,\"abs_sum\":0,\"abs_ns\":276.870,\"n_loc\":10000,\"loc_hits\":53954942,\"locu_us_q\":180.7874,\"locs_us_q\":313.1401,\"locu_ns_occ\":33.5071,\"locs_ns_occ\":58.0373}"
+    }
+  },
+  "stage6_done": true
+}

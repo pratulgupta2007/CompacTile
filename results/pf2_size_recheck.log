@@ -1,0 +1,6 @@
+# dir_total_bytes index_only_bytes nonindex_files
+HLA 594909318 455436492 ref_indexing.log,ref_k31_fixed.fa,duplicate_clusters.tsv,
+chr19_N10 1239520127 1239516878 ref_indexing.log,duplicate_clusters.tsv, rc=0 wall_s=118 peak_kB=3776564
+chr19_N25 2845141531 2845138277 ref_indexing.log,duplicate_clusters.tsv, rc=0 wall_s=305 peak_kB=8919264
+chr19_N50 5672382288 5672379032 ref_indexing.log,duplicate_clusters.tsv, rc=0 wall_s=576 peak_kB=17956592
+MHC460 1872090586 1872087357 ref_indexing.log,duplicate_clusters.tsv, rc=0 wall_s=296 peak_kB=7168704

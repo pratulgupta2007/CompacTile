@@ -1,0 +1,603 @@
+{
+ "donors": {
+  "NA12812": {
+   "ct_grouped": {
+    "proj_ops": 80043437,
+    "chains": 1160947,
+    "digest": "8a94798834f9bde8",
+    "vote_s": "1.9807",
+    "total_s": "10.4165",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 1450981447,
+    "chains": 15935073,
+    "digest": "8a94798834f9bde8",
+    "vote_s": "12.4566",
+    "total_s": "20.8862",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 1116737001,
+    "chains": 194211,
+    "digest": "8a94798834f9bde8",
+    "vote_s": "7.9033",
+    "total_s": "16.5521",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 1450981447,
+    "chains": 286089,
+    "digest": "8a94798834f9bde8",
+    "vote_s": "9.7756",
+    "total_s": "18.4851",
+    "nogroup": "1"
+   }
+  },
+  "HG00096": {
+   "ct_grouped": {
+    "proj_ops": 91764812,
+    "chains": 1300059,
+    "digest": "ca97afd9403209c9",
+    "vote_s": "2.2097",
+    "total_s": "10.7055",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 1521500774,
+    "chains": 16557687,
+    "digest": "ca97afd9403209c9",
+    "vote_s": "13.0917",
+    "total_s": "21.5736",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 1180716498,
+    "chains": 209835,
+    "digest": "ca97afd9403209c9",
+    "vote_s": "8.4838",
+    "total_s": "17.2131",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 1521500774,
+    "chains": 326337,
+    "digest": "ca97afd9403209c9",
+    "vote_s": "10.4120",
+    "total_s": "19.1885",
+    "nogroup": "1"
+   }
+  },
+  "NA06984": {
+   "ct_grouped": {
+    "proj_ops": 62829131,
+    "chains": 1109795,
+    "digest": "ff49cce53e6b156b",
+    "vote_s": "1.5559",
+    "total_s": "10.5451",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 872593992,
+    "chains": 12026065,
+    "digest": "ff49cce53e6b156b",
+    "vote_s": "7.8998",
+    "total_s": "16.6979",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 722562443,
+    "chains": 123323,
+    "digest": "ff49cce53e6b156b",
+    "vote_s": "5.2818",
+    "total_s": "14.4399",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 872593992,
+    "chains": 173099,
+    "digest": "ff49cce53e6b156b",
+    "vote_s": "6.0873",
+    "total_s": "15.2822",
+    "nogroup": "1"
+   }
+  },
+  "HG00097": {
+   "ct_grouped": {
+    "proj_ops": 102077450,
+    "chains": 1996628,
+    "digest": "ac1ac20ac83dca3",
+    "vote_s": "2.7336",
+    "total_s": "12.3015",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 1620842200,
+    "chains": 24722122,
+    "digest": "ac1ac20ac83dca3",
+    "vote_s": "14.3823",
+    "total_s": "23.8650",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 1253552016,
+    "chains": 259197,
+    "digest": "ac1ac20ac83dca3",
+    "vote_s": "9.0077",
+    "total_s": "18.5446",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 1620842200,
+    "chains": 392900,
+    "digest": "ac1ac20ac83dca3",
+    "vote_s": "10.9974",
+    "total_s": "20.6247",
+    "nogroup": "1"
+   }
+  },
+  "HG00099": {
+   "ct_grouped": {
+    "proj_ops": 116229960,
+    "chains": 1595509,
+    "digest": "9abf7e87ac1e4f3e",
+    "vote_s": "2.7922",
+    "total_s": "14.1006",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 1952739073,
+    "chains": 21359608,
+    "digest": "9abf7e87ac1e4f3e",
+    "vote_s": "16.6089",
+    "total_s": "27.8043",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 1468315377,
+    "chains": 283789,
+    "digest": "9abf7e87ac1e4f3e",
+    "vote_s": "10.5059",
+    "total_s": "21.7407",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 1952739073,
+    "chains": 451230,
+    "digest": "9abf7e87ac1e4f3e",
+    "vote_s": "13.1520",
+    "total_s": "24.4746",
+    "nogroup": "1"
+   }
+  },
+  "HG00403": {
+   "ct_grouped": {
+    "proj_ops": 54831751,
+    "chains": 868247,
+    "digest": "4c3fdce74b9be043",
+    "vote_s": "1.3314",
+    "total_s": "8.5429",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 815663286,
+    "chains": 10019881,
+    "digest": "4c3fdce74b9be043",
+    "vote_s": "7.2520",
+    "total_s": "14.4222",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 668163610,
+    "chains": 114445,
+    "digest": "4c3fdce74b9be043",
+    "vote_s": "4.8098",
+    "total_s": "12.1856",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 815663286,
+    "chains": 168274,
+    "digest": "4c3fdce74b9be043",
+    "vote_s": "5.6148",
+    "total_s": "13.0516",
+    "nogroup": "1"
+   }
+  },
+  "HG00404": {
+   "ct_grouped": {
+    "proj_ops": 78781562,
+    "chains": 1256960,
+    "digest": "5afe98720c3df902",
+    "vote_s": "1.8997",
+    "total_s": "11.4636",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 1136866996,
+    "chains": 14142333,
+    "digest": "5afe98720c3df902",
+    "vote_s": "10.1133",
+    "total_s": "19.5913",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 928202820,
+    "chains": 162527,
+    "digest": "5afe98720c3df902",
+    "vote_s": "6.7159",
+    "total_s": "16.5226",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 1136866996,
+    "chains": 236941,
+    "digest": "5afe98720c3df902",
+    "vote_s": "7.8883",
+    "total_s": "17.6999",
+    "nogroup": "1"
+   }
+  },
+  "HG00406": {
+   "ct_grouped": {
+    "proj_ops": 170913240,
+    "chains": 2483893,
+    "digest": "220f8c45cfdfb001",
+    "vote_s": "4.1358",
+    "total_s": "22.6183",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 2751446236,
+    "chains": 31227548,
+    "digest": "220f8c45cfdfb001",
+    "vote_s": "23.9950",
+    "total_s": "42.3569",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 2205777008,
+    "chains": 384600,
+    "digest": "220f8c45cfdfb001",
+    "vote_s": "15.8598",
+    "total_s": "34.5035",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 2751446236,
+    "chains": 573483,
+    "digest": "220f8c45cfdfb001",
+    "vote_s": "18.9167",
+    "total_s": "37.7328",
+    "nogroup": "1"
+   }
+  },
+  "HG00551": {
+   "ct_grouped": {
+    "proj_ops": 115735319,
+    "chains": 2190050,
+    "digest": "110385e91d232f33",
+    "vote_s": "2.9757",
+    "total_s": "17.1363",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 1680265417,
+    "chains": 24565007,
+    "digest": "110385e91d232f33",
+    "vote_s": "15.3150",
+    "total_s": "29.3463",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 1419151373,
+    "chains": 230395,
+    "digest": "110385e91d232f33",
+    "vote_s": "10.4170",
+    "total_s": "24.8236",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 1680265417,
+    "chains": 320879,
+    "digest": "110385e91d232f33",
+    "vote_s": "11.7638",
+    "total_s": "26.1392",
+    "nogroup": "1"
+   }
+  },
+  "HG00553": {
+   "ct_grouped": {
+    "proj_ops": 81759659,
+    "chains": 1126619,
+    "digest": "5a20d692c480ef17",
+    "vote_s": "1.9323",
+    "total_s": "10.1891",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 1327227556,
+    "chains": 14207995,
+    "digest": "5a20d692c480ef17",
+    "vote_s": "11.4856",
+    "total_s": "19.5623",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 1027110180,
+    "chains": 187339,
+    "digest": "5a20d692c480ef17",
+    "vote_s": "7.3560",
+    "total_s": "15.8307",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 1327227556,
+    "chains": 293031,
+    "digest": "5a20d692c480ef17",
+    "vote_s": "8.9884",
+    "total_s": "17.5421",
+    "nogroup": "1"
+   }
+  },
+  "HG01583": {
+   "ct_grouped": {
+    "proj_ops": 96892182,
+    "chains": 1684014,
+    "digest": "4945d73fb388884f",
+    "vote_s": "2.5424",
+    "total_s": "11.6774",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 1651568907,
+    "chains": 21965620,
+    "digest": "4945d73fb388884f",
+    "vote_s": "14.5426",
+    "total_s": "23.6530",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 1322825979,
+    "chains": 236576,
+    "digest": "4945d73fb388884f",
+    "vote_s": "9.4424",
+    "total_s": "18.7794",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 1651568907,
+    "chains": 350551,
+    "digest": "4945d73fb388884f",
+    "vote_s": "11.2623",
+    "total_s": "20.6466",
+    "nogroup": "1"
+   }
+  },
+  "HG01586": {
+   "ct_grouped": {
+    "proj_ops": 83841389,
+    "chains": 1490972,
+    "digest": "efced55c10cdeb8a",
+    "vote_s": "2.2010",
+    "total_s": "9.8309",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 1365516725,
+    "chains": 19109646,
+    "digest": "efced55c10cdeb8a",
+    "vote_s": "11.9482",
+    "total_s": "19.5449",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 1077877339,
+    "chains": 208728,
+    "digest": "efced55c10cdeb8a",
+    "vote_s": "7.7210",
+    "total_s": "15.4427",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 1365516725,
+    "chains": 316566,
+    "digest": "efced55c10cdeb8a",
+    "vote_s": "9.2666",
+    "total_s": "16.9867",
+    "nogroup": "1"
+   }
+  },
+  "HG01879": {
+   "ct_grouped": {
+    "proj_ops": 179849657,
+    "chains": 2745584,
+    "digest": "d600a7f0f9c5be76",
+    "vote_s": "4.4027",
+    "total_s": "22.4872",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 2819794842,
+    "chains": 33346236,
+    "digest": "d600a7f0f9c5be76",
+    "vote_s": "24.7184",
+    "total_s": "42.4500",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 2304678163,
+    "chains": 400469,
+    "digest": "d600a7f0f9c5be76",
+    "vote_s": "16.5894",
+    "total_s": "34.7184",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 2819794842,
+    "chains": 601741,
+    "digest": "d600a7f0f9c5be76",
+    "vote_s": "19.3897",
+    "total_s": "37.6513",
+    "nogroup": "1"
+   }
+  },
+  "HG01880": {
+   "ct_grouped": {
+    "proj_ops": 182470743,
+    "chains": 2892408,
+    "digest": "5f838c27b85828f7",
+    "vote_s": "4.5244",
+    "total_s": "22.8541",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 2856295451,
+    "chains": 35226993,
+    "digest": "5f838c27b85828f7",
+    "vote_s": "25.2023",
+    "total_s": "43.3848",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 2356903523,
+    "chains": 404841,
+    "digest": "5f838c27b85828f7",
+    "vote_s": "17.0685",
+    "total_s": "35.5570",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 2856295451,
+    "chains": 612693,
+    "digest": "5f838c27b85828f7",
+    "vote_s": "19.8488",
+    "total_s": "38.4178",
+    "nogroup": "1"
+   }
+  },
+  "HG01882": {
+   "ct_grouped": {
+    "proj_ops": 145947970,
+    "chains": 2360663,
+    "digest": "fc57a3a72976334e",
+    "vote_s": "3.6389",
+    "total_s": "18.7162",
+    "nogroup": "0"
+   },
+   "ct_nogroup": {
+    "proj_ops": 2292076615,
+    "chains": 28984877,
+    "digest": "fc57a3a72976334e",
+    "vote_s": "20.0473",
+    "total_s": "34.9376",
+    "nogroup": "1"
+   },
+   "pf2_grouped": {
+    "proj_ops": 1863372350,
+    "chains": 339310,
+    "digest": "fc57a3a72976334e",
+    "vote_s": "13.3461",
+    "total_s": "28.4549",
+    "nogroup": "0"
+   },
+   "pf2_nogroup": {
+    "proj_ops": 2292076615,
+    "chains": 498705,
+    "digest": "fc57a3a72976334e",
+    "vote_s": "15.7369",
+    "total_s": "30.8943",
+    "nogroup": "1"
+   }
+  }
+ },
+ "checks": [
+  {
+   "donor": "NA12812",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG00096",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "NA06984",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG00097",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG00099",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG00403",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG00404",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG00406",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG00551",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG00553",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG01583",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG01586",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG01879",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG01880",
+   "reproduces_recorded_run": true
+  },
+  {
+   "donor": "HG01882",
+   "reproduces_recorded_run": true
+  }
+ ],
+ "pooled": {
+  "ct_grouped": {
+   "proj_ops": 1643968262,
+   "chains": 26262348
+  },
+  "ct_nogroup": {
+   "proj_ops": 26115379517,
+   "chains": 323396691
+  },
+  "pf2_grouped": {
+   "proj_ops": 20915945680,
+   "chains": 3739585
+  },
+  "pf2_nogroup": {
+   "proj_ops": 26115379517,
+   "chains": 5602519
+  }
+ },
+ "derived": {
+  "proj_ratio_pf2_over_ct_grouped": 12.722840314784618,
+  "ungrouped_equal": true,
+  "ct_grouping_cut_pct": 93.70498038931487,
+  "pf2_grouping_cut_pct": 19.90947071481535,
+  "ct_hits_per_chain": 12.314081398967069,
+  "pf2_hits_per_chain": 1.4981659729622405,
+  "all_reproduce": true
+ }
+}

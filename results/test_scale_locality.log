@@ -1,0 +1,7 @@
+{"case":"random_600_r23","edits":20000,"primary_ok":20000,"final_theorem_cases":20000,"final_theorem_ok":20000,"bisection_cases":0,"bisection_still_local":0,"bisection_max_propagation_bp":0}
+{"case":"random_20k_r23","edits":20000,"primary_ok":20000,"final_theorem_cases":20000,"final_theorem_ok":20000,"bisection_cases":0,"bisection_still_local":0,"bisection_max_propagation_bp":0}
+{"case":"period37_5k_r23","edits":20000,"primary_ok":20000,"final_theorem_cases":20000,"final_theorem_ok":20000,"bisection_cases":0,"bisection_still_local":0,"bisection_max_propagation_bp":0}
+{"case":"alpha171_5k_r23","edits":20000,"primary_ok":20000,"final_theorem_cases":20000,"final_theorem_ok":20000,"bisection_cases":0,"bisection_still_local":0,"bisection_max_propagation_bp":0}
+{"case":"random_20k_r150","edits":20000,"primary_ok":20000,"final_theorem_cases":825,"final_theorem_ok":825,"bisection_cases":19175,"bisection_still_local":14350,"bisection_max_propagation_bp":744}
+{"case":"random_20k_r400","edits":20000,"primary_ok":20000,"final_theorem_cases":0,"final_theorem_ok":0,"bisection_cases":20000,"bisection_still_local":9991,"bisection_max_propagation_bp":1999}
+{"LOCALITY_RESULT":"PASS"}

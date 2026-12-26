@@ -1,0 +1,254 @@
+{
+  "background": [
+    "HG00438",
+    "HG00621",
+    "HG00673",
+    "HG00733",
+    "HG00735",
+    "HG00741",
+    "HG01071",
+    "HG01106",
+    "HG01109",
+    "HG01175",
+    "HG01243",
+    "HG01258",
+    "HG01358",
+    "HG01361",
+    "HG01891",
+    "HG01928",
+    "HG01952",
+    "HG01978",
+    "HG02055",
+    "HG02080",
+    "HG02145",
+    "HG02148",
+    "HG02257",
+    "HG02572",
+    "HG02622",
+    "HG02630",
+    "HG02717",
+    "HG02723",
+    "HG02818",
+    "HG02886",
+    "HG03098",
+    "HG03453",
+    "HG03486",
+    "HG03516",
+    "HG03540",
+    "HG03579",
+    "NA18906",
+    "NA20129",
+    "HG00097",
+    "HG00099",
+    "HG00126",
+    "HG00128",
+    "HG00133",
+    "HG00140",
+    "HG00146",
+    "HG00232",
+    "HG00235",
+    "HG00253",
+    "HG00280",
+    "HG00290",
+    "HG00320",
+    "HG00321",
+    "HG00323",
+    "HG00329"
+  ],
+  "donors": [
+    {
+      "sample": "HG00344",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3240250/HG00344.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3240250/HG00344.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3240250/HG00344.final.cram"
+    },
+    {
+      "sample": "HG00350",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3240254/HG00350.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3240254/HG00350.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3240254/HG00350.final.cram"
+    },
+    {
+      "sample": "HG01167",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3241840/HG01167.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3241840/HG01167.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3241840/HG01167.final.cram"
+    },
+    {
+      "sample": "HG01530",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3241936/HG01530.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3241936/HG01530.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3241936/HG01530.final.cram"
+    },
+    {
+      "sample": "HG01784",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242203/HG01784.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242203/HG01784.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242203/HG01784.final.cram"
+    },
+    {
+      "sample": "HG01786",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3243159/HG01786.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3243159/HG01786.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3243159/HG01786.final.cram"
+    },
+    {
+      "sample": "HG02040",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242342/HG02040.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242342/HG02040.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242342/HG02040.final.cram"
+    },
+    {
+      "sample": "HG02155",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242169/HG02155.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242169/HG02155.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242169/HG02155.final.cram"
+    },
+    {
+      "sample": "HG02165",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242172/HG02165.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242172/HG02165.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242172/HG02165.final.cram"
+    },
+    {
+      "sample": "HG02178",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242174/HG02178.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242174/HG02178.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242174/HG02178.final.cram"
+    },
+    {
+      "sample": "HG02391",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242280/HG02391.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242280/HG02391.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242280/HG02391.final.cram"
+    },
+    {
+      "sample": "HG02392",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242281/HG02392.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242281/HG02392.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242281/HG02392.final.cram"
+    },
+    {
+      "sample": "HG02583",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242368/HG02583.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242368/HG02583.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242368/HG02583.final.cram"
+    },
+    {
+      "sample": "HG02922",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242482/HG02922.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242482/HG02922.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242482/HG02922.final.cram"
+    },
+    {
+      "sample": "HG02976",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242607/HG02976.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242607/HG02976.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242607/HG02976.final.cram"
+    },
+    {
+      "sample": "HG03130",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242610/HG03130.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242610/HG03130.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242610/HG03130.final.cram"
+    },
+    {
+      "sample": "HG03139",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242983/HG03139.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242983/HG03139.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242983/HG03139.final.cram"
+    },
+    {
+      "sample": "HG03195",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242620/HG03195.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242620/HG03195.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242620/HG03195.final.cram"
+    },
+    {
+      "sample": "HG03209",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242539/HG03209.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242539/HG03209.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242539/HG03209.final.cram"
+    },
+    {
+      "sample": "HG03225",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242964/HG03225.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242964/HG03225.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242964/HG03225.final.cram"
+    },
+    {
+      "sample": "HG03270",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242590/HG03270.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242590/HG03270.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242590/HG03270.final.cram"
+    },
+    {
+      "sample": "HG03369",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242626/HG03369.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242626/HG03369.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242626/HG03369.final.cram"
+    },
+    {
+      "sample": "HG03470",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242535/HG03470.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3242535/HG03470.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3242535/HG03470.final.cram"
+    },
+    {
+      "sample": "HG03521",
+      "cram_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3243008/HG03521.final.cram",
+      "crai_url": "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/data/ERR3243008/HG03521.final.cram.crai",
+      "secondary": "https://ftp.sra.ebi.ac.uk/vol1/run/ERR324/ERR3243008/HG03521.final.cram"
+    }
+  ],
+  "loci": {
+    "chr19_571180_583493": [
+      571180,
+      583493
+    ],
+    "chr19_3579030_3606875": [
+      3579030,
+      3606875
+    ],
+    "chr19_7636881_7647873": [
+      7636881,
+      7647873
+    ],
+    "chr19_16478831_16496167": [
+      16478831,
+      16496167
+    ],
+    "chr19_35648323_35664394": [
+      35648323,
+      35664394
+    ],
+    "chr19_39238867_39252540": [
+      39238867,
+      39252540
+    ],
+    "chr19_43504943_43527249": [
+      43504943,
+      43527249
+    ],
+    "chr19_48746700_48757222": [
+      48746700,
+      48757222
+    ],
+    "chr19_49952015_49977744": [
+      49952015,
+      49977744
+    ],
+    "chr19_53879190_53907652": [
+      53879190,
+      53907652
+    ],
+    "chr19_55132698_55149206": [
+      55132698,
+      55149206
+    ],
+    "chr19_57486736_57503462": [
+      57486736,
+      57503462
+    ]
+  }
+}

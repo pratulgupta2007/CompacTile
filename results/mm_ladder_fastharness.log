@@ -1,0 +1,50 @@
+saved governor=powersave min=800000 max=5000000 no_turbo=0
+locked cur_khz=2501487 no_turbo=1
+restored powersave 5000000 0
+N10 rc=0 wall_s=86 peak_kB=923224 disk=513482785
+N25 rc=0 wall_s=223 peak_kB=1081068 disk=563637533
+N50 rc=0 wall_s=308 peak_kB=1270936 disk=611379597
+N100 rc=0 wall_s=591 peak_kB=2054328 disk=707113249
+N233 rc=0 wall_s=855 peak_kB=2250120 disk=830224049
+### N=10 idx=/home/Postman/offtarget_pilot_20261223/kill/mmlad/N10.idx q=/home/Postman/compactile_v2_bench/data/hprc_r2/chr19_N10_k31.loc.q
+MOVERFAST_LOAD load_s=0.428209 load_rss_mib=498.094 page_shift=14 page_kib=145.6 queries=10000 total_hits=0 hit_digest=cbf29ce484222325
+MOVERFAST_SUMMARY task=locate_raw median_s=1.211362 ns_per_q=121136.23 ns_per_occ=59.2675 hits=20438882
+MOVERFAST_SUMMARY task=locate_unsorted median_s=1.247022 ns_per_q=124702.24 ns_per_occ=61.0123 hits=20438882
+MOVERFAST_DIGEST1K hit_digest_1k=e5ce2087b6f8ac2
+MOVERFAST_SUMMARY task=locate_sorted median_s=1.604649 ns_per_q=160464.92 ns_per_occ=78.5096 hits=20438882
+### rc=0
+### N=25 idx=/home/Postman/offtarget_pilot_20261223/kill/mmlad/N25.idx q=/home/Postman/compactile_v2_bench/data/hprc_r2/chr19_N25_k31.loc.q
+MOVERFAST_LOAD load_s=0.102622 load_rss_mib=545.961 page_shift=15 page_kib=182.5 queries=10000 total_hits=0 hit_digest=cbf29ce484222325
+MOVERFAST_SUMMARY task=locate_raw median_s=3.316918 ns_per_q=331691.80 ns_per_occ=58.5815 hits=56620580
+MOVERFAST_SUMMARY task=locate_unsorted median_s=3.466572 ns_per_q=346657.17 ns_per_occ=61.2246 hits=56620580
+MOVERFAST_DIGEST1K hit_digest_1k=fbbd6457d6fb05b0
+MOVERFAST_SUMMARY task=locate_sorted median_s=4.416977 ns_per_q=441697.74 ns_per_occ=78.0101 hits=56620580
+### rc=0
+### N=50 idx=/home/Postman/offtarget_pilot_20261223/kill/mmlad/N50.idx q=/home/Postman/compactile_v2_bench/data/hprc_r2/chr19_N50_k31.loc.q
+MOVERFAST_LOAD load_s=0.110984 load_rss_mib=591.559 page_shift=16 page_kib=183.2 queries=10000 total_hits=0 hit_digest=cbf29ce484222325
+MOVERFAST_SUMMARY task=locate_raw median_s=7.802774 ns_per_q=780277.35 ns_per_occ=57.9627 hits=134617092
+MOVERFAST_SUMMARY task=locate_unsorted median_s=8.070530 ns_per_q=807053.01 ns_per_occ=59.9517 hits=134617092
+MOVERFAST_DIGEST1K hit_digest_1k=c494d2815df6144e
+MOVERFAST_SUMMARY task=locate_sorted median_s=10.683355 ns_per_q=1068335.54 ns_per_occ=79.3611 hits=134617092
+### rc=0
+### N=100 idx=/home/Postman/offtarget_pilot_20261223/kill/mmlad/N100.idx q=/home/Postman/compactile_v2_bench/data/hprc_r2/chr19_N100_k31.loc.q
+MOVERFAST_LOAD load_s=0.128986 load_rss_mib=682.871 page_shift=17 page_kib=183.2 queries=10000 total_hits=0 hit_digest=cbf29ce484222325
+MOVERFAST_SUMMARY task=locate_raw median_s=17.120043 ns_per_q=1712004.28 ns_per_occ=63.1072 hits=271284891
+MOVERFAST_SUMMARY task=locate_unsorted median_s=17.555453 ns_per_q=1755545.30 ns_per_occ=64.7122 hits=271284891
+MOVERFAST_DIGEST1K hit_digest_1k=43f8616e3705c27c
+MOVERFAST_SUMMARY task=locate_sorted median_s=22.824530 ns_per_q=2282452.96 ns_per_occ=84.1349 hits=271284891
+### rc=0
+### N=233 idx=/home/Postman/offtarget_pilot_20261223/kill/mmlad/N233.idx q=/home/Postman/compactile_v2_bench/data/hprc_r2/chr19_N233_k31.loc.q
+MOVERFAST_LOAD load_s=0.149900 load_rss_mib=800.289 page_shift=18 page_kib=212.8 queries=10000 total_hits=0 hit_digest=cbf29ce484222325
+MOVERFAST_SUMMARY task=locate_raw median_s=40.301997 ns_per_q=4030199.68 ns_per_occ=69.9944 hits=575789082
+MOVERFAST_SUMMARY task=locate_unsorted median_s=41.066768 ns_per_q=4106676.84 ns_per_occ=71.3226 hits=575789082
+MOVERFAST_DIGEST1K hit_digest_1k=6173f1b49342e295
+MOVERFAST_SUMMARY task=locate_sorted median_s=55.694056 ns_per_q=5569405.58 ns_per_occ=96.7265 hits=575789082
+### rc=0
+### N=442 idx=/home/Postman/compactile_v2_bench/data/idx_intact/intact_chr19_N442_mm.idx q=/home/Postman/compactile_v2_bench/data/hprc_r2/intact_chr19_N442_k31.loc.q
+MOVERFAST_LOAD load_s=4.468015 load_rss_mib=939.828 page_shift=19 page_kib=201.8 queries=50000 total_hits=0 hit_digest=cbf29ce484222325
+MOVERFAST_SUMMARY task=locate_raw median_s=427.332981 ns_per_q=8546659.61 ns_per_occ=75.8631 hits=5632951267
+MOVERFAST_SUMMARY task=locate_unsorted median_s=439.169280 ns_per_q=8783385.61 ns_per_occ=77.9643 hits=5632951267
+MOVERFAST_DIGEST1K hit_digest_1k=4746f061e92bae7a
+MOVERFAST_SUMMARY task=locate_sorted median_s=573.840365 ns_per_q=11476807.31 ns_per_occ=101.8721 hits=5632951267
+### rc=0

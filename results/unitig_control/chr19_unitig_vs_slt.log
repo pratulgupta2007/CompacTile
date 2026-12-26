@@ -1,0 +1,24 @@
+# chr19 N=1 (with l2_leg)
+{"mode":"slt","tiles":273253,"occurrences":378793,"sum_tile_kmers":56049551,"disk_bytes":53895177,"l1":18247892,"l2_light":28031854,"l2_heavy":10921018,"l2_leg":217304,"l3_anc":33656,"l3_stream":1222352,"build_s":6.7}
+{"mode":"cdbg","tiles":1178341,"occurrences":9433531,"sum_tile_kmers":48929986,"disk_bytes":77032783,"l1":30496860,"l2_light":30190957,"l2_heavy":6171272,"l2_leg":0,"l3_anc":128968,"l3_stream":20943744,"build_s":11.0,"distinct_kmers":48929986,"unitig_occ_before_cap":9271177,"occ_after_cap":9433604,"missing_lookups":0,"selfloop_breaks":146,"pass1_s":0.8}
+{"cmp_queries":200,"hits":55519,"mismatched_queries":0}
+# chr19 N=10 (with l2_leg)
+{"mode":"slt","tiles":671633,"occurrences":5405931,"sum_tile_kmers":75954676,"disk_bytes":79431449,"l1":29399549,"l2_light":34119716,"l2_heavy":17404780,"l2_leg":2237616,"l3_anc":2063832,"l3_stream":3943336,"build_s":21.7}
+{"mode":"cdbg","tiles":1807146,"occurrences":103700721,"sum_tile_kmers":54496941,"disk_bytes":217710782,"l1":41635565,"l2_light":35095043,"l2_heavy":7963600,"l2_leg":144,"l3_anc":2123100,"l3_stream":149569776,"build_s":38.6,"distinct_kmers":54495820,"unitig_occ_before_cap":102716518,"occ_after_cap":103701051,"missing_lookups":0,"selfloop_breaks":1129,"pass1_s":5.4}
+{"cmp_queries":2000,"hits":4312277,"mismatched_queries":0}
+# chr19 N=25 (with l2_leg)
+{"mode":"slt","tiles":912870,"occurrences":15424595,"sum_tile_kmers":88340760,"disk_bytes":99788532,"l1":36236032,"l2_light":39325182,"l2_heavy":22935209,"l2_leg":2038296,"l3_anc":3863472,"l3_stream":7462936,"build_s":52.8}
+{"mode":"cdbg","tiles":2171835,"occurrences":272776847,"sum_tile_kmers":57543244,"disk_bytes":435375871,"l1":48050608,"l2_light":38768416,"l2_heavy":9122431,"l2_leg":240,"l3_anc":4084284,"l3_stream":359030176,"build_s":90.9,"distinct_kmers":57540070,"unitig_occ_before_cap":270876049,"occ_after_cap":272777149,"missing_lookups":0,"selfloop_breaks":2602,"pass1_s":12.0}
+{"cmp_queries":4991,"hits":25479903,"mismatched_queries":0}
+=== chr19 N=25 v3 ===
+{"mode":"slt","tiles":912870,"occurrences":15424595,"sum_tile_kmers":88340760,"disk_bytes":99788532,"l1":36236032,"l2_light":39325182,"l2_heavy":22935209,"l3_anc":3863472,"l3_stream":7462936,"build_s":43.2}
+pass1 done: distinct canonical 31-mers=57540070 in 13.0s
+{"mode":"cdbg","tiles":2171835,"occurrences":272776847,"sum_tile_kmers":57543244,"disk_bytes":435375871,"l1":48050608,"l2_light":38768416,"l2_heavy":9122431,"l3_anc":4084284,"l3_stream":359030176,"build_s":93.3,"distinct_kmers":57540070,"unitig_occ_before_cap":270876049,"occ_after_cap":272777149,"missing_lookups":0,"selfloop_breaks":2602,"pass1_s":13.0}
+{"cmp_queries":4991,"hits":25479903,"mismatched_queries":0}
+=== chr19 N=100 v3 ===
+{"mode":"slt","tiles":1488650,"occurrences":76950239,"sum_tile_kmers":119817449,"disk_bytes":161922958,"l1":53033769,"l2_light":47772325,"l2_heavy":37045061,"l3_anc":13941972,"l3_stream":21579216,"build_s":114.9}
+pass1 rec=50 distinct_kmers=60016938
+pass1 rec=100 distinct_kmers=64801803
+pass1 done: distinct canonical 31-mers=64801803 in 47.2s
+{"mode":"cdbg","tiles":3051776,"occurrences":1214781165,"sum_tile_kmers":64806606,"disk_bytes":1515179193,"l1":63509513,"l2_light":47085352,"l2_heavy":11796146,"l3_anc":14508780,"l3_stream":1414393288,"build_s":437.7,"distinct_kmers":64801803,"unitig_occ_before_cap":1210640475,"occ_after_cap":1214782154,"missing_lookups":0,"selfloop_breaks":9385,"pass1_s":47.2}
+{"cmp_queries":19977,"hits":502656194,"mismatched_queries":0}

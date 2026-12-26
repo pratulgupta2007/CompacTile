@@ -1,0 +1,10 @@
+# ct build --fa chr1_all.fa -k 31 -w 13 -r 23 --threads 12 (275 HPRC r2 chr1 haplotypes >=200 Mbp)
+# watchdog: rc=0 wall_s=1804 peak_kB=18188524
+{"k_min":31,"window":13,"slt_r":23,"W_anc":4096,"n_runs":275,"n_tiles":10746361,"M":138446,"anc_tab_entries":32073528,"light_slots":55248047,"csg_groups":804597,"csg_members":5357280,"heavy_keys":12077024,"build_ms":1800393.739,"load_ms":0.000,"disk_bytes":1457658865,"payload_bytes":1711579756,"l1_bytes":279460120,"l2_light_bytes":385252048,"l2_heavy_bytes":548115604,"l3_anc_bytes":153456856,"l3_stream_bytes":345295128,"l3_bpo":2.6941,"cov_pct":99.551,"total_occ":1481012790,"m0_occ":2933535,"m1_run_occ":1450528723,"m1_fb_occ":3713244,"m2_occ":23837288,"m2_slices":45738}
+chr1.idx
+chr1_all.fa
+chr1_all.manifest.tsv
+ct_chr1.done
+ct_chr1.err
+ct_chr1.out
+mk.log

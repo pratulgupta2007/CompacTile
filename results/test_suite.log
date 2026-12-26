@@ -1,0 +1,12 @@
+TEST1_SAT_INS l3_stream_bytes=280 total_bytes=34009
+TEST1_PASS hits=800
+TEST2_CHECKSUM_GZIP_PASS flips_rejected=500/500 drss_mib=0.144531
+TEST3_ORACLE_DET_PASS short_l=310 varlen=178 multik=125 byte_identical_1t_4t=1
+TEST4_CASE random_600_r23 edits=611 final_cut_checks=611 bisection_outside_hypothesis=0
+TEST4_CASE random_20k_r23 edits=300 final_cut_checks=300 bisection_outside_hypothesis=0
+TEST4_CASE period37_5k_r23 edits=300 final_cut_checks=300 bisection_outside_hypothesis=0
+TEST4_CASE period171_5k_r23 edits=300 final_cut_checks=300 bisection_outside_hypothesis=0
+TEST4_CASE random_20k_r150 edits=300 final_cut_checks=12 bisection_outside_hypothesis=288
+TEST4_CASE random_20k_r400 edits=300 final_cut_checks=0 bisection_outside_hypothesis=300
+TEST4_THM1_PASS edits=2111 primary_checks=2111 final_checks=1523 bisection_cases=588 rc_checks=2111
+ALL_COMPACTILE_TESTS_PASSED

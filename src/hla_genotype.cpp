@@ -121,7 +121,7 @@ static int hamming_clipped(const string& ref, int32_t pos, const string& qry, in
 
 int main(int argc, char** argv) {
     if (argc < 8) {
-        cerr << "usage: hla_vote_tlv8 <idx.tlv8> <ref.fa> <ids> <Allelelist.txt> <r1.fq> <r2.fq> <seed_step=1> [fmax=0]\n";
+        cerr << "usage: hla_genotype <idx.ct> <ref.fa> <ids> <Allelelist.txt> <r1.fq> <r2.fq> <seed_step=1> [fmax=0]\n";
         return 2;
     }
     string idx_path = argv[1], ref_p = argv[2], ids_p = argv[3], alist_p = argv[4], r1_p = argv[5], r2_p = argv[6];

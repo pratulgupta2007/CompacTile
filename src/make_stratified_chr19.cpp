@@ -11,7 +11,7 @@ using namespace compactile;
 
 int main(int argc, char** argv) {
     if (argc < 5) {
-        cerr << "usage: make_stratified <idx.tlv8> <in.fa> <out_prefix> <n_per_stratum=10000>\n";
+        cerr << "usage: make_stratified <idx.ct> <in.fa> <out_prefix> <n_per_stratum=10000>\n";
         return 2;
     }
     CompacTile idx;

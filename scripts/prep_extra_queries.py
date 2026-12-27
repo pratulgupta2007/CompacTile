@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare all auxiliary query/read/ablation inputs on Postman:
+"""Prepare all auxiliary query/read/ablation inputs:
 1. Intact chr21 p-arm (<13 Mbp) vs q-arm (>=15 Mbp) 10k k=31 query sets (50% RC)
 2. Variable-length (VarLen) l in {31,32,50,62,100,150,1000} present (10k) + probe-boundary chimeric absent (10k)
    on both HLA v3.66 and intact_chr19_N442
@@ -241,11 +241,11 @@ def gen_chr19_reads(chr19_fa: Path, out_fq: Path, n_reads: int = 100000, rlen: i
     print(f"[PREP] Wrote {written} reads to {out_fq}.", flush=True)
 
 def main():
-    root = Path.home() / "compactile_v2_bench/data"
+    root = Path(os.environ.get("COMPACTILE_DATA_DIR", str(Path.cwd() / "data")))
     hprc = root / "hprc_r2"
     aux = root / "aux"
     aux.mkdir(parents=True, exist_ok=True)
-    hla_fa = Path.home() / "postman_unified_20261213/HLA_inputs/ref.fa"
+    hla_fa = Path(os.environ.get("COMPACTILE_HLA_FA", str(root / "HLA/ref.fa")))
     c19_fa = hprc / "intact_chr19_N442.fa"
     c19_100 = hprc / "intact_chr19_N442_N100.fa"
     c21_fa = hprc / "intact_chr21_N458.fa"

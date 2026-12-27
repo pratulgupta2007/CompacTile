@@ -112,13 +112,23 @@ static std::vector<ReadRec> load_reads_fa(const std::string& path) {
 
 int main(int argc, char** argv) {
     if (argc < 5) {
-        std::fprintf(stderr, "Usage: %s <mover.idx> <reads.fa> <step> <fmax> [reps=1]\n", argv[0]);
+        std::fprintf(stderr, "Usage: %s <mover.idx> <reads.fa> <step> <fmax> [reps=1] [--band-shift B]\n", argv[0]);
         return 2;
     }
     std::string idx_p = argv[1], rd_p = argv[2];
     U32 step = U32(std::stoul(argv[3]));
     U64 fmax = std::stoull(argv[4]);
-    int reps = (argc >= 6) ? std::max(1, std::stoi(argv[5])) : 1;
+    if (step == 0 || fmax == 0) {
+        std::fprintf(stderr, "Error: step and fmax must be > 0\n");
+        return 2;
+    }
+    int reps = 1;
+    U32 band_shift = 0;
+    for (int i = 5; i < argc; ++i) {
+        std::string a = argv[i];
+        if (a == "--band-shift" && i + 1 < argc) band_shift = U32(std::stoul(argv[++i]));
+        else reps = std::max(1, std::stoi(a));
+    }
 
     double t0 = now_s();
     move_r<MOVER_SUPPORT_MODE> index;
@@ -199,6 +209,17 @@ int main(int argc, char** argv) {
     vt.init(1u << 16);
     constexpr int64_t DIAG_BIAS = (1LL << 30);
     constexpr U32 k = 31u;
+    auto add_vote = [&](U32 h, int64_t diag, U32 st, U32 w) {
+        if (band_shift == 0) {
+            vt.add(pack_vote_key(h, diag, st, DIAG_BIAS), w);
+        } else {
+            int64_t b = diag + DIAG_BIAS;
+            U32 b0 = U32((b >> band_shift) << 1);
+            U32 b1 = U32((((b + (1LL << (band_shift - 1))) >> band_shift) << 1) | 1LL);
+            vt.add((U64(h) << 33) | (U64(b0) << 1) | U64(st & 1u), w);
+            vt.add((U64(h) << 33) | (U64(b1) << 1) | U64(st & 1u), w);
+        }
+    };
 
     auto run_once = [&](double& elapsed_s, U64& digest, U64& g1, U64& g3, U64& g5, U64& tp) {
         double ta = now_s();
@@ -241,7 +262,7 @@ int main(int argc, char** argv) {
                         U32 id = pages_ptr[pos >> page_shift];
                         while (starts_ptr[id + 1] <= pos) ++id;
                         int64_t diag = int64_t(pos - starts_ptr[id]) - int64_t(p);
-                        vt.add(pack_vote_key(id, diag, 0u, DIAG_BIAS), 1u);
+                        add_vote(id, diag, 0u, 1u);
                         ++tp;
                     }
                 }
@@ -251,7 +272,7 @@ int main(int argc, char** argv) {
                         U32 id = pages_ptr[pos >> page_shift];
                         while (starts_ptr[id + 1] <= pos) ++id;
                         int64_t diag = int64_t(pos - starts_ptr[id]) + int64_t(p);
-                        vt.add(pack_vote_key(id, diag, 1u, DIAG_BIAS), 1u);
+                        add_vote(id, diag, 1u, 1u);
                         ++tp;
                     }
                 }
@@ -288,11 +309,11 @@ int main(int argc, char** argv) {
     double med = ts[ts.size() / 2];
     double nr = std::max<double>(1.0, double(reads.size()));
     const char* ename = (MOVER_SUPPORT_MODE == _locate_rlzsa) ? "mover_rlzsa" : "mover_move";
-    std::printf("{\"engine\":\"%s\",\"reads\":%zu,\"step\":%u,\"fmax\":%llu,"
+    std::printf("{\"engine\":\"%s\",\"reads\":%zu,\"step\":%u,\"fmax\":%llu,\"band_shift\":%u,"
                 "\"load_s\":%.4f,\"vote_s\":%.4f,\"us_per_read\":%.3f,\"reads_per_s\":%.1f,"
                 "\"peak_hwm_mib\":%.2f,\"placed_ge1_pct\":%.2f,\"placed_ge3_pct\":%.2f,\"placed_ge5_pct\":%.2f,"
                 "\"proj_ops\":%llu,\"place_digest\":\"0x%llx\"}\n",
-                ename, reads.size(), step, (unsigned long long)fmax,
+                ename, reads.size(), step, (unsigned long long)fmax, band_shift,
                 load_s, med, med * 1e6 / nr, nr / std::max(1e-9, med),
                 vmrss_mib(), 100.0 * double(g1) / nr, 100.0 * double(g3) / nr, 100.0 * double(g5) / nr,
                 (unsigned long long)tp, (unsigned long long)dig0);

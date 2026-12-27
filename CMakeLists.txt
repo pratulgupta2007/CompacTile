@@ -14,19 +14,25 @@ elseif(NOT MSVC)
     add_compile_options(-O3 -DNDEBUG)
 endif()
 
-if(COMPACTILE_OPENMP)
-    find_package(OpenMP)
-endif()
-
 set(MOVE_SRC "" CACHE PATH "Optional path to Move-r source checkout")
 set(VLBT_SRC "" CACHE PATH "Optional path to VLBT source checkout (with optional liblibsais.a)")
 set(PF2_LIB "" CACHE FILEPATH "Optional path to libpufferfish_fair_u64.a built by scripts/build_fair_pf2.sh")
+
+# Add Move-r before find_package(OpenMP) so Move-r's bundled string-utils can promote OpenMP targets cleanly
+if(MOVE_SRC AND EXISTS "${MOVE_SRC}/CMakeLists.txt")
+    add_subdirectory("${MOVE_SRC}" move-build EXCLUDE_FROM_ALL)
+endif()
+
+if(COMPACTILE_OPENMP)
+    find_package(OpenMP)
+endif()
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 # Always-available standalone CompacTile core targets (zero external dependencies)
 add_executable(compactile_bench src/compactile_bench.cpp)
 add_executable(read_place_ct src/read_place_ct.cpp)
+add_executable(l3_landmark_ablate src/l3_landmark_ablate.cpp)
 add_executable(test_compactile src/test_compactile.cpp)
 add_executable(test_scale src/test_scale.cpp)
 add_executable(make_stratified_chr19 src/make_stratified_chr19.cpp)
@@ -34,9 +40,10 @@ add_executable(make_stratified_chr19 src/make_stratified_chr19.cpp)
 if(OpenMP_CXX_FOUND)
     target_link_libraries(compactile_bench PRIVATE OpenMP::OpenMP_CXX)
     target_link_libraries(read_place_ct PRIVATE OpenMP::OpenMP_CXX)
+    target_link_libraries(l3_landmark_ablate PRIVATE OpenMP::OpenMP_CXX)
     target_link_libraries(test_compactile PRIVATE OpenMP::OpenMP_CXX)
     target_link_libraries(test_scale PRIVATE OpenMP::OpenMP_CXX)
-    add_executable(unitig_ablate src/unitig_ablate.cpp)  # cut-rule ablation (Supplementary Table S6)
+    add_executable(unitig_ablate src/unitig_ablate.cpp)  # cut-rule ablation (Supplementary Table S4A)
     target_link_libraries(unitig_ablate PRIVATE OpenMP::OpenMP_CXX)
     target_link_libraries(make_stratified_chr19 PRIVATE OpenMP::OpenMP_CXX)
 endif()
@@ -54,8 +61,6 @@ endif()
 
 # Optional Move-r PFP benchmark harnesses (L2-page-mapped + raw zero-translation)
 if(MOVE_SRC AND EXISTS "${MOVE_SRC}/CMakeLists.txt")
-    add_subdirectory("${MOVE_SRC}" move-build EXCLUDE_FROM_ALL)
-
     add_executable(bench_mover_pfp src/bench_mover_pfp.cpp)
     target_link_libraries(bench_mover_pfp PRIVATE move_r pthread)
 

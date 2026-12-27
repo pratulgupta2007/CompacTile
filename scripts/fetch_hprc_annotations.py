@@ -5,7 +5,7 @@ import concurrent.futures as cf
 import csv, os, sys, time, urllib.request
 from pathlib import Path
 
-ROOT = Path.home() / "compactile_v2_bench/data/hprc_r2"
+ROOT = Path(os.environ.get("COMPACTILE_HPRC_DIR", Path.home() / "compactile_data/hprc_r2"))
 ANNO = ROOT / "annotations"
 ANNO.mkdir(parents=True, exist_ok=True)
 

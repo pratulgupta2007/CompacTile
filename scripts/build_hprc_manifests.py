@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Parse all 466 HPRC R2 chromAlias + t2t + fai annotations to build exact extraction
 manifests for intact chr19, intact chr21 (>=25 Mbp), and 10 intact whole-human haplotypes (~30 Gbp)."""
-import csv, json
+import csv, json, os
 from pathlib import Path
 
-ROOT = Path.home() / "compactile_v2_bench/data/hprc_r2"
+ROOT = Path(os.environ.get("COMPACTILE_HPRC_DIR", Path.home() / "compactile_data/hprc_r2"))
 ANNO = ROOT / "annotations"
 
 asms = []

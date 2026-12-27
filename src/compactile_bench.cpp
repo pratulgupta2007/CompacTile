@@ -163,7 +163,7 @@ static int cmd_build(int argc, char** argv) {
         else { std::fprintf(stderr, "Unknown or incomplete option: %s\n", a.c_str()); return 2; }
     }
     if (fa.empty() || out.empty()) {
-        std::fprintf(stderr, "Usage: build --fa <in.fa> --out <idx.ctv3> [-k 31 -w 13 -r 23 --w-anc 4096 --prop-alpha 0.35 --threads 0 --order-mode 0]\n");
+        std::fprintf(stderr, "Usage: build --fa <in.fa> --out <idx.ct> [-k 31 -w 13 -r 23 --w-anc 4096 --prop-alpha 0.25 --threads 0 --order-mode 0]\n");
         return 2;
     }
     auto t0 = Clock::now();
@@ -220,7 +220,7 @@ static int cmd_query(int argc, char** argv) {
         else { std::fprintf(stderr, "Unknown or incomplete option: %s\n", a.c_str()); return 2; }
     }
     if (idx_path.empty()) {
-        std::fprintf(stderr, "Usage: query --idx <idx.tlv8> [--pos p.q] [--abs a.q] [--loc l.q] [--reps 5] [--oracle-out o.tsv]\n");
+        std::fprintf(stderr, "Usage: query --idx <idx.ct> [--pos p.q] [--abs a.q] [--loc l.q] [--reps 5] [--oracle-out o.tsv]\n");
         return 2;
     }
     CompacTile idx;
@@ -354,7 +354,7 @@ static int cmd_locate(int argc, char** argv) {
         else { std::fprintf(stderr, "Unknown or incomplete option: %s\n", a.c_str()); return 2; }
     }
     if (idx_path.empty() || pat_path.empty()) {
-        std::fprintf(stderr, "Usage: locate --idx <idx.ctv3> --pats <pats.q> [--out <hits.tsv>]\n");
+        std::fprintf(stderr, "Usage: locate --idx <idx.ct> --pats <pats.q> [--out <hits.tsv>]\n");
         return 2;
     }
     CompacTile idx;
@@ -397,7 +397,7 @@ static int cmd_short_l(int argc, char** argv) {
         else { std::fprintf(stderr, "Unknown or incomplete option: %s\n", a.c_str()); return 2; }
     }
     if (idx_path.empty() || pos_path.empty() || abs_path.empty()) {
-        std::fprintf(stderr, "Usage: short-l --idx <idx.ctv3> --pos <pos31.q> --abs <abs31.q> [--n-pos 1000 --n-abs 1000 --reps 3]\n");
+        std::fprintf(stderr, "Usage: short-l --idx <idx.ct> --pos <pos31.q> --abs <abs31.q> [--n-pos 1000 --n-abs 1000 --reps 3]\n");
         return 2;
     }
     CompacTile idx;
@@ -624,7 +624,7 @@ static int cmd_gen_queries(int argc, char** argv) {
 
 static int cmd_rss(int argc, char** argv) {
     // Apples-to-apples standalone Query Peak RSS (identical to bench_vlbt/bench_mover_64 rss mode: load + 50k locate!)
-    if (argc < 4) { std::fprintf(stderr, "Usage: rss <idx.tlv8> <queries.q>\n"); return 2; }
+    if (argc < 4) { std::fprintf(stderr, "Usage: rss <idx.ct> <queries.q>\n"); return 2; }
     CompacTile idx;
     idx.load(argv[2]);
     auto ql = load_kmer_file(argv[3], idx.cfg.k_min);

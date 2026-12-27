@@ -2,11 +2,11 @@
 """Extract intact HPRC Release 2 chr19 (N=442, 27.08 Gbp), chr21 (N=458, 18.38 Gbp),
 and 10 intact whole-human haplotypes (WG10, 30.08 Gbp) directly from HPRC_r2_assemblies_0.6.1.agc
 using agc getctg / agc getset, plus nested N-ladders and SHA-256 manifests."""
-import csv, hashlib, os, subprocess as sp, sys
+import csv, hashlib, os, shutil, subprocess as sp, sys
 from pathlib import Path
 
-ROOT = Path.home() / "compactile_v2_bench/data/hprc_r2"
-AGC_BIN = str(Path.home() / "compactile_v2_bench/bin/agc")
+ROOT = Path(os.environ.get("COMPACTILE_HPRC_DIR", Path.home() / "compactile_data/hprc_r2"))
+AGC_BIN = os.environ.get("AGC_BIN", shutil.which("agc") or "agc")
 AGC_FILE = str(ROOT / "HPRC_r2_assemblies_0.6.1.agc")
 
 # Map assembly_name -> AGC sample name (exact or prefix match!)

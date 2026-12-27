@@ -5,7 +5,7 @@ Fails gracefully (exit 0 with SKIP note) if outbound HTTPS/FTP is unavailable so
 import gzip, math, os, random, subprocess as sp, sys, urllib.request
 from pathlib import Path
 
-OUT_DIR = Path.home() / "compactile_v2_bench/data/ecoli"
+OUT_DIR = Path(os.environ.get("COMPACTILE_ECOLI_DIR", Path.home() / "compactile_data/ecoli"))
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 DONE_FLAG = OUT_DIR / "ECOLI_BINS_READY"
 

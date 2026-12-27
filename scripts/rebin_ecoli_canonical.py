@@ -2,12 +2,12 @@
 """Canonical (strand-invariant) 21-mer FracMinHash Mash distances over all downloaded RefSeq E. coli
 complete chromosomes, then build 5 cohorts (N=50) targeting pairwise divergence ~0.1/0.5/1/2/3 %.
 Cohort divergence = median pairwise Mash distance INSIDE the cohort (what matters for index redundancy)."""
-import gzip, math, random, sys
+import gzip, math, os, random, sys
 from pathlib import Path
 import numpy as np
 
-RAW = Path.home() / "compactile_v2_bench/data/ecoli/raw"
-OUT = Path.home() / "compactile_v2_bench/data/ecoli_canon"
+RAW = Path(os.environ.get("COMPACTILE_ECOLI_RAW_DIR", Path.home() / "compactile_data/ecoli/raw"))
+OUT = Path(os.environ.get("COMPACTILE_ECOLI_OUT_DIR", Path.home() / "compactile_data/ecoli_canon"))
 OUT.mkdir(parents=True, exist_ok=True)
 K = 21
 MOD = 100

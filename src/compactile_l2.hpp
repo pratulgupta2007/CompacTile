@@ -133,6 +133,7 @@ struct PartitionedPTHash {
         clear();
         n_keys = keys.size();
         if (n_keys == 0) return;
+        if (n_keys > UINT32_MAX) throw std::overflow_error("PTHash n_keys > 2^32-1");
 
         p_bits = 0;
         while (p_bits < 12u && (1ULL << p_bits) * 131072ULL < n_keys) ++p_bits;
@@ -259,13 +260,13 @@ struct PartitionedPTHash {
         (void)n_threads;
 
         parts.resize(n_parts + 1);
-        U32 b_acc = 0, r_acc = 0;
+        U64 b_acc = 0, r_acc = 0;
         for (U32 pid = 0; pid < n_parts; ++pid) {
-            parts[pid] = {pcnt[pid], b_acc, r_acc};
-            b_acc += U32(p_pilots[pid].size());
-            r_acc += U32(p_remap[pid].size());
+            parts[pid] = {pcnt[pid], U32(b_acc), U32(r_acc)};
+            b_acc += p_pilots[pid].size(); r_acc += p_remap[pid].size();
+            if (b_acc > UINT32_MAX || r_acc > UINT32_MAX) throw std::overflow_error("PTHash offset > 2^32-1");
         }
-        parts[n_parts] = {pcnt[n_parts], b_acc, r_acc};
+        parts[n_parts] = {pcnt[n_parts], U32(b_acc), U32(r_acc)};
         pilots.resize(b_acc);
         ov_pilots.clear();
         remap.allocate(r_acc, bits_for(std::max<U64>(1, max_nk)));
@@ -598,6 +599,7 @@ struct RunCapTable {
     void finalize() {
         caps.clear(); occs.clear(); bloom.clear();
         if (staging.empty()) return;
+        if (staging.size() > UINT32_MAX) throw std::overflow_error("RunCapTable occ > 2^32-1");
         std::sort(staging.begin(), staging.end());
         occs.reserve(staging.size());
         for (size_t a = 0; a < staging.size(); ) {
@@ -1092,8 +1094,8 @@ struct Wave1Directory {
             U64 a_acc = 0, h_acc = 0;
             for (size_t ai = 0; ai < size_t(nhv); ++ai) {
                 anc_spans[ai] = {U32(a_acc), U32(h_acc)};
-                a_acc += sbr.get_gamma();
-                h_acc += sbr.get_gamma();
+                a_acc += sbr.get_gamma(); h_acc += sbr.get_gamma();
+                if (a_acc > UINT32_MAX || h_acc > UINT32_MAX) throw std::runtime_error("corrupt anc_spans > 2^32-1");
             }
             anc_spans[size_t(nhv)] = {U32(a_acc), U32(h_acc)};
 
@@ -1163,7 +1165,7 @@ struct Wave1Directory {
                                 U64 w = get_bits_u64(heg_stream.data(), pos + s, std::min<U32>(64u, S - s));
                                 while (w) {
                                     U32 loc = s + U32(std::countr_zero(w)); w &= (w - 1ULL);
-                                    oc += slot_occ(anc_slots.at(alo + loc));
+                                    oc += slot_occ(anc_slots.at(size_t(alo) + size_t(loc)));
                                 }
                             }
                         } else {
@@ -1171,7 +1173,7 @@ struct Wave1Directory {
                             for (U32 j = 0; j < deg; ++j) {
                                 U32 loc = U32(get_bits_u64(heg_stream.data(), pos + U64(j) * w_loc, w_loc));
                                 if (loc >= S) throw std::runtime_error("corrupt heg loc >= S");
-                                oc += slot_occ(anc_slots.at(alo + loc));
+                                oc += slot_occ(anc_slots.at(size_t(alo) + size_t(loc)));
                             }
                         }
                         hoccs[hid] = oc;

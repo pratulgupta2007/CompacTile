@@ -27,6 +27,13 @@
 #ifdef _OPENMP
 #include <omp.h>
 #endif
+#include <iostream>
+#ifndef _WIN32
+#include <cstdio>
+#include <fcntl.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#endif
 
 namespace compactile {
 #ifdef COMPACTILE_CUT_HOOK
@@ -877,7 +884,7 @@ public:
         U32 sh = (tot_v <= 16u) ? 0u : ((tot_v <= 256u) ? 1u : ((tot_v <= 65536u) ? 2u : 3u));
         U32 v = w1.lookup_shard_val(sh, cq);
         U32 rev_sh = w1.win - 1u - mi.phase;
-        if (v < S) return verify_slot_count_w1(w1.anc_slots.at(alo + v), cq, rcq, mi, rev_sh);
+        if (v < S) return verify_slot_count_w1(w1.anc_slots.at(size_t(alo) + size_t(v)), cq, rcq, mi, rev_sh);
         U32 lh = v - S;
         if (lh >= H) return 0;
         U64 b0, b1, occ;
@@ -895,7 +902,7 @@ public:
             loc0 = U32(get_bits_u64(w1.heg_stream.data(), pos, w_loc));
         }
         if (loc0 >= S) return 0;
-        return (verify_slot_count_w1(w1.anc_slots.at(alo + loc0), cq, rcq, mi, rev_sh) > 0) ? occ : 0ULL;
+        return (verify_slot_count_w1(w1.anc_slots.at(size_t(alo) + size_t(loc0)), cq, rcq, mi, rev_sh) > 0) ? occ : 0ULL;
     }
 
     template <typename HitFn>
@@ -909,9 +916,7 @@ public:
         U32 v = w1.lookup_shard_val(sh, cq);
         U32 rev_sh = w1.win - 1u - mi.phase;
         bool matched = false;
-        if (v < S) {
-            return emit_slot_w1(w1.anc_slots.at(alo + v), cq, rcq, q_is_rc, mi, rev_sh, true, max_heavy_occ, matched, on_hit);
-        }
+        if (v < S) return emit_slot_w1(w1.anc_slots.at(size_t(alo) + size_t(v)), cq, rcq, q_is_rc, mi, rev_sh, true, max_heavy_occ, matched, on_hit);
         U32 lh = v - S;
         if (lh >= H) return true;
         U64 b0, b1, occ;
@@ -2564,6 +2569,35 @@ public:
         }
     };
 
+    // Byte-packed (h, pos) origins: 5 B/occ (<=40b) or 6 B/occ (<=48b) vs 8 B/occ; lazy zero-fault malloc
+    struct PackedOrigins {
+        uint8_t* data = nullptr; size_t len = 0; U32 pbits = 0, stride = 8; U64 pmask = 0;
+        PackedOrigins() = default;
+        PackedOrigins(const PackedOrigins&) = delete;
+        PackedOrigins& operator=(const PackedOrigins&) = delete;
+        ~PackedOrigins() { clear_free(); }
+        void allocate(size_t n, U32 hbits, U32 pb) {
+            clear_free(); len = n; pbits = pb; pmask = pb ? ((1ULL << pb) - 1ULL) : 0ULL;
+            stride = (hbits + pb <= 40u) ? 5u : ((hbits + pb <= 48u) ? 6u : 8u);
+            if (!n) return;
+            data = static_cast<uint8_t*>(std::malloc(n * size_t(stride) + 8u));
+            if (!data) throw std::bad_alloc();
+            std::memset(data + n * size_t(stride), 0, 8u);
+        }
+        inline void set(size_t i, U32 h, U32 p) {
+            U64 v = (U64(h) << pbits) | U64(p);
+            uint8_t* d = data + i * size_t(stride);
+            if (stride == 5u) std::memcpy(d, &v, 5); else if (stride == 6u) std::memcpy(d, &v, 6); else std::memcpy(d, &v, 8);
+        }
+        inline std::array<U32, 2> operator[](size_t i) const {
+            U64 v = 0; const uint8_t* s = data + i * size_t(stride);
+            if (stride == 5u) std::memcpy(&v, s, 5); else if (stride == 6u) std::memcpy(&v, s, 6); else std::memcpy(&v, s, 8);
+            return {U32(v >> pbits), U32(v & pmask)};
+        }
+        inline size_t size() const { return len; }
+        void clear_free() { std::free(data); data = nullptr; len = 0; }
+    };
+
     static void split_long_span(const uint8_t* b4, U32 a, U32 b, std::vector<U32>& out) {
         U32 len = b - a;
         if (len <= SLT_M) return;
@@ -2694,6 +2728,7 @@ public:
         };
 
         n_runs = 0;
+        U32 max_seq_len = 0;
         const U32 h = (cfg.k_min - 1) / 2;
 
         int n_threads = 1;
@@ -2710,6 +2745,7 @@ public:
                 if (n_runs == UINT32_MAX) throw std::runtime_error("sequence count overflow");
                 U32 run_id = n_runs++;
                 if (s.size() >= (1ULL << 31)) throw std::runtime_error("sequence length >= 2^31");
+                if (s.size() > max_seq_len) max_seq_len = U32(s.size());
                 if (cfg.k_min == 31u && cfg.window == 13u) run_caps.add_sequence_runs(run_id, s);
                 const U32 SL = U32(s.size());
                 if (SL < cfg.k_min) return;
@@ -2763,7 +2799,7 @@ public:
                 std::vector<U32> origs;
                 std::vector<RunSpan> spans;
             };
-            const size_t max_batch_bytes = std::min<size_t>(512ULL << 20, std::max<size_t>(32ULL << 20, size_t(n_threads) * (48ULL << 20)));
+            const size_t max_batch_bytes = std::min<size_t>(256ULL << 20, std::max<size_t>(16ULL << 20, size_t(n_threads) * (16ULL << 20)));
             const size_t max_batch_seqs = 8192;
             std::vector<std::string> batch_seqs;
             std::vector<U32> batch_ids;
@@ -2913,6 +2949,7 @@ public:
                 if (n_runs == UINT32_MAX) throw std::runtime_error("sequence count overflow");
                 U32 run_id = n_runs++;
                 if (s.size() >= (1ULL << 31)) throw std::runtime_error("sequence length >= 2^31");
+                if (s.size() > max_seq_len) max_seq_len = U32(s.size());
                 if (cfg.k_min == 31u && cfg.window == 13u) run_caps.add_sequence_runs(run_id, s);
                 batch_seqs.emplace_back(s);
                 batch_ids.push_back(run_id);
@@ -3019,8 +3056,8 @@ public:
             std::vector<U64> new_bb;
             std::vector<uint16_t> new_vs;
             U64 new_total_bases = 0;
-            new_bb.reserve(T_old);
-            new_vs.reserve(T_old);
+            new_bb.reserve(T_old / 2 + 1024);
+            new_vs.reserve(T_old / 2 + 1024);
             new_dna.reserve(dna.size());
 
             size_t nht_sz = std::max<size_t>(1u << 14, std::bit_ceil(size_t(T_old) / 2 + 16));
@@ -3254,55 +3291,36 @@ public:
                 }
             }
         }
-        std::vector<U64> origins_begin(size_t(T) + 1);
-        std::vector<U32> origins_rc_off(T);
-        U64 acc = 0;
-        U32 max_occ = 0;
+        std::vector<U64> origins_begin(size_t(T) + 1), origins_rc_off(T);
+        U64 acc = 0; U32 max_occ = 0;
         for (U32 t = 0; t < T; ++t) {
             U64 tot = U64(fwd_cnt[t]) + U64(rc_cnt[t]);
             if (tot > std::numeric_limits<U32>::max()) throw std::overflow_error("tile multiplicity exceeds 2^32 - 1");
-            origins_begin[t] = acc;
-            origins_rc_off[t] = fwd_cnt[t];
+            origins_begin[t] = acc; origins_rc_off[t] = U64(fwd_cnt[t]);
             acc += tot;
             if (U32(tot) > max_occ) max_occ = U32(tot);
         }
         origins_begin[T] = acc;
-
-        // Pack valid_starts-free tile_meta right now and free bld_bb!
         pack_tile_meta(bld_bb, fwd_cnt, rc_cnt, max_occ);
-        std::vector<U64>().swap(bld_bb);
-        std::vector<U32>().swap(fwd_cnt);
-        std::vector<U32>().swap(rc_cnt);
+        std::vector<U64>().swap(bld_bb); std::vector<U32>().swap(fwd_cnt); std::vector<U32>().swap(rc_cnt);
 
-        std::vector<std::array<U32, 2>> origins(static_cast<size_t>(acc));
-        std::vector<U32> cf(T, 0);
-        std::vector<U32> cr = origins_rc_off;
-        size_t sp_idx = 0;
-        U64 global_oi = 0;
-        U32 cur_run = 0, cur_pos = 0;
+        PackedOrigins origins;
+        origins.allocate(size_t(acc), bits_for(n_runs > 0 ? n_runs - 1 : 0), bits_for(max_seq_len));
+        std::vector<U64> cf(T, 0), cr = origins_rc_off;
+        size_t sp_idx = 0; U64 global_oi = 0; U32 cur_run = 0, cur_pos = 0;
         for (auto& blk : raw_origs.blocks) {
             for (U32 trc : blk) {
                 while (sp_idx < run_spans.size() && run_spans[sp_idx].orig_idx == global_oi) {
-                    cur_run = run_spans[sp_idx].run_id;
-                    cur_pos = run_spans[sp_idx].rbeg;
-                    ++sp_idx;
+                    cur_run = run_spans[sp_idx].run_id; cur_pos = run_spans[sp_idx].rbeg; ++sp_idx;
                 }
                 U32 tid = trc >> 1;
-                if (trc & 1u) {
-                    origins[size_t(origins_begin[tid] + cr[tid]++)] = {cur_run, cur_pos};
-                } else {
-                    origins[size_t(origins_begin[tid] + cf[tid]++)] = {cur_run, cur_pos};
-                }
-                cur_pos += bld_vs[tid];
-                ++global_oi;
+                origins.set(size_t(origins_begin[tid] + ((trc & 1u) ? cr[tid]++ : cf[tid]++)), cur_run, cur_pos);
+                cur_pos += bld_vs[tid]; ++global_oi;
             }
             std::vector<U32>().swap(blk);
         }
-        raw_origs.clear_free();
-        std::vector<RunSpan>().swap(run_spans);
-        std::vector<uint16_t>().swap(bld_vs);
-        std::vector<U32>().swap(cf);
-        std::vector<U32>().swap(cr);
+        raw_origs.clear_free(); std::vector<RunSpan>().swap(run_spans);
+        std::vector<uint16_t>().swap(bld_vs); std::vector<U64>().swap(cf); std::vector<U64>().swap(cr);
 
         // Layer 3 first (frees origins/origins_begin/origins_rc_off early before bit-stream merge!)
         build_layer3_consume(origins, origins_begin, origins_rc_off);
@@ -3316,55 +3334,77 @@ public:
         return "seq" + std::to_string(h);
     }
 
-    static void check_plain_fasta_header(const std::string& fasta_path) {
+    static bool probe_fasta_is_gzip(const std::string& fasta_path) {
+        if (fasta_path == "-") return false;
         std::ifstream probe(fasta_path, std::ios::binary);
         if (!probe) throw std::runtime_error("cannot open " + fasta_path);
-        unsigned char magic[6] = {};
-        probe.read(reinterpret_cast<char*>(magic), 6);
-        std::streamsize got = probe.gcount();
-        if (got >= 2 && magic[0] == 0x1Fu && magic[1] == 0x8Bu)
-            throw std::runtime_error("compressed gzip input is not supported directly; decompress " + fasta_path + " before indexing");
-        if (got >= 3 && magic[0] == 'B' && magic[1] == 'Z' && magic[2] == 'h')
-            throw std::runtime_error("compressed bzip2 input is not supported directly; decompress " + fasta_path + " before indexing");
-        if (got >= 6 && magic[0] == 0xFDu && magic[1] == '7' && magic[2] == 'z' && magic[3] == 'X' && magic[4] == 'Z' && magic[5] == 0x00u)
-            throw std::runtime_error("compressed xz input is not supported directly; decompress " + fasta_path + " before indexing");
-        if (got >= 4 && magic[0] == 0x28u && magic[1] == 0xB5u && magic[2] == 0x2Fu && magic[3] == 0xFDu)
-            throw std::runtime_error("compressed zstd input is not supported directly; decompress " + fasta_path + " before indexing");
-        if (got >= 4 && magic[0] == 'P' && magic[1] == 'K' && magic[2] == 0x03u && magic[3] == 0x04u)
-            throw std::runtime_error("compressed zip input is not supported directly; decompress " + fasta_path + " before indexing");
+        unsigned char m[6] = {};
+        probe.read(reinterpret_cast<char*>(m), 6);
+        std::streamsize g = probe.gcount();
+        if (g >= 2 && m[0] == 0x1Fu && m[1] == 0x8Bu) return true;
+        if ((g >= 3 && m[0] == 'B' && m[1] == 'Z' && m[2] == 'h') ||
+            (g >= 6 && m[0] == 0xFDu && m[1] == '7' && m[2] == 'z' && m[3] == 'X' && m[4] == 'Z' && m[5] == 0x00u) ||
+            (g >= 4 && m[0] == 0x28u && m[1] == 0xB5u && m[2] == 0x2Fu && m[3] == 0xFDu) ||
+            (g >= 4 && m[0] == 'P' && m[1] == 'K' && m[2] == 0x03u && m[3] == 0x04u))
+            throw std::runtime_error("unsupported compressed input; use plain FASTA, .fa.gz, or stdin (-): " + fasta_path);
+        return false;
     }
 
     void build_from_fasta(const std::string& fasta_path) {
-        check_plain_fasta_header(fasta_path);
+        bool is_gz = probe_fasta_is_gzip(fasta_path);
         std::vector<std::string> names;
         build_streaming([&](auto&& emit_seq) {
-            std::ifstream in(fasta_path);
-            if (!in) throw std::runtime_error("cannot open " + fasta_path);
-            std::string line, seq, cur_name;
-            seq.reserve(2500000);
-            bool in_rec = false;
+            std::string line, seq, cur_name; seq.reserve(2500000); bool in_rec = false;
             auto flush = [&]() {
-                if (in_rec) {
-                    names.push_back(std::move(cur_name));
-                    cur_name.clear();
-                    emit_seq(seq);
-                    seq.clear();
-                    in_rec = false;
-                }
+                if (!in_rec) return;
+                names.push_back(std::move(cur_name)); cur_name.clear();
+                emit_seq(seq); seq.clear(); in_rec = false;
             };
-            while (std::getline(in, line)) {
-                if (!line.empty() && line.back() == '\r') line.pop_back();
-                if (!line.empty() && line[0] == '>') {
-                    flush();
-                    size_t a = 1;
-                    while (a < line.size() && (line[a] == ' ' || line[a] == '\t')) ++a;
+            auto handle = [&](std::string_view sv) {
+                if (!sv.empty() && sv.back() == '\r') sv.remove_suffix(1);
+                if (!sv.empty() && sv[0] == '>') {
+                    flush(); size_t a = 1;
+                    while (a < sv.size() && (sv[a] == ' ' || sv[a] == '\t')) ++a;
                     size_t b = a;
-                    while (b < line.size() && line[b] != ' ' && line[b] != '\t') ++b;
-                    cur_name = line.substr(a, b - a);
-                    in_rec = true;
-                } else if (in_rec) {
-                    seq += line;
+                    while (b < sv.size() && sv[b] != ' ' && sv[b] != '\t') ++b;
+                    cur_name.assign(sv.substr(a, b - a)); in_rec = true;
+                } else if (in_rec) seq.append(sv);
+            };
+            if (is_gz) {
+#ifndef _WIN32
+                int pfd[2];
+                if (pipe(pfd) != 0) throw std::runtime_error("pipe() failed");
+                pid_t pid = fork();
+                if (pid < 0) { close(pfd[0]); close(pfd[1]); throw std::runtime_error("fork() failed"); }
+                if (pid == 0) {
+                    dup2(pfd[1], STDOUT_FILENO);
+                    int dn = open("/dev/null", O_WRONLY); if (dn >= 0) { dup2(dn, STDERR_FILENO); close(dn); }
+                    close(pfd[0]); close(pfd[1]);
+                    char* av[] = {const_cast<char*>("gzip"), const_cast<char*>("-dc"), const_cast<char*>(fasta_path.c_str()), nullptr};
+                    execvp("gzip", av); _exit(127);
                 }
+                close(pfd[1]);
+                FILE* fp = fdopen(pfd[0], "rb");
+                if (!fp) { close(pfd[0]); waitpid(pid, nullptr, 0); throw std::runtime_error("fdopen failed"); }
+                char buf[65536];
+                while (std::fgets(buf, sizeof(buf), fp)) {
+                    size_t n = std::strlen(buf);
+                    if (n > 0 && buf[n - 1] == '\n') { line.append(buf, n - 1); handle(line); line.clear(); }
+                    else line.append(buf, n);
+                }
+                if (!line.empty()) handle(line);
+                std::fclose(fp);
+                int st = 0; waitpid(pid, &st, 0);
+                if (!WIFEXITED(st) || WEXITSTATUS(st) != 0) throw std::runtime_error("gzip decompression failed: " + fasta_path);
+#else
+                throw std::runtime_error("gzip streaming requires POSIX; decompress " + fasta_path);
+#endif
+            } else if (fasta_path == "-") {
+                while (std::getline(std::cin, line)) handle(line);
+            } else {
+                std::ifstream in(fasta_path);
+                if (!in) throw std::runtime_error("cannot open " + fasta_path);
+                while (std::getline(in, line)) handle(line);
             }
             flush();
         });
@@ -3641,9 +3681,9 @@ private:
 #endif
 
         std::vector<U64> heavy;
-        flat_lows.reset_for_append(low_bits, size_t(est_light));
-        std::vector<U64> tmp_lslots;
-        tmp_lslots.reserve(size_t(est_light));
+        const size_t est_res = size_t(std::min<U64>(est_light, (sum_starts * 2ULL) / (U64(win) + 1ULL) + 1024ULL));
+        flat_lows.reset_for_append(low_bits, est_res);
+        std::vector<U64> tmp_lslots; tmp_lslots.reserve(est_res);
         std::vector<U64> tmp_offsets(nb + 1, 0);
 
         // CSG (Canonical Super-k-mer Equivalence Group) temporary buffers
@@ -3961,7 +4001,8 @@ private:
         gocc_overflow.clear();
         group_addresses.clear();
         if (!heavy.empty()) {
-            const U32 h_pass_bits = (T > 30000000u && heavy.size() > 1024) ? 3u
+            const U32 h_pass_bits = (T > 50000000u && heavy.size() > 1024) ? 4u
+                                  : (T > 30000000u && heavy.size() > 1024) ? 3u
                                   : (T > 2000000u && heavy.size() > 1024) ? 2u : 0u;
             const U32 n_hpasses = 1u << h_pass_bits;
             const U32 h_pass_shift = 2u * k_min - h_pass_bits;
@@ -4060,7 +4101,6 @@ private:
             group_addresses.shrink_to_exact();
             group_keys.shrink_to_fit();
             pack_group_meta(tmp_gs, tmp_gocc);
-            build_gk_offsets();
         }
         build_wave1_from_legacy(n_threads);
         fast_mod6.init(mod6_lut());
@@ -4086,7 +4126,7 @@ private:
         w1.n_heavy_keys = ngk;
         std::vector<std::pair<U64, U64>> hv_pairs;
         if (ngk > 0) {
-            hv_pairs.reserve(size_t(group_addresses.count));
+            size_t dedup_thr = 1u << 24;
             for (size_t g = 0; g < ngk; ++g) {
                 U64 cq = group_keys[g], rcq = rev64(cq, w1.klen);
                 auto mi = minimizer64_canon(cq, rcq);
@@ -4099,9 +4139,15 @@ private:
                     U32 mp = pos + (d ? rev_sh : mi.phase), sb = mi.q_pal ? d : (d ^ mi.q_mdir);
                     hv_pairs.push_back({mi.anc, (U64(tid) << w1.pos_shift) | (U64(mp) << 1) | U64(sb)});
                 }
+                if (hv_pairs.size() >= dedup_thr) {
+                    std::sort(hv_pairs.begin(), hv_pairs.end());
+                    hv_pairs.erase(std::unique(hv_pairs.begin(), hv_pairs.end()), hv_pairs.end());
+                    dedup_thr = std::max<size_t>(1u << 24, hv_pairs.size() * 2);
+                }
             }
             std::sort(hv_pairs.begin(), hv_pairs.end());
             hv_pairs.erase(std::unique(hv_pairs.begin(), hv_pairs.end()), hv_pairs.end());
+            hv_pairs.shrink_to_fit();
         }
 
         w1.hv_ancs.clear();
@@ -4405,76 +4451,69 @@ private:
             }
         }
 
-        // Emit collapsed L2_L into HashFP8Light (p_bits <= min(26, m_bits))
+        // Emit collapsed L2_L directly into HashFP8Light via 2-pass streaming (zero new_light/tmp_slots!)
         const U32 max_id_all = nt + w1.leg.n_zleg + w1.leg.n_dleg;
         const U32 new_slot_w = bits_for(max_id_all > 0 ? max_id_all - 1u : 0u) + w1.pos_shift;
         {
-            std::vector<std::pair<U64, U64>> new_light;
-            new_light.reserve(size_t(light_slots.count));
-            for (size_t ob = 0; ob < old_nb; ++ob) {
-                U64 lo = offsets.at(ob) >> 1, hi = offsets.at(ob + 1) >> 1;
-                U64 hi_part = U64(ob) << low_bits;
-                for (U64 i = lo; i < hi; ) {
-                    U64 lv = low_bits ? flat_lows.at(size_t(i)) : 0ULL;
-                    U64 j = i + 1;
-                    while (j < hi && (low_bits == 0 || flat_lows.at(size_t(j)) == lv)) ++j;
-                    U64 h_anc = w1.perm_anc(hi_part | lv);
-                    if (j - i == 1) {
-                        U64 a = light_slots.at(size_t(i));
-                        if (U32(a >> w1.pos_shift) < nt) { new_light.push_back({h_anc, a}); i = j; continue; }
-                    }
-                    raw_tms.clear();
-                    for (U64 p = i; p < j; ++p) {
-                        U64 a = light_slots.at(size_t(p));
-                        U32 sb = U32(a & 1ULL), id = U32(a >> w1.pos_shift);
-                        if (id < nt) {
-                            raw_tms.push_back(a);
-                        } else {
-                            U64 s0, s1, cocc;
-                            get_csg_meta(size_t(id - nt), s0, s1, cocc);
-                            for (U64 mi = s0; mi < s1; ++mi) {
-                                U64 mem = csg_members.at(size_t(mi));
-                                raw_tms.push_back((U64(mem >> w1.pos_bits) << w1.pos_shift) | (U64(mem & w1.pos_mask) << 1) | U64(sb));
-                            }
-                        }
-                    }
-                    if (raw_tms.size() == 1) {
-                        new_light.push_back({h_anc, raw_tms[0]});
-                    } else {
-                        classify_raw(raw_tms);
-                        for (size_t a = 0; a < cbuf.size(); ) {
-                            size_t b = a + 1;
-                            while (b < cbuf.size() && cbuf[b].same_cls(cbuf[a])) ++b;
-                            U32 aid = UINT32_MAX;
-                            if (b - a >= 2) {
-                                uint8_t isz = 1;
-                                if (make_key(a, b, isz)) {
-                                    U32 ci = find_only(key_buf, isz);
-                                    if (ci != UINT32_MAX) aid = cands[ci].assigned_id;
-                                }
-                            }
-                            if (aid != UINT32_MAX) {
-                                new_light.push_back({h_anc, (U64(aid) << w1.pos_shift) | (U64(cbuf[a].mp) << 1) | U64(cbuf[a].meta >> 16)});
-                            } else {
-                                for (size_t q = a; q < b; ++q) new_light.push_back({h_anc, cbuf[q].tms});
-                            }
-                            a = b;
-                        }
-                    }
-                    i = j;
-                }
-            }
-            const size_t nl = new_light.size();
+            U64 nl_exact = total_raw_light;
+            for (const auto& kv : accepted) nl_exact -= U64(cands[kv.second].ref_l) * U64(cands[kv.second].len - 1u);
+            const size_t nl = size_t(nl_exact);
             w1.p_bits = std::min<U32>(1u, w1.m_bits);
             while (w1.p_bits < 26u && w1.p_bits < w1.m_bits && (1ULL << w1.p_bits) * 16ULL < nl) ++w1.p_bits;
             w1.bkt_shift = w1.m_bits - w1.p_bits;
             w1.fp_shift = (w1.bkt_shift >= 8u) ? (w1.bkt_shift - 8u) : 0u;
             const size_t nb = size_t(1ULL << w1.p_bits);
 
+            auto stream_w1_light = [&](auto&& on_slot) {
+                for (size_t ob = 0; ob < old_nb; ++ob) {
+                    U64 lo = offsets.at(ob) >> 1, hi = offsets.at(ob + 1) >> 1, hi_part = U64(ob) << low_bits;
+                    for (U64 i = lo; i < hi; ) {
+                        U64 lv = low_bits ? flat_lows.at(size_t(i)) : 0ULL, j = i + 1;
+                        while (j < hi && (low_bits == 0 || flat_lows.at(size_t(j)) == lv)) ++j;
+                        U64 h_anc = w1.perm_anc(hi_part | lv);
+                        if (j - i == 1) {
+                            U64 a = light_slots.at(size_t(i));
+                            if (U32(a >> w1.pos_shift) < nt) { on_slot(h_anc, a); i = j; continue; }
+                        }
+                        raw_tms.clear();
+                        for (U64 p = i; p < j; ++p) {
+                            U64 a = light_slots.at(size_t(p)); U32 sb = U32(a & 1ULL), id = U32(a >> w1.pos_shift);
+                            if (id < nt) raw_tms.push_back(a);
+                            else {
+                                U64 s0, s1, cocc; get_csg_meta(size_t(id - nt), s0, s1, cocc);
+                                for (U64 mi = s0; mi < s1; ++mi) {
+                                    U64 mem = csg_members.at(size_t(mi));
+                                    raw_tms.push_back((U64(mem >> w1.pos_bits) << w1.pos_shift) | (U64(mem & w1.pos_mask) << 1) | U64(sb));
+                                }
+                            }
+                        }
+                        if (raw_tms.size() == 1) on_slot(h_anc, raw_tms[0]);
+                        else {
+                            classify_raw(raw_tms);
+                            for (size_t a = 0; a < cbuf.size(); ) {
+                                size_t b = a + 1;
+                                while (b < cbuf.size() && cbuf[b].same_cls(cbuf[a])) ++b;
+                                U32 aid = UINT32_MAX; uint8_t isz = 1;
+                                if (b - a >= 2 && make_key(a, b, isz)) {
+                                    U32 ci = find_only(key_buf, isz);
+                                    if (ci != UINT32_MAX) aid = cands[ci].assigned_id;
+                                }
+                                if (aid != UINT32_MAX) on_slot(h_anc, (U64(aid) << w1.pos_shift) | (U64(cbuf[a].mp) << 1) | U64(cbuf[a].meta >> 16));
+                                else for (size_t q = a; q < b; ++q) on_slot(h_anc, cbuf[q].tms);
+                                a = b;
+                            }
+                        }
+                        i = j;
+                    }
+                }
+            };
             std::vector<U32> cnt(nb, 0);
-            for (const auto& kv : new_light) ++cnt[size_t(kv.first >> w1.bkt_shift)];
+            stream_w1_light([&](U64 h_anc, U64) { ++cnt[size_t(h_anc >> w1.bkt_shift)]; });
             std::vector<U64> boff(nb + 1, 0);
             for (size_t b = 0; b < nb; ++b) boff[b + 1] = boff[b] + cnt[b];
+            std::vector<U32>().swap(cnt);
+            if (boff[nb] != nl_exact) throw std::runtime_error("Wave1 L2_L slot count mismatch");
+
             std::vector<uint8_t> has_hv_b(nb, 0);
             for (U64 a : w1.hv_ancs) has_hv_b[size_t(w1.perm_anc(a) >> w1.bkt_shift)] = 1;
             w1.offsets.allocate(nb + 1, bits_for(std::max<U64>(1, nl)) + 1u);
@@ -4482,33 +4521,31 @@ private:
             w1.offsets.set(nb, boff[nb] << 1);
             std::vector<uint8_t>().swap(has_hv_b);
 
-            w1.flat_fps.resize(nl);
-            std::vector<U64> tmp_slots(nl);
+            w1.flat_fps.resize(nl); w1.light_slots.allocate(nl, new_slot_w);
             std::vector<U64> cur = boff;
-            for (const auto& kv : new_light) {
-                size_t b = size_t(kv.first >> w1.bkt_shift);
-                U64 pos = cur[b]++;
-                w1.flat_fps[size_t(pos)] = uint8_t((kv.first >> w1.fp_shift) & 0xFFULL);
-                tmp_slots[size_t(pos)] = kv.second;
-            }
-            std::vector<std::pair<U64, U64>>().swap(new_light);
+            stream_w1_light([&](U64 h_anc, U64 slot) {
+                U64 pos = cur[size_t(h_anc >> w1.bkt_shift)]++;
+                w1.flat_fps[size_t(pos)] = uint8_t((h_anc >> w1.fp_shift) & 0xFFULL);
+                w1.light_slots.set(size_t(pos), slot);
+            });
+            std::vector<U64>().swap(cur);
+            offsets.clear(); flat_lows.clear(); light_slots.clear(); csg_meta.clear(); csg_members.clear();
+            std::vector<std::pair<U32, U64>>().swap(csg_occ_overflow);
+
             std::vector<std::pair<uint8_t, U64>> tmp;
             for (size_t b = 0; b < nb; ++b) {
                 U64 lo = boff[b], hi = boff[b + 1];
                 if (hi - lo <= 1) continue;
                 tmp.clear();
-                for (U64 i = lo; i < hi; ++i) tmp.push_back({w1.flat_fps[size_t(i)], tmp_slots[size_t(i)]});
+                for (U64 i = lo; i < hi; ++i) tmp.push_back({w1.flat_fps[size_t(i)], w1.light_slots.at(size_t(i))});
                 std::sort(tmp.begin(), tmp.end(), [](const auto& x, const auto& y) {
                     return (x.first != y.first) ? (x.first < y.first) : (x.second < y.second);
                 });
                 for (size_t k = 0; k < tmp.size(); ++k) {
                     w1.flat_fps[size_t(lo + k)] = tmp[k].first;
-                    tmp_slots[size_t(lo + k)] = tmp[k].second;
+                    w1.light_slots.assign_at(size_t(lo + k), tmp[k].second);
                 }
             }
-            w1.light_slots.allocate(nl, new_slot_w);
-            for (size_t i = 0; i < nl; ++i) w1.light_slots.set(i, tmp_slots[i]);
-            std::vector<U64>().swap(tmp_slots);
         }
 
         // Build M1b-LocalShard over L2_H using Unified LEG
@@ -4594,11 +4631,8 @@ private:
                 return (a.ai != b.ai) ? (a.ai < b.ai) : (a.g < b.g);
             });
 
-            struct LocalHeg { U32 ai; std::vector<U32> locs; U64 occ; };
-            std::vector<LocalHeg> hegs;
-            std::vector<U32> key_local_v(ngk, 0u);
-            std::vector<U32> tmp_locs;
-
+            std::vector<U32> heg_ai, heg_locs, key_local_v(ngk, 0u), tmp_locs;
+            std::vector<U64> heg_occ, heg_off(1, 0ULL);
             struct VecHash {
                 size_t operator()(const std::vector<U32>& v) const noexcept {
                     U64 h = 14695981039346656037ULL ^ v.size();
@@ -4607,23 +4641,19 @@ private:
                 }
             };
             std::unordered_map<std::vector<U32>, U32, VecHash> loc_heg_map;
-
             size_t ki = 0;
             for (size_t ai = 0; ai < w1.hv_ancs.size(); ++ai) {
-                w1.anc_spans[ai].h_lo = U32(hegs.size());
-                U32 alo = w1.anc_spans[ai].a_lo;
-                U32 S_ai = w1.anc_spans[ai + 1].a_lo - alo;
+                w1.anc_spans[ai].h_lo = U32(heg_ai.size());
+                U32 alo = w1.anc_spans[ai].a_lo, S_ai = w1.anc_spans[ai + 1].a_lo - alo;
                 const auto& mvec = tms_to_loc[ai];
                 loc_heg_map.clear();
-                U32 h_base = U32(hegs.size());
-
+                U32 h_base = U32(heg_ai.size());
                 while (ki < ngk && kitems[ki].ai == ai) {
                     U32 g = kitems[ki].g;
                     U64 cq = group_keys[g], rcq = rev64(cq, w1.klen);
                     auto mi = minimizer64_canon(cq, rcq);
                     U32 rev_sh = w1.win - 1u - mi.phase;
-                    U64 s0, s1, gocc;
-                    get_group_meta(g, s0, s1, gocc);
+                    U64 s0, s1, gocc; get_group_meta(g, s0, s1, gocc);
                     tmp_locs.clear();
                     for (U64 i = s0; i < s1; ++i) {
                         U64 a = group_addresses.at(size_t(i));
@@ -4636,39 +4666,83 @@ private:
                     }
                     std::sort(tmp_locs.begin(), tmp_locs.end());
                     tmp_locs.erase(std::unique(tmp_locs.begin(), tmp_locs.end()), tmp_locs.end());
-                    if (tmp_locs.size() == 1) {
-                        key_local_v[g] = tmp_locs[0];
-                    } else {
+                    if (tmp_locs.size() == 1) key_local_v[g] = tmp_locs[0];
+                    else {
                         auto it = loc_heg_map.find(tmp_locs);
                         U32 lh;
                         if (it == loc_heg_map.end()) {
-                            lh = U32(hegs.size()) - h_base;
-                            loc_heg_map.emplace(tmp_locs, lh);
-                            hegs.push_back({U32(ai), tmp_locs, gocc});
-                        } else {
-                            lh = it->second;
-                        }
+                            lh = U32(heg_ai.size()) - h_base; loc_heg_map.emplace(tmp_locs, lh);
+                            heg_ai.push_back(U32(ai)); heg_occ.push_back(gocc);
+                            heg_locs.insert(heg_locs.end(), tmp_locs.begin(), tmp_locs.end());
+                            heg_off.push_back(heg_locs.size());
+                        } else lh = it->second;
                         key_local_v[g] = S_ai + lh;
                     }
                     ++ki;
                 }
                 std::vector<std::pair<U64, U32>>().swap(tms_to_loc[ai]);
             }
-            w1.anc_spans[w1.hv_ancs.size()].h_lo = U32(hegs.size());
+            w1.anc_spans[w1.hv_ancs.size()].h_lo = U32(heg_ai.size());
             std::vector<std::vector<std::pair<U64, U32>>>().swap(tms_to_loc);
+            group_meta.clear(); group_addresses.clear(); std::vector<std::pair<U32, U64>>().swap(gocc_overflow);
 
-            std::vector<U64> skeys[4];
-            std::vector<U32> svals[4];
+            // Encode HEG stream & free flat CSR hegs BEFORE PTHash allocates!
+            w1.n_hegs = heg_ai.size();
+            if (w1.n_hegs > 0) {
+                CladeBitWriter bw; std::vector<U64> boffs(w1.n_hegs + 1, 0);
+                for (size_t i = 0; i < w1.n_hegs; ++i) {
+                    boffs[i] = bw.nbits;
+                    U32 ai = heg_ai[i], alo = w1.anc_spans[ai].a_lo, S = w1.anc_spans[ai + 1].a_lo - alo;
+                    U32 w_loc = bits_for(std::max<U32>(1, S - 1u));
+                    U32* lptr = heg_locs.data() + size_t(heg_off[i]);
+                    U32 deg = U32(heg_off[i + 1] - heg_off[i]);
+                    if (U64(S) < U64(deg) * U64(w_loc)) {
+                        bw.put_bits(1u, 1u); size_t lp = 0;
+                        for (U32 s = 0; s < S; ++s) {
+                            if (lp < deg && lptr[lp] == s) { bw.put_bits(1u, 1u); ++lp; } else bw.put_bits(0u, 1u);
+                        }
+                    } else {
+                        bw.put_bits(0u, 1u); size_t best_j = 0;
+                        for (size_t j = 0; j < deg; ++j)
+                            if (U32(w1.anc_slots.at(size_t(alo) + size_t(lptr[j])) >> w1.pos_shift) < nt) { best_j = j; break; }
+                        if (best_j != 0) std::swap(lptr[0], lptr[best_j]);
+                        for (U32 j = 0; j < deg; ++j) bw.put_bits(lptr[j], w_loc);
+                    }
+                }
+                boffs[w1.n_hegs] = bw.nbits;
+                std::vector<U32>().swap(heg_ai); std::vector<U32>().swap(heg_locs); std::vector<U64>().swap(heg_off);
+                bw.trim_to_exact(2); w1.heg_stream = std::move(bw.words);
+
+                size_t n_sb = (w1.n_hegs + 31) / 32; w1.heg_super_boff.assign(n_sb + 1, 0ULL);
+                U64 max_rel = 1;
+                for (size_t sb = 0; sb < n_sb; ++sb) {
+                    size_t h0 = sb * 32, h1 = std::min(w1.n_hegs, h0 + 32);
+                    w1.heg_super_boff[sb] = boffs[h0];
+                    for (size_t h = h0; h <= h1; ++h) max_rel = std::max(max_rel, boffs[h] - boffs[h0]);
+                }
+                w1.heg_super_boff[n_sb] = boffs[w1.n_hegs];
+                w1.heg_rel_bits = bits_for(max_rel);
+                w1.heg_occ_bits = choose_opt_occ_bits(heg_occ, (w1.heg_rel_bits < 63u) ? (64u - w1.heg_rel_bits) : 1u);
+                w1.heg_occ_mask = (1ULL << w1.heg_occ_bits) - 1ULL;
+                w1.heg_occ_ov.clear();
+                w1.heg_meta.allocate(w1.n_hegs + 1, w1.heg_rel_bits + w1.heg_occ_bits);
+                for (size_t h = 0; h < w1.n_hegs; ++h) {
+                    U64 rel = boffs[h] - w1.heg_super_boff[h >> 5], oc = heg_occ[h];
+                    if (oc >= w1.heg_occ_mask) { w1.heg_occ_ov.push_back({U32(h), oc}); oc = w1.heg_occ_mask; }
+                    w1.heg_meta.set(h, (rel << w1.heg_occ_bits) | oc);
+                }
+                w1.heg_meta.set(w1.n_hegs, (boffs[w1.n_hegs] - w1.heg_super_boff[w1.n_hegs >> 5]) << w1.heg_occ_bits);
+                std::vector<U64>().swap(heg_occ);
+            }
+
+            std::vector<U64> skeys[4]; std::vector<U32> svals[4];
             for (const auto& item : kitems) {
                 U32 ai = item.ai, g = item.g;
-                U32 tot_v = (w1.anc_spans[ai + 1].a_lo - w1.anc_spans[ai].a_lo)
-                          + (w1.anc_spans[ai + 1].h_lo - w1.anc_spans[ai].h_lo);
+                U32 tot_v = (w1.anc_spans[ai + 1].a_lo - w1.anc_spans[ai].a_lo) + (w1.anc_spans[ai + 1].h_lo - w1.anc_spans[ai].h_lo);
                 U32 sh = (tot_v <= 16u) ? 0u : ((tot_v <= 256u) ? 1u : ((tot_v <= 65536u) ? 2u : 3u));
-                skeys[sh].push_back(group_keys[g]);
-                svals[sh].push_back(key_local_v[g]);
+                skeys[sh].push_back(group_keys[g]); svals[sh].push_back(key_local_v[g]);
             }
-            std::vector<KeyItem>().swap(kitems);
-            std::vector<U32>().swap(key_local_v);
+            std::vector<U64>().swap(group_keys); std::vector<KeyItem>().swap(kitems); std::vector<U32>().swap(key_local_v);
 
             for (U32 sh = 0; sh < 4u; ++sh) {
                 if (skeys[sh].empty()) continue;
@@ -4681,81 +4755,16 @@ private:
                     }
                 } else if (sh == 1u) {
                     w1.val8.assign(skeys[1].size(), 0u);
-                    for (size_t i = 0; i < skeys[1].size(); ++i)
-                        w1.val8[size_t(w1.phf[1].lookup(skeys[1][i]))] = uint8_t(svals[1][i]);
+                    for (size_t i = 0; i < skeys[1].size(); ++i) w1.val8[size_t(w1.phf[1].lookup(skeys[1][i]))] = uint8_t(svals[1][i]);
                 } else if (sh == 2u) {
                     w1.val16.assign(skeys[2].size(), 0u);
-                    for (size_t i = 0; i < skeys[2].size(); ++i)
-                        w1.val16[size_t(w1.phf[2].lookup(skeys[2][i]))] = uint16_t(svals[2][i]);
+                    for (size_t i = 0; i < skeys[2].size(); ++i) w1.val16[size_t(w1.phf[2].lookup(skeys[2][i]))] = uint16_t(svals[2][i]);
                 } else {
-                    U32 mx = 1;
-                    for (U32 v : svals[3]) mx = std::max(mx, v);
+                    U32 mx = 1; for (U32 v : svals[3]) mx = std::max(mx, v);
                     w1.val_wide.allocate(skeys[3].size(), bits_for(mx));
-                    for (size_t i = 0; i < skeys[3].size(); ++i)
-                        w1.val_wide.set(size_t(w1.phf[3].lookup(skeys[3][i])), svals[3][i]);
+                    for (size_t i = 0; i < skeys[3].size(); ++i) w1.val_wide.set(size_t(w1.phf[3].lookup(skeys[3][i])), svals[3][i]);
                 }
-                std::vector<U64>().swap(skeys[sh]);
-                std::vector<U32>().swap(svals[sh]);
-            }
-
-            // Encode HEG stream using LSB-first CladeBitWriter (+2 zero pad words for get_bits_u64)
-            w1.n_hegs = hegs.size();
-            if (w1.n_hegs > 0) {
-                CladeBitWriter bw;
-                std::vector<U64> boffs(w1.n_hegs + 1, 0), hoccs(w1.n_hegs, 0);
-                for (size_t i = 0; i < w1.n_hegs; ++i) {
-                    boffs[i] = bw.nbits;
-                    hoccs[i] = hegs[i].occ;
-                    U32 ai = hegs[i].ai;
-                    U32 alo = w1.anc_spans[ai].a_lo;
-                    U32 S = w1.anc_spans[ai + 1].a_lo - alo;
-                    U32 w_loc = bits_for(std::max<U32>(1, S - 1u));
-                    U32 deg = U32(hegs[i].locs.size());
-                    if (U64(S) < U64(deg) * U64(w_loc)) {
-                        bw.put_bits(1u, 1u);
-                        size_t lp = 0;
-                        for (U32 s = 0; s < S; ++s) {
-                            if (lp < deg && hegs[i].locs[lp] == s) { bw.put_bits(1u, 1u); ++lp; }
-                            else bw.put_bits(0u, 1u);
-                        }
-                    } else {
-                        bw.put_bits(0u, 1u);
-                        size_t best_j = 0;
-                        for (size_t j = 0; j < deg; ++j) {
-                            if (U32(w1.anc_slots.at(alo + hegs[i].locs[j]) >> w1.pos_shift) < nt) { best_j = j; break; }
-                        }
-                        if (best_j != 0) std::swap(hegs[i].locs[0], hegs[i].locs[best_j]);
-                        for (U32 l : hegs[i].locs) bw.put_bits(l, w_loc);
-                    }
-                }
-                boffs[w1.n_hegs] = bw.nbits;
-                bw.trim_to_exact(2);
-                w1.heg_stream = std::move(bw.words);
-
-                size_t n_sb = (w1.n_hegs + 31) / 32;
-                w1.heg_super_boff.assign(n_sb + 1, 0ULL);
-                U64 max_rel = 1;
-                for (size_t sb = 0; sb < n_sb; ++sb) {
-                    size_t h0 = sb * 32, h1 = std::min(w1.n_hegs, h0 + 32);
-                    w1.heg_super_boff[sb] = boffs[h0];
-                    for (size_t h = h0; h <= h1; ++h) max_rel = std::max(max_rel, boffs[h] - boffs[h0]);
-                }
-                w1.heg_super_boff[n_sb] = boffs[w1.n_hegs];
-                w1.heg_rel_bits = bits_for(max_rel);
-                U32 max_ob = (w1.heg_rel_bits < 63u) ? (64u - w1.heg_rel_bits) : 1u;
-                w1.heg_occ_bits = choose_opt_occ_bits(hoccs, max_ob);
-                w1.heg_occ_mask = (1ULL << w1.heg_occ_bits) - 1ULL;
-                w1.heg_occ_ov.clear();
-                w1.heg_meta.allocate(w1.n_hegs + 1, w1.heg_rel_bits + w1.heg_occ_bits);
-                for (size_t h = 0; h < w1.n_hegs; ++h) {
-                    U64 rel = boffs[h] - w1.heg_super_boff[h >> 5];
-                    U64 oc = hoccs[h];
-                    if (oc >= w1.heg_occ_mask) {
-                        w1.heg_occ_ov.push_back({U32(h), oc}); oc = w1.heg_occ_mask;
-                    }
-                    w1.heg_meta.set(h, (rel << w1.heg_occ_bits) | oc);
-                }
-                w1.heg_meta.set(w1.n_hegs, (boffs[w1.n_hegs] - w1.heg_super_boff[w1.n_hegs >> 5]) << w1.heg_occ_bits);
+                std::vector<U64>().swap(skeys[sh]); std::vector<U32>().swap(svals[sh]);
             }
         }
     }
@@ -4825,29 +4834,32 @@ private:
     }
 
 public:
-    // Public compatibility overload (preserves caller vectors, converts absolute rc_split -> relative U32 offsets)
+    // Public compatibility overload (preserves caller vectors, converts absolute rc_split -> relative U64 offsets)
     void build_layer3(const std::vector<std::array<U32, 2>>& origins,
                       const std::vector<U64>& origins_begin,
                       const std::vector<U64>& origins_rc_split) {
-        auto o_copy = origins;
-        auto ob_copy = origins_begin;
-        std::vector<U32> orc(origins_rc_split.size());
+        auto o_copy = origins; auto ob_copy = origins_begin;
+        std::vector<U64> orc(origins_rc_split.size()); U32 mxp = 0;
         for (size_t t = 0; t < orc.size(); ++t) {
-            orc[t] = U32(origins_rc_split[t] - origins_begin[t]);
+            orc[t] = origins_rc_split[t] - origins_begin[t];
             std::sort(o_copy.begin() + ptrdiff_t(origins_begin[t]), o_copy.begin() + ptrdiff_t(origins_rc_split[t]));
             std::sort(o_copy.begin() + ptrdiff_t(origins_rc_split[t]), o_copy.begin() + ptrdiff_t(origins_begin[t + 1]));
         }
-        build_layer3_consume(o_copy, ob_copy, orc);
+        for (const auto& o : o_copy) if (o[1] > mxp) mxp = o[1];
+        PackedOrigins po; po.allocate(o_copy.size(), bits_for(n_runs > 0 ? n_runs - 1 : 0), bits_for(mxp));
+        for (size_t i = 0; i < o_copy.size(); ++i) po.set(i, o_copy[i][0], o_copy[i][1]);
+        std::vector<std::array<U32, 2>>().swap(o_copy);
+        build_layer3_consume(po, ob_copy, orc);
     }
 
     // ---- Layer 3: Bucket-Queue Set Cover + Multi-Copy Shield + Bit-Packed anc_tab + Self-Delimiting Stream ----
-    void build_layer3_consume(std::vector<std::array<U32, 2>>& origins,
+    void build_layer3_consume(PackedOrigins& origins,
                               std::vector<U64>& origins_begin,
-                              std::vector<U32>& origins_rc_off) {
+                              std::vector<U64>& origins_rc_off) {
         const U32 T = n_tiles;
         const U32 N = n_runs;
         U32 max_pos = 0;
-        for (const auto& o : origins) if (o[1] > max_pos) max_pos = o[1];
+        for (size_t i = 0; i < origins.size(); ++i) { U32 p = origins[i][1]; if (p > max_pos) max_pos = p; }
         if (max_pos >= (1u << 31)) throw std::runtime_error("pos >= 2^31");
         hap_bits = bits_for(N > 0 ? N - 1 : 0);
         pos_bits = bits_for(max_pos);
@@ -4884,7 +4896,7 @@ public:
 
         const U32 half_W = cfg.W_anc / 2;
         std::vector<U32> hap_maxp(N, 0);
-        for (const auto& o : origins) if (o[1] > hap_maxp[o[0]]) hap_maxp[o[0]] = o[1];
+        for (size_t i = 0; i < origins.size(); ++i) { auto o = origins[i]; if (o[1] > hap_maxp[o[0]]) hap_maxp[o[0]] = o[1]; }
         struct Bkt { U32 min_p = UINT32_MAX; U32 max_p = 0; };
         std::vector<std::vector<Bkt>> hap_bkt(N);
         for (U32 h = 0; h < N; ++h) hap_bkt[h].resize(hap_maxp[h] / half_W + 2);
@@ -5060,78 +5072,63 @@ public:
 #define COMPACTILE_MAX_SLICE_BLOCKS 6u
 #endif
         static constexpr U32 MAX_SLICE_CANDS = COMPACTILE_MAX_SLICE_BLOCKS;
-        struct SliceCands { U32 n = 0; U32 a[MAX_SLICE_CANDS]{}; };
-        std::vector<SliceCands> slice_cands(2 * size_t(T));
-        const int64_t max_vote_dist = int64_t(cfg.W_anc) * 16LL; // 64 kb: covers 45 kb rDNA + HLA, skips Mb HSat deserts!
+        std::vector<U32> sc_first(2 * size_t(T), UINT32_MAX), sc_extra; // 8 B/tile vs 56 B/tile!
+        std::vector<std::vector<U32>> t_sc_extra(static_cast<size_t>(std::max(1, n_threads)));
+        const int64_t max_vote_dist = int64_t(cfg.W_anc) * 16LL;
 #ifdef _OPENMP
         #pragma omp parallel num_threads(n_threads) if(n_threads > 1 && T >= 1024)
 #endif
         {
-            std::vector<U32> votes;
-            std::vector<std::pair<U32, U32>> cnt_a;
+            int tid_omp = 0;
+#ifdef _OPENMP
+            tid_omp = omp_get_thread_num();
+#endif
+            auto& my_ex = t_sc_extra[size_t(tid_omp)];
+            std::vector<U32> votes; std::vector<std::pair<U32, U32>> cnt_a;
 #ifdef _OPENMP
             #pragma omp for schedule(dynamic, 256)
 #endif
             for (U32 t = 0; t < T; ++t) {
                 U64 tb0 = origins_begin[t], tbs = tb0 + origins_rc_off[t], tb1 = origins_begin[t + 1];
                 for (U32 s = 0; s < 2; ++s) {
-                    U64 b0 = (s == 0) ? tb0 : tbs;
-                    U64 b1 = (s == 0) ? tbs : tb1;
+                    U64 b0 = (s == 0) ? tb0 : tbs, b1 = (s == 0) ? tbs : tb1;
                     if (b1 - b0 == 0) continue;
+                    const size_t si = 2 * size_t(t) + s;
                     if (b1 - b0 == 1) {
-                        U32 h = origins[size_t(b0)][0];
-                        U32 p = origins[size_t(b0)][1];
+                        auto o0 = origins[size_t(b0)]; U32 h = o0[0], p = o0[1];
                         const auto& va = hap_ancs[h];
                         if (!va.empty()) {
-                            auto it = std::lower_bound(va.begin(), va.end(), p,
-                                                       [](const HAnc& x, U32 val) { return x.pos < val; });
-                            int64_t bd = max_vote_dist + 1;
-                            U32 ba = M;
-                            if (it != va.end()) {
-                                int64_t d = int64_t(it->pos) - int64_t(p);
-                                if (d < bd) { bd = d; ba = it->a; }
-                            }
-                            if (it != va.begin()) {
-                                int64_t d = int64_t(p) - int64_t((it - 1)->pos);
-                                if (d < bd) { bd = d; ba = (it - 1)->a; }
-                            }
-                            if (ba < M) {
-                                auto& sc = slice_cands[2 * size_t(t) + s];
-                                sc.n = 1u;
-                                sc.a[0] = ba;
-                            }
+                            auto it = std::lower_bound(va.begin(), va.end(), p, [](const HAnc& x, U32 v) { return x.pos < v; });
+                            int64_t bd = max_vote_dist + 1; U32 ba = M;
+                            if (it != va.end()) { int64_t d = int64_t(it->pos) - int64_t(p); if (d < bd) { bd = d; ba = it->a; } }
+                            if (it != va.begin()) { int64_t d = int64_t(p) - int64_t((it - 1)->pos); if (d < bd) { bd = d; ba = (it - 1)->a; } }
+                            if (ba < M) sc_first[si] = ba;
                         }
                         continue;
                     }
                     votes.clear();
                     for (U64 j = b0; j < b1; ) {
-                        U32 h = origins[size_t(j)][0];
-                        U64 j2 = j + 1;
+                        U32 h = origins[size_t(j)][0]; U64 j2 = j + 1;
                         while (j2 < b1 && origins[size_t(j2)][0] == h) ++j2;
                         const auto& va = hap_ancs[h];
                         if (!va.empty()) {
-                            const U64 m_t = j2 - j;
-                            if (m_t <= 8) {
+                            if (j2 - j <= 8) {
                                 for (U64 q = j; q < j2; ++q) {
                                     U32 p = origins[size_t(q)][1];
-                                    auto it = std::lower_bound(va.begin(), va.end(), p,
-                                                               [](const HAnc& x, U32 val) { return x.pos < val; });
-                                    if (it != va.end() && it->pos == p) {
-                                        votes.push_back(it->a);
-                                    } else {
+                                    auto it = std::lower_bound(va.begin(), va.end(), p, [](const HAnc& x, U32 v) { return x.pos < v; });
+                                    if (it != va.end() && it->pos == p) votes.push_back(it->a);
+                                    else {
                                         if (it != va.begin() && int64_t(p) - int64_t((it - 1)->pos) <= max_vote_dist) votes.push_back((it - 1)->a);
                                         if (it != va.end() && int64_t(it->pos) - int64_t(p) <= max_vote_dist) votes.push_back(it->a);
                                     }
                                 }
                             } else {
-                                size_t ai = 0;
-                                const size_t m_a = va.size();
+                                size_t ai = 0, m_a = va.size();
                                 for (U64 q = j; q < j2; ++q) {
                                     U32 p = origins[size_t(q)][1];
                                     while (ai < m_a && va[ai].pos < p) ++ai;
-                                    if (ai < m_a && va[ai].pos == p) {
-                                        votes.push_back(va[ai].a);
-                                    } else {
+                                    if (ai < m_a && va[ai].pos == p) votes.push_back(va[ai].a);
+                                    else {
                                         if (ai > 0 && int64_t(p) - int64_t(va[ai - 1].pos) <= max_vote_dist) votes.push_back(va[ai - 1].a);
                                         if (ai < m_a && int64_t(va[ai].pos) - int64_t(p) <= max_vote_dist) votes.push_back(va[ai].a);
                                     }
@@ -5141,32 +5138,52 @@ public:
                         j = j2;
                     }
                     if (votes.empty()) continue;
-                    std::sort(votes.begin(), votes.end());
-                    cnt_a.clear();
+                    std::sort(votes.begin(), votes.end()); cnt_a.clear();
                     for (size_t i = 0; i < votes.size(); ) {
-                        size_t j = i + 1;
-                        while (j < votes.size() && votes[j] == votes[i]) ++j;
-                        U32 c = U32(j - i);
-                        if (c >= 2u) cnt_a.emplace_back(c, votes[i]);
+                        size_t j = i + 1; while (j < votes.size() && votes[j] == votes[i]) ++j;
+                        if (j - i >= 2) cnt_a.emplace_back(U32(j - i), votes[i]);
                         i = j;
                     }
                     std::sort(cnt_a.begin(), cnt_a.end(), [](const auto& x, const auto& y) {
-                        if (x.first != y.first) return x.first > y.first;
-                        return x.second < y.second;
+                        return (x.first != y.first) ? (x.first > y.first) : (x.second < y.second);
                     });
-                    auto& sc = slice_cands[2 * size_t(t) + s];
-                    sc.n = U32(std::min<size_t>(cnt_a.size(), MAX_SLICE_CANDS));
-                    for (U32 k = 0; k < sc.n; ++k) sc.a[k] = cnt_a[k].second;
+                    U32 nc = U32(std::min<size_t>(cnt_a.size(), MAX_SLICE_CANDS));
+                    if (nc == 1u) sc_first[si] = cnt_a[0].second;
+                    else if (nc >= 2u) {
+                        my_ex.push_back(t); my_ex.push_back((s << 16) | nc);
+                        for (U32 k = 0; k < nc; ++k) my_ex.push_back(cnt_a[k].second);
+                    }
                 }
             }
         }
+        for (auto& ex : t_sc_extra) {
+            for (size_t p = 0; p < ex.size(); ) {
+                U32 t = ex[p], hdr = ex[p + 1], s = hdr >> 16, nc = hdr & 0xFFFFu;
+                size_t off = sc_extra.size();
+                if (off >= (1ULL << 31)) throw std::overflow_error("sc_extra overflow");
+                sc_first[2 * size_t(t) + s] = 0x80000000u | U32(off);
+                sc_extra.push_back(nc);
+                for (U32 k = 0; k < nc; ++k) sc_extra.push_back(ex[p + 2 + k]);
+                p += 2 + nc;
+            }
+            std::vector<U32>().swap(ex);
+        }
+        std::vector<std::vector<U32>>().swap(t_sc_extra);
+        auto get_sc = [&](size_t si, U32 out_a[MAX_SLICE_CANDS]) -> U32 {
+            U32 v = sc_first[si];
+            if (v == UINT32_MAX) return 0u;
+            if ((v & 0x80000000u) == 0u) { out_a[0] = v; return 1u; }
+            size_t off = size_t(v & 0x7FFFFFFFu); U32 nc = sc_extra[off];
+            for (U32 k = 0; k < nc; ++k) out_a[k] = sc_extra[off + 1 + k];
+            return nc;
+        };
         std::vector<std::vector<U32>> bin_tiles(M);
         for (U32 t = 0; t < T; ++t) {
             for (U32 s = 0; s < 2; ++s) {
                 U64 tb0 = origins_begin[t], tbs = tb0 + origins_rc_off[t], tb1 = origins_begin[t + 1];
                 if (((s == 0) ? (tbs - tb0) : (tb1 - tbs)) < 2) continue;
-                const auto& sc = slice_cands[2 * size_t(t) + s];
-                for (U32 k = 0; k < sc.n; ++k) bin_tiles[size_t(sc.a[k])].push_back(t);
+                U32 sc_a[MAX_SLICE_CANDS], nc = get_sc(2 * size_t(t) + s, sc_a);
+                for (U32 k = 0; k < nc; ++k) bin_tiles[size_t(sc_a[k])].push_back(t);
             }
         }
 
@@ -5548,18 +5565,12 @@ public:
             for (U32 ot = 0; ot < T; ++ot) {
                 U64 tb0 = origins_begin[ot], tbs = tb0 + origins_rc_off[ot], tb1 = origins_begin[ot + 1];
                 U64 c0 = tbs - tb0, c1 = tb1 - tbs;
-                const auto& sc0 = slice_cands[2 * size_t(ot)];
-                const auto& sc1 = slice_cands[2 * size_t(ot) + 1];
+                U32 sc0_a[MAX_SLICE_CANDS], sc1_a[MAX_SLICE_CANDS];
+                U32 sc0_n = get_sc(2 * size_t(ot), sc0_a), sc1_n = get_sc(2 * size_t(ot) + 1, sc1_a);
                 U32 pa = M, ppos = 0;
-                if (sc0.n > 0 && (sc1.n == 0 || c0 >= c1)) {
-                    pa = sc0.a[0];
-                    ppos = origins[size_t(tb0)][1];
-                } else if (sc1.n > 0) {
-                    pa = sc1.a[0];
-                    ppos = origins[size_t(tbs)][1];
-                } else if (tb0 < tb1) {
-                    ppos = origins[size_t(tb0)][1];
-                }
+                if (sc0_n > 0 && (sc1_n == 0 || c0 >= c1)) { pa = sc0_a[0]; ppos = origins[size_t(tb0)][1]; }
+                else if (sc1_n > 0) { pa = sc1_a[0]; ppos = origins[size_t(tbs)][1]; }
+                else if (tb0 < tb1) ppos = origins[size_t(tb0)][1];
                 lkeys[ot] = {pa, ppos, ot};
             }
             std::sort(lkeys.begin(), lkeys.end(), [](const LotKey& x, const LotKey& y) {
@@ -5616,7 +5627,8 @@ public:
             std::vector<U32> gaps_buf;
             struct M2Op { uint8_t kind; U32 a; int64_t b; }; // 0: run(a), 1: skip(a=q-2), 2: jump(a=q, b=rem)
             std::vector<M2Op> m2_ops;
-            std::vector<std::pair<U32, int64_t>> best_match_q; // per-instance (q, dist) for RIL 1-to-1 matching
+            std::vector<std::pair<U32, int64_t>> best_match_q;
+            std::vector<std::array<U32, 2>> slice_buf;
 
             const U64 pmask = anc_pos_mask;
             const U32 raw_ent_bits = hap_bits + pos_bits;
@@ -5943,28 +5955,21 @@ public:
                 else { cbw.put_bits(1, 1); cbw.put_bits(1, 1); }
 
                 for (U32 s = 0; s < 2; ++s) {
-                    U64 b0 = (s == 0) ? tb0 : tbs;
-                    U64 b1 = (s == 0) ? tbs : tb1;
-                    U32 cnt = U32(b1 - b0);
+                    U64 b0 = (s == 0) ? tb0 : tbs, b1 = (s == 0) ? tbs : tb1, cnt = b1 - b0;
                     if (cnt == 0) continue;
-
-                    size_t raw_bits = 2 + gamma_len(cnt) + size_t(cnt) * raw_ent_bits; // 00 = Mode 0
-                    const std::array<U32, 2>* slice_ptr = origins.data() + size_t(b0);
-                    U32 n_chosen = 0;
-                    size_t chosen_bits_sum = 0;
-                    size_t rem_cnt = cnt;
-
-                    const auto& sc = slice_cands[2 * size_t(ot) + s];
-                    if (sc.n > 0) {
-                        used.assign(cnt, 0);
-                        bool cand_dead[MAX_SLICE_CANDS]{};
-                        const size_t min_rem = 1;
-                        for (U32 iter = 0; iter < MAX_SLICE_CANDS && rem_cnt >= min_rem; ++iter) {
-                            int64_t best_gain = 0;
-                            best_marked.clear();
-                            for (U32 ci = 0; ci < sc.n; ++ci) {
+                    size_t raw_bits = 2 + gamma_len(cnt) + size_t(cnt) * raw_ent_bits;
+                    slice_buf.resize(size_t(cnt));
+                    for (size_t q = 0; q < size_t(cnt); ++q) slice_buf[q] = origins[size_t(b0) + q];
+                    const std::array<U32, 2>* slice_ptr = slice_buf.data();
+                    U32 n_chosen = 0; size_t chosen_bits_sum = 0, rem_cnt = size_t(cnt);
+                    U32 sc_a[MAX_SLICE_CANDS], sc_n = get_sc(2 * size_t(ot) + s, sc_a);
+                    if (sc_n > 0) {
+                        used.assign(size_t(cnt), 0); bool cand_dead[MAX_SLICE_CANDS]{};
+                        for (U32 iter = 0; iter < MAX_SLICE_CANDS && rem_cnt >= 1; ++iter) {
+                            int64_t best_gain = 0; best_marked.clear();
+                            for (U32 ci = 0; ci < sc_n; ++ci) {
                                 if (cand_dead[ci]) continue;
-                                if (!encode_block_into(trial_w, sc.a[ci], s, slice_ptr, cnt, used, marked, n_chosen == 0, imp_a)) {
+                                if (!encode_block_into(trial_w, sc_a[ci], s, slice_ptr, size_t(cnt), used, marked, n_chosen == 0, imp_a)) {
                                     cand_dead[ci] = true;
                                     continue;
                                 }
@@ -5993,49 +5998,33 @@ public:
                     size_t mode1_bits = (n_chosen > 0)
                         ? (1 + gamma_len(n_chosen - 1) + chosen_bits_sum + gamma_len(rem_cnt) + rem_cnt * raw_ent_bits)
                         : std::numeric_limits<size_t>::max();
-                    size_t mode2_bits = encode_mode2_into(mode2_w, slice_ptr, cnt)
+                    size_t mode2_bits = encode_mode2_into(mode2_w, slice_ptr, size_t(cnt))
                         ? mode2_w.nbits : std::numeric_limits<size_t>::max();
-
                     if (mode1_bits <= mode2_bits && mode1_bits < raw_bits) {
-                        cbw.put_bits(1, 1);
-                        cbw.put_gamma(n_chosen - 1);
+                        cbw.put_bits(1, 1); cbw.put_gamma(n_chosen - 1);
                         for (U32 bi = 0; bi < n_chosen; ++bi) {
-                            const auto& src = chosen_blocks[bi];
-                            size_t n_full = src.nbits >> 6;
-                            for (size_t w = 0; w < n_full; ++w) cbw.put_bits(src.words[w], 64);
-                            unsigned rem = unsigned(src.nbits & 63);
-                            if (rem) cbw.put_bits(src.words[n_full], rem);
+                            const auto& src = chosen_blocks[bi]; size_t nf = src.nbits >> 6;
+                            for (size_t w = 0; w < nf; ++w) cbw.put_bits(src.words[w], 64);
+                            if (unsigned r = unsigned(src.nbits & 63)) cbw.put_bits(src.words[nf], r);
                         }
                         cbw.put_gamma(rem_cnt);
-                        for (U32 q = 0; q < cnt; ++q) {
-                            if (!used[q]) {
-                                cbw.put_bits(origins[size_t(b0 + q)][0], hap_bits);
-                                cbw.put_bits(origins[size_t(b0 + q)][1], pos_bits);
-                            }
-                        }
+                        for (size_t q = 0; q < size_t(cnt); ++q)
+                            if (!used[q]) { cbw.put_bits(slice_buf[q][0], hap_bits); cbw.put_bits(slice_buf[q][1], pos_bits); }
                     } else if (mode2_bits < raw_bits) {
-                        size_t n_full = mode2_w.nbits >> 6;
-                        for (size_t w = 0; w < n_full; ++w) cbw.put_bits(mode2_w.words[w], 64);
-                        unsigned rem = unsigned(mode2_w.nbits & 63);
-                        if (rem) cbw.put_bits(mode2_w.words[n_full], rem);
+                        size_t nf = mode2_w.nbits >> 6;
+                        for (size_t w = 0; w < nf; ++w) cbw.put_bits(mode2_w.words[w], 64);
+                        if (unsigned r = unsigned(mode2_w.nbits & 63)) cbw.put_bits(mode2_w.words[nf], r);
                     } else {
-                        cbw.put_bits(0, 1);
-                        cbw.put_bits(0, 1); // 00 = Mode 0
-                        cbw.put_gamma(cnt);
-                        for (U64 j = b0; j < b1; ++j) {
-                            cbw.put_bits(origins[size_t(j)][0], hap_bits);
-                            cbw.put_bits(origins[size_t(j)][1], pos_bits);
-                        }
+                        cbw.put_bits(0, 1); cbw.put_bits(0, 1); cbw.put_gamma(cnt);
+                        for (size_t q = 0; q < size_t(cnt); ++q) { cbw.put_bits(slice_buf[q][0], hap_bits); cbw.put_bits(slice_buf[q][1], pos_bits); }
                     }
                 }
             }
         }
 
-        // Early-free large build-only buffers BEFORE merging chunk_bw and allocating bit_off!
-        std::vector<std::array<U32, 2>>().swap(origins);
-        std::vector<U64>().swap(origins_begin);
-        std::vector<U32>().swap(origins_rc_off);
-        std::vector<SliceCands>().swap(slice_cands);
+        origins.clear_free();
+        std::vector<U64>().swap(origins_begin); std::vector<U64>().swap(origins_rc_off);
+        std::vector<U32>().swap(sc_first); std::vector<U32>().swap(sc_extra);
         std::vector<RMEnt>().swap(flat_rank_map);
 
         CladeBitWriter bw;

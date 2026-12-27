@@ -79,17 +79,23 @@ static std::vector<ReadRec> load_reads_fa(const std::string& path) {
 
 int main(int argc, char** argv) {
     if (argc < 5) {
-        std::fprintf(stderr, "Usage: %s <idx.ct> <reads.fa> <step> <fmax> [reps=3] [--nogroup]\n", argv[0]);
+        std::fprintf(stderr, "Usage: %s <idx.ct> <reads.fa> <step> <fmax> [reps=3] [--nogroup] [--band-shift B]\n", argv[0]);
         return 2;
     }
     std::string idx_p = argv[1], rd_p = argv[2];
     U32 step = U32(std::stoul(argv[3]));
     U64 fmax = std::stoull(argv[4]);
+    if (step == 0 || fmax == 0) {
+        std::fprintf(stderr, "Error: step and fmax must be > 0\n");
+        return 2;
+    }
     int reps = 3;
     bool nogroup = false;
+    U32 band_shift = 0;
     for (int i = 5; i < argc; ++i) {
         std::string a = argv[i];
         if (a == "--nogroup") nogroup = true;
+        else if (a == "--band-shift" && i + 1 < argc) band_shift = U32(std::stoul(argv[++i]));
         else reps = std::max(1, std::stoi(a));
     }
 
@@ -148,22 +154,45 @@ int main(int argc, char** argv) {
     const U32 klen = idx.cfg.k_min;
     const U64 kmask = (klen == 32u) ? ~0ULL : ((1ULL << (2u * klen)) - 1ULL);
 
+    const int64_t pos_tol = (band_shift == 0) ? 32LL : int64_t(1LL << band_shift);
+    auto add_vote = [&](U32 h, int64_t diag, U32 st, U32 w) {
+        if (band_shift == 0) {
+            vt.add(pack_vote_key(h, diag, st, DIAG_BIAS), w);
+        } else {
+            int64_t b = diag + DIAG_BIAS;
+            U32 b0 = U32((b >> band_shift) << 1);
+            U32 b1 = U32((((b + (1LL << (band_shift - 1))) >> band_shift) << 1) | 1LL);
+            vt.add((U64(h) << 33) | (U64(b0) << 1) | U64(st & 1u), w);
+            vt.add((U64(h) << 33) | (U64(b1) << 1) | U64(st & 1u), w);
+        }
+    };
+    auto decode_key_pos = [&](U64 k) -> int64_t {
+        U32 raw = U32((k >> 1) & 0xFFFFFFFFULL);
+        if (band_shift == 0) return int64_t(raw) - DIAG_BIAS;
+        U32 grid = raw & 1u;
+        int64_t bbin = int64_t(raw >> 1);
+        int64_t half = 1LL << (band_shift - 1);
+        return (bbin << band_shift) + (grid ? 0LL : half) - DIAG_BIAS;
+    };
+
     auto run_once = [&](bool collect_stats, double& elapsed_s, U64& digest,
                         U64& placed_ge1, U64& placed_ge3, U64& placed_ge5,
-                        U64& exact_top1_hap, U64& exact_top1_pos, U64& any_tie_true,
+                        U64& det_top1_hap, U64& strict_uniq_hap, U64& strict_uniq_key,
+                        U64& tie_le3_hap, U64& any_tie_true, U64& sum_tie_haps,
                         U64& sum_best_score, U64& total_proj, U64& total_groups) {
         double ta = now_s();
         digest = 14695981039346656037ULL;
         placed_ge1 = placed_ge3 = placed_ge5 = 0;
-        exact_top1_hap = exact_top1_pos = any_tie_true = 0;
+        det_top1_hap = strict_uniq_hap = strict_uniq_key = tie_le3_hap = any_tie_true = sum_tie_haps = 0;
         sum_best_score = total_proj = total_groups = 0;
+        std::vector<U32> win_haps;
 
         for (const auto& rd : reads) {
             vt.clear();
             if (!nogroup) {
                 idx.vote_read(rd.seq, step, fmax, scratch_th, [&](U32 h, int64_t diag, U32 st, U32 w) {
                     ++total_proj;
-                    vt.add(pack_vote_key(h, diag, st, DIAG_BIAS), w);
+                    add_vote(h, diag, st, w);
                 });
                 total_groups += scratch_th.size();
             } else {
@@ -178,14 +207,14 @@ int main(int argc, char** argv) {
                     size_t p = i + 1 - klen;
                     if (p % step != 0) continue;
                     U64 cnt = idx.count_both(fw);
-                    if (cnt == 0 || (fmax > 0 && cnt > fmax)) continue;
+                    if (cnt == 0 || cnt > fmax) continue;
                     ungrp_buf.clear();
                     idx.find_both(fw, ungrp_buf);
                     for (size_t j = 0; j < ungrp_buf.len; ++j) {
                         const Hit& h = ungrp_buf.data[j];
                         int64_t diag = h[2] ? (int64_t(h[1]) + int64_t(p)) : (int64_t(h[1]) - int64_t(p));
                         ++total_proj;
-                        vt.add(pack_vote_key(h[0], diag, h[2], DIAG_BIAS), 1u);
+                        add_vote(h[0], diag, h[2], 1u);
                     }
                 }
             }
@@ -206,28 +235,40 @@ int main(int argc, char** argv) {
                     if (best_sc >= 3u) ++placed_ge3;
                     if (best_sc >= 5u) ++placed_ge5;
                     sum_best_score += best_sc;
-                    if (rd.true_h >= 0) {
-                        U32 bh = U32(best_key >> 33);
-                        int64_t bpos = int64_t(U32((best_key >> 1) & 0xFFFFFFFFULL)) - DIAG_BIAS;
-                        U32 bst = U32(best_key & 1ULL);
-                        if (int32_t(bh) == rd.true_h && int32_t(bst) == rd.true_st && std::llabs(bpos - rd.true_pos) <= 32) {
-                            ++exact_top1_hap;
-                        }
-                        if (std::llabs(bpos - rd.true_pos) <= 64) ++exact_top1_pos;
-                        bool hit_tie = false;
-                        for (U32 p : vt.touched) {
-                            if (vt.vals[p] == best_sc) {
-                                U64 k = vt.keys[p];
-                                U32 th = U32(k >> 33);
-                                int64_t tpos = int64_t(U32((k >> 1) & 0xFFFFFFFFULL)) - DIAG_BIAS;
+                    U32 n_max_keys = 0;
+                    win_haps.clear();
+                    bool hit_tie = false;
+                    for (U32 p : vt.touched) {
+                        if (vt.vals[p] == best_sc) {
+                            ++n_max_keys;
+                            U64 k = vt.keys[p];
+                            U32 th = U32(k >> 33);
+                            win_haps.push_back(th);
+                            if (rd.true_h >= 0 && !hit_tie) {
+                                int64_t tpos = decode_key_pos(k);
                                 U32 tst = U32(k & 1ULL);
-                                if (int32_t(th) == rd.true_h && int32_t(tst) == rd.true_st && std::llabs(tpos - rd.true_pos) <= 32) {
+                                if (int32_t(th) == rd.true_h && int32_t(tst) == rd.true_st && std::llabs(tpos - rd.true_pos) <= pos_tol) {
                                     hit_tie = true;
-                                    break;
                                 }
                             }
                         }
-                        if (hit_tie) ++any_tie_true;
+                    }
+                    std::sort(win_haps.begin(), win_haps.end());
+                    win_haps.erase(std::unique(win_haps.begin(), win_haps.end()), win_haps.end());
+                    U32 n_win_haps = U32(win_haps.size());
+                    sum_tie_haps += n_win_haps;
+                    if (rd.true_h >= 0) {
+                        U32 bh = U32(best_key >> 33);
+                        int64_t bpos = decode_key_pos(best_key);
+                        U32 bst = U32(best_key & 1ULL);
+                        bool det_ok = (int32_t(bh) == rd.true_h && int32_t(bst) == rd.true_st && std::llabs(bpos - rd.true_pos) <= pos_tol);
+                        if (det_ok) ++det_top1_hap;
+                        if (hit_tie) {
+                            ++any_tie_true;
+                            if (n_win_haps == 1u) ++strict_uniq_hap;
+                            if (n_max_keys == 1u) ++strict_uniq_key;
+                            if (n_win_haps <= 3u) ++tie_le3_hap;
+                        }
                     }
                 }
             } else {
@@ -237,28 +278,32 @@ int main(int argc, char** argv) {
         elapsed_s = now_s() - ta;
     };
 
-    double e0 = 0; U64 dig0 = 0, g1 = 0, g3 = 0, g5 = 0, eh = 0, ep = 0, at = 0, sbs = 0, tp = 0, tg = 0;
-    run_once(true, e0, dig0, g1, g3, g5, eh, ep, at, sbs, tp, tg);
+    double e0 = 0; U64 dig0 = 0, g1 = 0, g3 = 0, g5 = 0, dh = 0, suh = 0, suk = 0, tl3 = 0, at = 0, sth = 0, sbs = 0, tp = 0, tg = 0;
+    run_once(true, e0, dig0, g1, g3, g5, dh, suh, suk, tl3, at, sth, sbs, tp, tg);
     std::vector<double> ts;
     for (int r = 0; r < reps; ++r) {
-        double er = 0; U64 dr = 0, a1, a2, a3, a4, a5, a6, a7, a8, a9;
-        run_once(false, er, dr, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+        double er = 0; U64 dr = 0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12;
+        run_once(false, er, dr, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
         if (dr != dig0) { std::fprintf(stderr, "NON-DETERMINISTIC PLACE_DIGEST!\n"); return 3; }
         ts.push_back(er);
     }
     std::sort(ts.begin(), ts.end());
     double med = ts[ts.size() / 2];
     double nr = std::max<double>(1.0, double(reads.size()));
-    std::printf("{\"engine\":\"%s\",\"reads\":%zu,\"step\":%u,\"fmax\":%llu,\"nogroup\":%d,"
+    std::printf("{\"engine\":\"%s\",\"reads\":%zu,\"step\":%u,\"fmax\":%llu,\"nogroup\":%d,\"band_shift\":%u,"
                 "\"load_s\":%.4f,\"vote_s\":%.4f,\"us_per_read\":%.3f,\"reads_per_s\":%.1f,"
                 "\"peak_hwm_mib\":%.2f,\"placed_ge1_pct\":%.2f,\"placed_ge3_pct\":%.2f,\"placed_ge5_pct\":%.2f,"
-                "\"mean_top1_score\":%.3f,\"true_hap_top1_pct\":%.2f,\"true_hap_tie_pct\":%.2f,"
-                "\"proj_ops\":%llu,\"place_digest\":\"0x%llx\"}\n",
+                "\"mean_top1_score\":%.3f,\"mean_tie_haps\":%.2f,"
+                "\"det_top1_pct\":%.2f,\"strict_uniq_hap_pct\":%.2f,\"strict_uniq_key_pct\":%.2f,"
+                "\"tie_le3_pct\":%.2f,\"true_hap_tie_pct\":%.2f,"
+                "\"proj_ops\":%llu,\"groups\":%llu,\"place_digest\":\"0x%llx\"}\n",
                 nogroup ? "compactile_nogroup" : "compactile",
-                reads.size(), step, (unsigned long long)fmax, nogroup ? 1 : 0,
+                reads.size(), step, (unsigned long long)fmax, nogroup ? 1 : 0, band_shift,
                 load_s, med, med * 1e6 / nr, nr / std::max(1e-9, med),
                 vmrss_mib(), 100.0 * double(g1) / nr, 100.0 * double(g3) / nr, 100.0 * double(g5) / nr,
-                double(sbs) / nr, 100.0 * double(eh) / nr, 100.0 * double(at) / nr,
-                (unsigned long long)tp, (unsigned long long)dig0);
+                double(sbs) / nr, g1 ? double(sth) / double(g1) : 0.0,
+                100.0 * double(dh) / nr, 100.0 * double(suh) / nr, 100.0 * double(suk) / nr,
+                100.0 * double(tl3) / nr, 100.0 * double(at) / nr,
+                (unsigned long long)tp, (unsigned long long)tg, (unsigned long long)dig0);
     return 0;
 }

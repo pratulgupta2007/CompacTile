@@ -7,12 +7,12 @@ import zlib
 from pathlib import Path
 
 IGSR_TRUTH_URL = (
-    "http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HLA_types/"
+    "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HLA_types/"
     "20181129_HLA_types_full_1000_Genomes_Project_panel.txt"
 )
 EXOME_INDEX_URL = (
-    "http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase3/"
-    "phase3.20130502.exome.alignment.index"
+    "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase3/"
+    "20130502.phase3.exome.alignment.index"
 )
 OUT_DIR = Path("donors_15")
 

@@ -185,10 +185,8 @@ struct PackedWords64 {
     }
 
     void clear() {
-        count = 0;
-        width = 0;
-        val_mask = 0;
-        words.clear();
+        count = 0; width = 0; val_mask = 0;
+        std::vector<U64>().swap(words);
     }
 
     void reset_for_append(U32 w, size_t reserve_elems = 0) {
@@ -225,6 +223,15 @@ struct PackedWords64 {
         unsigned sh = unsigned(bit & 63ULL);
         words[pos] |= val << sh;
         if (sh + width > 64) words[pos + 1] |= val >> (64 - sh);
+    }
+    inline void assign_at(size_t idx, U64 val) {
+        if (width == 0) return;
+        val &= val_mask;
+        U64 bit = U64(idx) * width;
+        size_t pos = size_t(bit >> 6);
+        unsigned sh = unsigned(bit & 63ULL);
+        words[pos] = (words[pos] & ~(val_mask << sh)) | (val << sh);
+        if (sh + width > 64) words[pos + 1] = (words[pos + 1] & ~make_mask(sh + width - 64u)) | (val >> (64u - sh));
     }
 
     inline void push_back(U64 val) {

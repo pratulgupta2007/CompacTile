@@ -169,16 +169,26 @@ int main() {
             return 1;
         }
 
-        // Gzip magic rejection test
+        // Truncated gzip & unsupported compressed binary format rejection tests
         {
-            const std::string gz_fa = tmp_path("ct_test_fake.fa.gz");
+            const std::string gz_fa = tmp_path("ct_test_trunc.fa.gz");
             std::ofstream o(gz_fa, std::ios::binary);
             const unsigned char gz_hdr[4] = {0x1Fu, 0x8Bu, 0x08u, 0x00u};
             o.write(reinterpret_cast<const char*>(gz_hdr), 4);
             o.close();
             bool threw = false;
             try { CompacTile tmp; tmp.build_from_fasta(gz_fa); } catch (const std::exception&) { threw = true; }
-            if (!threw) { std::cerr << "FAIL: gzip FASTA input was not rejected!\n"; return 1; }
+            if (!threw) { std::cerr << "FAIL: truncated gzip FASTA input was not rejected!\n"; return 1; }
+        }
+        {
+            const std::string bz_fa = tmp_path("ct_test_fake.fa.bz2");
+            std::ofstream o(bz_fa, std::ios::binary);
+            const unsigned char bz_hdr[4] = {'B', 'Z', 'h', '9'};
+            o.write(reinterpret_cast<const char*>(bz_hdr), 4);
+            o.close();
+            bool threw = false;
+            try { CompacTile tmp; tmp.build_from_fasta(bz_fa); } catch (const std::exception&) { threw = true; }
+            if (!threw) { std::cerr << "FAIL: bzip2 FASTA input was not rejected!\n"; return 1; }
         }
         std::cout << "TEST2_CHECKSUM_GZIP_PASS flips_rejected=" << rejected << "/500 drss_mib=" << (r1 - r0) << "\n";
     }
@@ -406,6 +416,42 @@ int main() {
         }
         std::cout << "TEST4_THM1_PASS edits=" << total_edits << " primary_checks=" << total_edits
                   << " final_checks=" << final_checked << " bisection_cases=" << bisect_cases << " rc_checks=" << rc_checked << "\n";
+    }
+
+    // 5. Theorem 2 / Mode-1 alternating-gap vs. flat-gap regression (exact oracle parity)
+    {
+        const std::string a31 = "ACGTTGCCGAATGCTTAAGCTGAGCACTGAC";
+        const std::string b31 = "TTGCATGCAGCTGATCGTAGCTAGCTGATCG";
+        std::vector<std::string> alt_seqs, flat_seqs;
+        for (int h = 0; h < 64; ++h) {
+            alt_seqs.push_back(a31 + ((h & 1) ? "NN" : "N") + b31);
+            flat_seqs.push_back(a31 + "N" + b31);
+        }
+        CompacTile ialt, iflat;
+        ialt.cfg.k_min = iflat.cfg.k_min = 31;
+        ialt.cfg.slt_r = iflat.cfg.slt_r = 15;
+        ialt.cfg.num_threads = iflat.cfg.num_threads = 1;
+        ialt.build_from_vec(alt_seqs);
+        iflat.build_from_vec(flat_seqs);
+        for (const std::string& q : {a31, b31}) {
+            U64 kmer = pack_k(q);
+            auto exp_alt = brute_locate(alt_seqs, q);
+            auto exp_flat = brute_locate(flat_seqs, q);
+            FastRawBuf<Hit> b_alt, b_flat;
+            ialt.find_both(kmer, b_alt);
+            iflat.find_both(kmer, b_flat);
+            std::vector<Hit> got_alt(b_alt.data, b_alt.data + b_alt.len);
+            std::vector<Hit> got_flat(b_flat.data, b_flat.data + b_flat.len);
+            std::sort(got_alt.begin(), got_alt.end());
+            std::sort(got_flat.begin(), got_flat.end());
+            if (got_alt != exp_alt || ialt.count_both(kmer) != exp_alt.size() ||
+                got_flat != exp_flat || iflat.count_both(kmer) != exp_flat.size()) {
+                std::cerr << "FAIL: Theorem 2 alternating-gap regression mismatch!\n";
+                return 1;
+            }
+        }
+        std::cout << "TEST5_ALTGAP_PASS alt_l3_bytes=" << ialt.layer_breakdown().l3_stream_bytes
+                  << " flat_l3_bytes=" << iflat.layer_breakdown().l3_stream_bytes << "\n";
     }
     std::cout << "ALL_COMPACTILE_TESTS_PASSED\n";
     return 0;

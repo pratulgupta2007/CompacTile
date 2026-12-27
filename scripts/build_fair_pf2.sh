@@ -401,5 +401,5 @@ CARGO_BIN="$(command -v cargo || echo "$HOME/.cargo/bin/cargo")"
 LIB="$BDIR/target/release/libpufferfish.a"
 echo "POPCNT count:" $(objdump -d "$LIB" | grep -c '\bpopcnt')
 echo "PDEP count:  " $(objdump -d "$LIB" | grep -c '\bpdep')
-cp "$LIB" "$OUT_DIR/libpufferfish_fair.a"
-ls -lh "$OUT_DIR/libpufferfish_fair.a"
+cp "$LIB" "$OUT_DIR/libpufferfish_fair_u64.a"
+ls -lh "$OUT_DIR/libpufferfish_fair_u64.a"

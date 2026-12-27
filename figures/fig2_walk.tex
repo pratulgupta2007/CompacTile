@@ -1,0 +1,166 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing}
+
+% Figure 2: 2x2 mechanistic walkthrough across Layers 1-3 and deferred voting
+\definecolor{ink}{RGB}{25,25,25}
+\definecolor{muted}{RGB}{95,95,95}
+\definecolor{accent}{RGB}{24,90,148}
+\definecolor{accentPale}{RGB}{232,241,249}
+\definecolor{warn}{RGB}{185,74,30}
+\definecolor{warnPale}{RGB}{253,241,236}
+\definecolor{grayBg}{RGB}{246,246,246}
+
+\tikzset{
+  arr/.style={-{Latex[length=1.7mm,width=1.1mm]}, line width=0.65pt, ink},
+  aarr/.style={-{Latex[length=1.7mm,width=1.1mm]}, line width=0.72pt, accent},
+  warr/.style={-{Latex[length=1.7mm,width=1.1mm]}, line width=0.68pt, warn},
+  pnl/.style={font=\sffamily\footnotesize\bfseries, text=ink, anchor=west},
+  sub/.style={font=\sffamily\scriptsize, text=muted},
+  cell/.style={draw=ink!80, line width=0.5pt, minimum height=0.44cm, inner sep=1pt, font=\sffamily\scriptsize, align=center},
+}
+
+\begin{document}
+\setlength{\fboxsep}{1pt}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% ==================== TOP-LEFT (a): 4-HAPLOTYPE LOCAL CUTS VS cDBG ====================
+\begin{scope}[shift={(0, 3.55)}]
+  \node[pnl] at (0, 2.98) {(a) Layer 1: Local syncmer cuts vs.\ global cDBG unitigs};
+
+  % Global cDBG: private SNPs in H3 & H4 shatter conserved H1 & H2 into 5 unitigs!
+  \node[sub, anchor=west] at (0, 2.60) {Global cDBG: private SNPs ($\times$) in H3, H4 shatter conserved H1, H2};
+  \foreach \r/\y/\hmode in {1/2.28/0, 2/1.98/0, 3/1.68/1, 4/1.38/2} {
+    \node[font=\sffamily\tiny\bfseries, text=muted, anchor=east] at (0.48, \y) {H\r};
+    \draw[draw=ink!70, fill=grayBg, line width=0.45pt] (0.56,\y-0.12) rectangle (1.76,\y+0.12) node[midway, font=\sffamily\tiny] {$u_1$};
+    \ifnum\hmode=1
+      \draw[draw=warn, fill=warnPale, dashed, line width=0.55pt] (1.76,\y-0.12) rectangle (3.16,\y+0.12) node[midway, font=\sffamily\tiny, text=warn!90!black] {$u_2'\,(\times)$};
+    \else
+      \draw[draw=ink!70, fill=grayBg, line width=0.45pt] (1.76,\y-0.12) rectangle (3.16,\y+0.12) node[midway, font=\sffamily\tiny] {$u_2$};
+    \fi
+    \draw[draw=ink!70, fill=grayBg, line width=0.45pt] (3.16,\y-0.12) rectangle (4.70,\y+0.12) node[midway, font=\sffamily\tiny] {$u_3$};
+    \ifnum\hmode=2
+      \draw[draw=warn, fill=warnPale, dashed, line width=0.55pt] (4.70,\y-0.12) rectangle (6.10,\y+0.12) node[midway, font=\sffamily\tiny, text=warn!90!black] {$u_4'\,(\times)$};
+    \else
+      \draw[draw=ink!70, fill=grayBg, line width=0.45pt] (4.70,\y-0.12) rectangle (6.10,\y+0.12) node[midway, font=\sffamily\tiny] {$u_4$};
+    \fi
+    \draw[draw=ink!70, fill=grayBg, line width=0.45pt] (6.10,\y-0.12) rectangle (7.48,\y+0.12) node[midway, font=\sffamily\tiny] {$u_5$};
+  }
+
+  % CompacTile: local syncmer cuts keep H1 & H2 unbroken in one shared flanked tile T2!
+  \node[font=\sffamily\scriptsize\bfseries, text=accent, anchor=west] at (0, 0.96) {CompacTile: local 16-mer syncmer cuts keep H1, H2 unbroken};
+  \foreach \r/\y/\hmode in {1/0.64/0, 2/0.34/0, 3/0.04/1, 4/-0.26/2} {
+    \node[font=\sffamily\tiny\bfseries, text=muted, anchor=east] at (0.48, \y) {H\r};
+    \draw[draw=ink!70, fill=grayBg, line width=0.45pt] (0.56,\y-0.12) rectangle (1.76,\y+0.12) node[midway, font=\sffamily\tiny] {$T_1$};
+    \ifnum\hmode=0
+      \draw[draw=accent, fill=accentPale, line width=0.6pt] (1.76,\y-0.12) rectangle (6.10,\y+0.12)
+        node[midway, font=\sffamily\tiny\bfseries, text=accent] {shared flanked tile $T_2$ ($\pm 15$\,bp flanks)};
+    \else\ifnum\hmode=1
+      \draw[draw=warn, fill=warnPale, dashed, line width=0.55pt] (1.76,\y-0.12) rectangle (6.10,\y+0.12)
+        node[midway, font=\sffamily\tiny, text=warn!90!black] {variant tile $T_2'$ ($\times$ isolated locally)};
+    \else
+      \draw[draw=warn, fill=warnPale, dashed, line width=0.55pt] (1.76,\y-0.12) rectangle (6.10,\y+0.12)
+        node[midway, font=\sffamily\tiny, text=warn!90!black] {variant tile $T_2''$ ($\times$ isolated locally)};
+    \fi\fi
+    \draw[draw=ink!70, fill=grayBg, line width=0.45pt] (6.10,\y-0.12) rectangle (7.48,\y+0.12) node[midway, font=\sffamily\tiny] {$T_3$};
+  }
+  \foreach \cx in {1.76, 6.10} {
+    \draw[accent, dashed, line width=0.75pt] (\cx, -0.44) -- (\cx, 0.80);
+  }
+\end{scope}
+
+% ==================== TOP-RIGHT (b): LAYER 2 WORKED 31-MER (ZERO COLLISIONS) ====================
+\begin{scope}[shift={(8.30, 3.55)}]
+  \node[pnl] at (0, 2.98) {(b) Layer 2: Worked 31-mer lookup ($k{=}31, m{=}19$, pos 11)};
+
+  \draw[draw=ink!80, fill=white, line width=0.55pt] (0, 2.26) rectangle (7.45, 2.74);
+  \node[font=\ttfamily\scriptsize, anchor=west] at (0.14, 2.50)
+    {$q$: ACGTTGCCGAA\fcolorbox{accent}{accentPale}{\textbf{\textcolor{accent}{TGCTTAAGCTGAGCACTGA}}}C};
+  \node[font=\sffamily\scriptsize, text=accent, anchor=west] at (0.00, 1.98) {canonical 19-mer mod-min $\mu$ (pos 11)};
+
+  % Routing trunk strictly right of "pos 11)" (x=4.72), entering f2 strictly right of "Light (<= 128, 8b FP)" (x=2.75)!
+  \draw[arr] (4.72, 2.26) -- (4.72, 1.72) -| (2.72, 1.42);
+  \draw[arr, dashed, ink!60] (4.72, 1.72) -| (6.08, 1.42);
+
+  % Light bucket label strictly left of vertical arrow at x=2.72!
+  \node[sub, anchor=west] at (0.00, 1.54) {Light ($\le 128$, 8b FP)};
+  \node[cell, minimum width=0.80cm, fill=white] (f1) at (0.40, 1.18) {$\mathrm{fp}_1$};
+  \node[cell, minimum width=2.16cm, fill=accentPale, draw=accent, line width=0.65pt, right=0pt of f1] (f2) {$\mathbf{fp}_q\colon (t, x, \sigma)$};
+  \node[cell, minimum width=0.80cm, fill=white, right=0pt of f2] (f3) {$\mathrm{fp}_2$};
+
+  \node[cell, minimum width=2.65cm, fill=grayBg] (ph) at (6.08, 1.18) {Heavy ($>128$): \texttt{PTHash}};
+
+  % Explicit Abs vs Count split below buckets (zero conflation!)
+  \draw[warr] (f1.south) -- (0.40, 0.36);
+  \draw[draw=warn, fill=warnPale, line width=0.55pt] (0.00, -0.32) rectangle (2.68, 0.36);
+  \node[font=\sffamily\scriptsize, text=warn!90!black, align=center] at (1.34, 0.02)
+    {\textbf{\texttt{Abs}} (145\,ns)\\[-1.5pt]FP miss in L2 (no L1)};
+
+  \draw[aarr] (f2.south) -- ++(0,-0.28) -| (4.55, 0.36);
+  \draw[arr, dashed, ink!60] (ph.south) -- (6.08, 0.36);
+  \draw[draw=accent, fill=white, line width=0.65pt] (2.98, -0.32) rectangle (7.45, 0.36);
+  \node[font=\sffamily\scriptsize, text=ink, align=center] at (5.22, 0.02)
+    {\textbf{\texttt{Count}} (815\,ns) / \textbf{\texttt{Locate}}\\[-1.5pt]verify L1 DNA once $\Rightarrow (t, x, \sigma)$};
+\end{scope}
+
+% Subtle cross dividers
+\draw[ink!15, line width=0.5pt] (0, 2.94) -- (15.75, 2.94);
+\draw[ink!15, line width=0.5pt] (7.88, -0.40) -- (7.88, 6.62);
+
+% ==================== BOTTOM-LEFT (c): LOCAL MAF ORDERING ====================
+\begin{scope}[shift={(0, -0.10)}]
+  \node[pnl] at (0, 2.74) {(c) Layer 3: Local MAF ordering at landmark $a$};
+
+  \node[sub, anchor=west] at (0, 2.32) {Input order in \texttt{anc\_tab}[$a$] (4 runs; shaded = carries tile $t$):};
+  \foreach \i/\b in {0/1, 1/0, 2/1, 3/0, 4/1, 5/0, 6/1, 7/0} {
+    \ifnum\b=1
+      \node[cell, minimum width=0.88cm, fill=accent!28, text=ink] at (0.44+\i*0.88, 1.84) {\textbf{h\i}};
+    \else
+      \node[cell, minimum width=0.88cm, fill=white, text=muted] at (0.44+\i*0.88, 1.84) {h\i};
+    \fi
+  }
+  \draw[aarr] (3.52, 1.56) -- node[right=5pt, font=\sffamily\scriptsize\bfseries, text=accent, align=left] {local MAF split on $\mathcal{B}_a$\\[-1pt]{\normalfont\scriptsize\color{muted}(independent per landmark)}} (3.52, 0.96);
+
+  \node[font=\sffamily\scriptsize\bfseries, text=ink, anchor=west] at (0, 0.80) {MAF-ordered \texttt{anc\_tab}[$a$] (1 contiguous clade run):};
+  \foreach \i/\h/\b in {0/0/1, 1/2/1, 2/4/1, 3/6/1, 4/1/0, 5/3/0, 6/5/0, 7/7/0} {
+    \ifnum\b=1
+      \node[cell, minimum width=0.88cm, fill=accent, text=white] at (0.44+\i*0.88, 0.34) {\textbf{h\h}};
+    \else
+      \node[cell, minimum width=0.88cm, fill=grayBg, text=muted] at (0.44+\i*0.88, 0.34) {h\h};
+    \fi
+  }
+  \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, accent, line width=0.65pt]
+    (0.02, 0.06) -- (3.50, 0.06);
+  \node[font=\sffamily\scriptsize, text=accent, anchor=west] at (0.00, -0.22) {Mode-1 block: rank $[0..3]$, signed offset $\Delta$};
+\end{scope}
+
+% ==================== BOTTOM-RIGHT (d): CONCRETE DEFERRED TILE VOTING ====================
+\begin{scope}[shift={(8.30, -0.10)}]
+  \node[pnl] at (0, 2.74) {(d) Deferred tile voting (group colinear seeds before L3)};
+
+  % Concrete read bar R with 4 seed ticks hitting tile T2 at same diagonal d_t
+  \node[sub, anchor=west] at (0, 2.32) {Read $R$: 4 colinear seeds ($p_1..p_4$) hit tile $T_2$ at diagonal $d_t = x - p$};
+  \draw[draw=ink!80, fill=grayBg, line width=0.5pt] (0.00, 1.72) rectangle (7.45, 2.08);
+  \foreach \sx/\lbl in {0.85/p_1, 2.55/p_2, 4.25/p_3, 5.95/p_4} {
+    \draw[draw=accent, fill=accentPale, line width=0.55pt] (\sx-0.42, 1.76) rectangle (\sx+0.42, 2.04)
+      node[midway, font=\sffamily\tiny\bfseries, text=accent] {$\lbl$};
+  }
+
+  % Direct per-seed comparison line
+  \node[sub, anchor=west] at (0, 1.38) {Direct per-seed: $4\times$ L3 decodes $\to H = \sum m_g n_g$ projections};
+
+  % Deferred grouped flow (consistent math notation: T_2, d_t, \sigma, m_g = 4)
+  \node[font=\sffamily\scriptsize\bfseries, text=accent, anchor=west] at (0, 0.96) {Deferred voting ($P = \sum n_g \le H$, identical vote table):};
+  \draw[draw=accent, fill=accentPale, line width=0.65pt] (0.00, 0.14) rectangle (3.30, 0.68)
+    node[midway, font=\sffamily\scriptsize, text=accent] {group $(T_2, d_t, \sigma)$, \textbf{$m_g = 4$}};
+  \draw[aarr] (3.30, 0.41) -- node[above=1pt, font=\sffamily\scriptsize\bfseries, text=accent] {$1\times$ L3} (4.40, 0.41);
+  \draw[draw=accent, fill=white, line width=0.65pt] (4.40, 0.14) rectangle (7.45, 0.68)
+    node[midway, font=\sffamily\scriptsize, text=ink] {\textbf{$+4$ votes} to $n_g$ origins};
+
+  \node[sub, anchor=west] at (0, -0.18) {HiFi indels: each decoded diagonal votes into two 64-bp bins};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
